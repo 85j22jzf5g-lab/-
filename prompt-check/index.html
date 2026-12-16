@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>プロンプトのチェック｜AIへの頼み方に足りないものがわかる無料ツール（ChatGPT・Gemini・Claude）</title>
+<meta name="description" content="AIへの頼み方（プロンプト）を貼るだけで、目的・数や長さ・相手や状況・答えの形などの足りない情報と、書き直しのひな形がわかる無料ツール。ChatGPT、Gemini、Claudeなど、どのAIにも使えます。入力した文章はどこにも送りません。">
+<link rel="canonical" href="https://tools.ozaken.blog/prompt-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="プロンプトのチェック｜AIへの頼み方に足りないものがわかる">
+<meta property="og:description" content="AIへの頼み方を貼ると、足りない情報と書き直しのひな形が出る無料ツール。入力はどこにも送りません。">
+<meta property="og:url" content="https://tools.ozaken.blog/prompt-check/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"AIへの頼み方（プロンプト）は、何を書けばいいですか？","acceptedAnswer":{"@type":"Answer","text":"まずは「何をしてほしいか」に加えて、数や長さなどの条件、誰のための答えか（自分の状況や相手）、答えの形（表・箇条書きなど）の3つのどれかを足すと、そのまま使える答えが返ってきやすくなります。"}},
+{"@type":"Question","name":"このツールに貼った文章は、どこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。チェックはこの画面の中だけで行い、保存もしていません。ページを閉じると消えます。"}},
+{"@type":"Question","name":"チェックで全部そろえば、必ずいい答えが返ってきますか？","acceptedAnswer":{"@type":"Answer","text":"必ずではありません。このツールは言葉の手がかりで足りない情報を見つけるだけです。最初の答えがいまいちなら、「もう少し短くして」「ほかの案も3つ出して」のように続けて頼むと、少しずつ近づいていきます。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--ok:light-dark(#0a7a45,#3ecf8e);--warn:light-dark(#fff6d6,#2e2608)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:40em}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+label{display:block;font-weight:900;font-size:17px;margin:0 0 8px}
+textarea{font:inherit;font-size:16px;width:100%;min-height:200px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.cnt{margin-left:auto;font-size:13px;color:var(--sub)}
+button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex{font-size:13px;color:var(--sub);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;min-height:36px;padding:4px 12px;border-width:1px;border-color:var(--line)}
+.small{font-size:13px;color:var(--sub);margin:10px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(48px,9vw,72px);line-height:1}
+.score span{font-weight:700;color:var(--sub)}
+.verdict{font-weight:900;font-size:clamp(19px,2.6vw,24px);line-height:1.35;margin:8px 0 4px}
+.type{font-size:13px;color:var(--sub);margin:0}
+ul.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.checks i{font-style:normal;font-weight:900;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--line)}
+.checks .y i{background:var(--ok);color:#fff}
+.checks .n i{background:var(--red);color:#fff}
+.checks strong{display:block}
+.checks small{display:block;color:var(--sub);font-size:13px;line-height:1.6}
+.warn{background:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.warn[hidden]{display:none}
+h3{font-size:16px;margin:22px 0 8px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;margin:0}
+.copy{margin-top:8px}
+.fol{display:flex;flex-wrap:wrap;gap:6px}
+.fol span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.pts{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:p}
+.pts li{background:var(--card);border-radius:12px;padding:12px 16px;counter-increment:p}
+.pts li::before{content:counter(p);font-family:Archivo,sans-serif;font-weight:900;color:var(--red);margin-right:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>プロンプトのチェック</h1>
+  <p class="lead">AIに送る前の頼み方（プロンプト）を貼ると、答えが良くなるために足りない情報と、書き直しのひな形を出します。ChatGPT・Gemini・Claudeなど、どのAIにも使えます。</p>
+
+  <div class="app">
+    <div>
+      <label for="p">AIへの頼み方を貼る</label>
+      <textarea id="p" placeholder="例）夕飯を考えて"></textarea>
+      <div class="row">
+        <button type="button" class="main" id="go">チェックする</button>
+        <button type="button" id="clr">消す</button>
+        <span class="cnt" id="cnt">0文字</span>
+      </div>
+      <p class="ex">例を入れて試す</p>
+      <div class="chips">
+        <button type="button" data-ex="夕飯を考えて">夕飯を考えて</button>
+        <button type="button" data-ex="このメールを直して">このメールを直して</button>
+        <button type="button" data-ex="来週の予定を立てて">来週の予定を立てて</button>
+        <button type="button" data-ex="初心者です。卵、キャベツ、豚肉で15分で作れる夕飯を3つ、表にして教えて">よく書けている例</button>
+      </div>
+      <p class="small">貼った文章はこの画面の中だけでチェックしていて、どこにも送らず、保存もしません。それでも、名前・電話番号・住所・パスワードは「〇〇さん」「A社」のように置きかえてから使うのがおすすめです。</p>
+    </div>
+
+    <div class="out" id="out" aria-live="polite">
+      <div class="score"><b id="sc">–</b><span id="of"></span></div>
+      <p class="verdict" id="vd">頼み方を貼って「チェックする」を押してください</p>
+      <p class="type" id="ty"></p>
+      <div class="warn" id="pi" hidden></div>
+      <ul class="checks" id="cl"></ul>
+      <div id="more" hidden>
+        <h3>書き直しのひな形</h3>
+        <pre id="tpl"></pre>
+        <button type="button" class="copy" id="cp">コピーする</button>
+        <p class="small">［ ］のところを自分の言葉に変えて、いらない行は消して使ってください。</p>
+        <h3>答えがいまいちなときの、続けての頼み方</h3>
+        <div class="fol" id="fol"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>答えが良くなる頼み方のポイント</h2>
+  <ol class="pts">
+    <li><strong>数や長さを入れる。</strong>「夕飯を考えて」より「15分で作れる夕飯を3つ」のほうが、そのまま使える答えになります。</li>
+    <li><strong>自分の状況や相手を伝える。</strong>「初心者です」「先生に送ります」「中学レベルの英語で」のように、誰のための答えかを書きます。</li>
+    <li><strong>答えの形を決める。</strong>「表にして」「箇条書きで」「3行で」と書くと、読みやすい形で返ってきます。</li>
+    <li><strong>文章を直してもらうときは、変えてほしくないところも書く。</strong>日付や金額、自分の意見などは「変えないで」と添えます。</li>
+    <li><strong>一回で終わらせない。</strong>「もう少し短くして」「ほかの案も3つ出して」と続けて頼めば、少しずつ近づいていきます。</li>
+  </ol>
+  <p class="note">このツールは、言葉の手がかり（数字、「〜向け」「表で」など）があるかどうかを見ているだけです。書き方によっては、書いてあっても「なし」と出ることがあります。目安として使ってください。</p>
+
+  <h2 style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>AIへの頼み方（プロンプト）は、何を書けばいいですか？</summary><p>まずは「何をしてほしいか」に加えて、数や長さなどの条件、誰のための答えか（自分の状況や相手）、答えの形（表・箇条書きなど）のどれかを足してみてください。全部そろえなくても、1つ足すだけで答えが変わります。</p></details>
+    <details><summary>このツールに貼った文章は、どこかに送られますか？</summary><p>送られません。チェックはこの画面の中だけで行い、保存もしていません。ページを閉じると消えます。</p></details>
+    <details><summary>長いプロンプトほど良いのですか？</summary><p>長さより、必要な情報が入っているかが大事です。短くても「初心者です。3つ、表で」のように条件が入っていれば十分なことも多いです。</p></details>
+    <details><summary>チェックで全部そろえば、必ずいい答えが返ってきますか？</summary><p>必ずではありません。AIはもっともらしい間違いを言うこともあるので、お金・健康・手続きのような大事なことは公式の情報で確かめてください。</p></details>
+  </div>
+
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=97">生成AIの使い方｜毎日の「ちょっと面倒」を任せる5つの例と頼み方のコツ</a></li>
+    <li><a href="https://ozaken.blog/?p=129">AIに文章を添削・リライトしてもらう｜頼み方と、思いどおりに直らないときの言い直し方</a></li>
+    <li><a href="https://ozaken.blog/?p=130">AIを使うときに気をつけたい5つのこと（まちがい・個人情報など）</a></li>
+    <li><a href="https://ozaken.blog/?p=457">AIに乗り遅れた気がする人へ｜今からの始め方</a></li>
+    <li><a href="/ai-erabi/">どのAIを使うか迷ったら：AI選び診断</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const has=(t,re)=>re.test(t);
+const N="[0-9０-９一二三四五六七八九十百千]";
+const R={
+  ask:/(して|教えて|作って|つくって|考えて|まとめて|直して|書いて|出して|挙げて|あげて|比べて|調べて|説明|要約|翻訳|訳して|提案|選んで|決めて|立てて|組んで|ください|下さい|お願い|ほしい|欲しい|たい[。？?！!]?$|[？?]|とは|ですか|ますか|かな|方法|やり方)/,
+  num:new RegExp(N+"+\\s*(つ|個|案|行|文字|字|語|分|時間|日|週|件|点|品|枚|回|人|ページ|項目|ステップ|段落|円|万|秒|か月|ヶ月|カ月)|以内|以下|以上|まで|くらい|ぐらい|程度|短く|手短|簡潔|一言|ひとこと|詳しく|くわしく|ざっくり|[0-9０-９]"),
+  who:/(初心者|はじめて|初めて|向け|むけ|向き|に送|へ送|宛|相手|上司|先生|先輩|後輩|友達|友だち|友人|お客|取引先|子ども|子供|小学生|中学|高校|大人|家族|親|夫|妻|彼氏|彼女|レベル|目上|私は|わたしは|僕は|自分は|私の|自分の|わたしの|うちは|うちの|一人暮らし|ひとり暮らし|会社員|主婦|社会人|新人|年代|歳|才|苦手|得意|使います|用です|ための|なので|だから|ため、)/,
+  fmt:/(表|箇条書き|かじょう書き|一覧|リスト|形で|形式|見出し|ステップ|手順|順番|順に|並べ|ランキング|[0-9０-９一二三四五]行|文で|段落|比較|チェックリスト|テンプレ|ひな形|表形式|マークダウン|カレンダー|時間割|スケジュール表|→)/,
+  tone:/(ていねい|丁寧|やわらか|柔らか|カジュアル|くだけ|砕け|敬語|フォーマル|明るく|やさしく|優しく|わかりやすく|分かりやすく|簡単な言葉|かたく|固く|かたすぎ|失礼|角が立たない|自然な|口調|雰囲気|感じで|トーン)/,
+  keep:/(変えない|変えずに|変えないで|そのまま|残して|残す|はそのまま|触らない|いじらない)/,
+  why:/(理由|直したところ|直した所|どこを直|変えたところ|変えた所|説明して|元の文|並べて)/,
+  fix:/(直して|なおして|添削|リライト|書き直|書きなお|手直し|校正|推敲|整えて|敬語.*(合って|あって)|言い換え|言いかえ)/
+};
+const PI=[
+  [/[0-9０-９]{2,4}[-ー－‐ ][0-9０-９]{2,4}[-ー－‐ ][0-9０-９]{3,4}/,"電話番号のような数字"],
+  [/0[789]0[0-9]{8}/,"携帯の番号のような数字"],
+  [/[\w.+-]+@[\w-]+\.[\w.-]+/,"メールアドレス"],
+  [/(〒|郵便番号)\s?[0-9０-９]{3}[-ー－]?[0-9０-９]{4}/,"郵便番号"],
+  [/(都|道|府|県).{1,8}(市|区|町|村).{0,12}[0-9０-９一二三四五六七八九十]+(丁目|番|-|－|ー)/,"住所"],
+  [/(パスワード|password|暗証番号|PIN)/i,"パスワードや暗証番号"],
+  [/マイナンバー|[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}/,"マイナンバーやカード番号のような数字"]
+];
+const FOL={
+  base:["もう少し短くして","ほかの案も3つ出して","小学生にもわかる言葉で説明し直して","表にして","理由もつけて"],
+  fix:["もっとくだけた言い方にして","内容は変えずに、言い回しだけ直して","200文字以内にして","直したところを、元の文と並べて一覧にして","この敬語の使い方が正しいか、理由もつけて教えて"]
+};
+function check(t){
+  const s=t.replace(/\s+/g," ").trim();
+  const fix=has(s,R.fix);
+  const items=[
+    {k:"ask",ok:has(s,R.ask),t:"やってほしいこと",y:"何をしてほしいかが書けています。",n:"「〜を考えて」「〜にまとめて」のように、最後にやってほしいことを書きましょう。",tpl:"［〇〇］を［考えて／まとめて／作って］ください。"},
+    {k:"num",ok:has(s,R.num),t:"数・長さ・時間などの条件",y:"数や長さの条件が入っています。",n:"「3つ」「200文字以内」「15分で作れる」など、数・長さ・時間を1つ入れると、そのまま使える答えになりやすいです。",tpl:"［3つ／200文字以内／15分で］でお願いします。"},
+    {k:"who",ok:has(s,R.who),t:"自分の状況や、誰のための答えか",y:"状況や相手が伝わっています。",n:"「初心者です」「上司に送ります」「中学レベルで」など、誰のための答えかを書くと、ちょうどいい言葉づかいで返ってきます。",tpl:"私は［初心者／一人暮らし／〇〇の仕事をしている］です。［上司／友達／子ども］向けです。"},
+    {k:"fmt",ok:has(s,R.fmt),t:"答えの形",y:"答えの形が決まっています。",n:"「表にして」「箇条書きで」「3行で」と書くと、読みやすい形で返ってきます。",tpl:"答えは［表／箇条書き／3行］にしてください。"}
+  ];
+  if(fix){
+    items.push(
+      {k:"tone",ok:has(s,R.tone),t:"どんな雰囲気にしたいか",y:"雰囲気の希望が書けています。",n:"「ていねいに」「やわらかく」「くだけた感じで」など、仕上がりの雰囲気を一言添えましょう。",tpl:"［ていねいに／やわらかく／くだけた感じに］してください。"},
+      {k:"keep",ok:has(s,R.keep),t:"変えてほしくないところ",y:"変えないところが伝わっています。",n:"日付・金額・自分の意見など、変えてほしくないところがあれば「〇〇は変えないで」と書きましょう。",tpl:"［日付と金額］は変えないでください。"},
+      {k:"why",ok:has(s,R.why),t:"どこを直したかの説明",y:"直したところの説明も頼めています。",n:"「直したところと理由も教えて」と足すと、自分の書きぐせがわかり、次から自分でも気をつけられます。",tpl:"直したところと、その理由も教えてください。"}
+    );
+    items.splice(1,1);items.splice(2,1);
+  }
+  return {fix,items,len:s.length};
+}
+function pinfo(t){return PI.filter(([re])=>re.test(t)).map(x=>x[1]).filter((v,i,a)=>a.indexOf(v)===i)}
+function render(){
+  const t=$("p").value;
+  $("cnt").textContent=t.length.toLocaleString("ja-JP")+"文字";
+  if(!t.trim()){$("sc").textContent="–";$("of").textContent="";$("vd").textContent="頼み方を貼って「チェックする」を押してください";$("ty").textContent="";$("cl").innerHTML="";$("more").hidden=true;$("pi").hidden=true;return}
+  const r=check(t),ok=r.items.filter(x=>x.ok).length,all=r.items.length,miss=r.items.filter(x=>!x.ok);
+  $("sc").textContent=ok;$("of").textContent="／ "+all+" そろっています";
+  let v;
+  if(ok===all)v="よく書けています。このまま送ってみましょう";
+  else if(ok>=all-1)v="あと1つ足すと、もっと良くなりそうです";
+  else if(ok>=2)v="いくつか足すと、答えが変わりそうです";
+  else v="このままだと、ふんわりした答えになりやすいです";
+  if(r.len<6&&ok<all)v="短すぎて、AIが想像で答えることになりそうです";
+  $("vd").textContent=v;
+  $("ty").textContent=r.fix?"文章を直してもらう頼み方としてチェックしました（"+all+"項目）":"ふつうの頼み方としてチェックしました（"+all+"項目）";
+  $("cl").innerHTML="";
+  for(const x of r.items){
+    const li=document.createElement("li");li.className=x.ok?"y":"n";
+    li.innerHTML="<i>"+(x.ok?"✓":"！")+"</i><div><strong></strong><small></small></div>";
+    li.querySelector("strong").textContent=x.t+(x.ok?"：あり":"：なし");
+    li.querySelector("small").textContent=x.ok?x.y:x.n;
+    $("cl").appendChild(li);
+  }
+  const p=pinfo(t);
+  if(p.length){$("pi").hidden=false;$("pi").textContent="⚠ "+p.join("・")+"が入っているかもしれません。AIに送る前に「〇〇さん」「A社」のように置きかえるか、消しておきましょう。"}else $("pi").hidden=true;
+  const add=miss.map(x=>x.tpl);
+  let tpl=t.trim();
+  if(add.length)tpl+="\n\n"+add.join("\n");
+  if(r.fix&&!/（ここに|ここに.*貼/.test(t))tpl+="\n\n（ここに直してほしい文章を貼る）";
+  $("tpl").textContent=tpl;
+  $("fol").innerHTML="";
+  for(const f of (r.fix?FOL.fix:FOL.base)){const s=document.createElement("span");s.textContent="「"+f+"」";$("fol").appendChild(s)}
+  $("more").hidden=false;
+}
+let tm;
+$("p").addEventListener("input",()=>{$("cnt").textContent=$("p").value.length.toLocaleString("ja-JP")+"文字";clearTimeout(tm);if($("sc").textContent!=="–")tm=setTimeout(render,300)});
+$("go").addEventListener("click",()=>{render();if(matchMedia("(max-width:800px)").matches&&$("p").value.trim())$("out").scrollIntoView({behavior:"smooth",block:"start"})});
+$("clr").addEventListener("click",()=>{$("p").value="";render();$("p").focus()});
+document.querySelectorAll("[data-ex]").forEach(b=>b.addEventListener("click",()=>{$("p").value=b.dataset.ex;render()}));
+$("cp").addEventListener("click",async()=>{const t=$("tpl").textContent;try{await navigator.clipboard.writeText(t);$("cp").textContent="コピーしました"}catch(e){const r=document.createRange();r.selectNodeContents($("tpl"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cp").textContent="選択しました。コピーしてください"}setTimeout(()=>$("cp").textContent="コピーする",2000)});
+}
+</script>
+</body>
+</html>
