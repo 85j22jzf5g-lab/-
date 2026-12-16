@@ -204,6 +204,7 @@ function result(){
     ${r[0]==="perplexity"||r[1]==="perplexity"?`<li><a href="https://ozaken.blog/?p=388">Perplexity（パープレキシティ）とは？出典つきで調べられるAI検索</a></li>`:""}
     <li><a href="https://ozaken.blog/?p=457">AIに乗り遅れた気がする人へ｜今からの始め方と、少しずつ慣れる最初の7日間</a></li>
     <li><a href="https://ozaken.blog/?p=130">AIを使うときに気をつけたい5つのこと</a></li>
+    <li><a href="/ai-yuryo/">有料プランにするか迷ったら：元が取れる回数の計算</a></li>
   </ul></div>`;
   $("res").hidden=false;
   $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("pr").textContent);$("cmsg").textContent="コピーしました"}catch(e){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents($("pr"));sel.removeAllRanges();sel.addRange(rg);$("cmsg").textContent="コピーできなかったので、文章を選んだ状態にしました"}};

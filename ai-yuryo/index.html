@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AIの有料プランは元が取れる？計算ツール｜ChatGPT Plus・Gemini・Claude Proは月何回使えばいい？</title>
+<meta name="description" content="ChatGPT Plus、Gemini AI Pro、Claude Proなど、AIの有料プランは月に何回使えば元が取れる？月額と、1回で浮く時間・自分の時給を入れるだけで、元が取れる回数がその場でわかる無料計算ツール。">
+<link rel="canonical" href="https://tools.ozaken.blog/ai-yuryo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIの有料プランは元が取れる？計算ツール">
+<meta property="og:description" content="月額・浮く時間・時給を入れるだけで、AIの有料プランが月に何回使えば元が取れるかがわかる無料ツール。">
+<meta property="og:url" content="https://tools.ozaken.blog/ai-yuryo/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"AIの有料プランは何回使えば元が取れますか？","acceptedAnswer":{"@type":"Answer","text":"月額 ÷（1回で浮く時間 × 自分の時給）で目安が出ます。たとえば月3,000円のプランで、1回10分浮き、時給1,500円と考えると、1回あたり250円分なので、月12回使えば元が取れる計算です。"}},
+{"@type":"Question","name":"無料プランのままでも大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"質問や文章づくりは無料プランで一通りできます。無料版の上限に当たって待たされることが増えてきたら、有料プランを考えるくらいの順番で十分です。"}},
+{"@type":"Question","name":"ドル建てのプランは、円でいくらになりますか？","acceptedAnswer":{"@type":"Answer","text":"為替レートで変わります。スマホアプリから申し込むと、ストアの円表示の別の金額になることもあります。申し込む前に公式サイトの料金ページで最新の金額を確かめてください。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--ok:light-dark(#0a7a45,#3ecf8e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:40em}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:900;font-size:17px;margin-bottom:8px;padding:0}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.f{display:flex;align-items:center;gap:8px}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.f span{white-space:nowrap;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.small{font-size:13px;color:var(--sub);margin:6px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.verdict{font-weight:900;font-size:clamp(22px,3vw,28px);line-height:1.3;margin:0 0 4px}
+.verdict.ok{color:var(--ok)}.verdict.ng{color:var(--red)}
+.need{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(48px,9vw,80px);line-height:1;margin:14px 0 2px}
+.need small{font-size:18px;font-family:"Noto Sans JP",sans-serif}
+.cmp{display:grid;gap:10px;margin:18px 0}
+.cmp div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px;font-weight:700}
+.cmp i{display:block;height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.cmp u{display:block;height:100%;text-decoration:none;font-style:normal;font-size:12px;line-height:22px;padding-left:8px;color:#fff;white-space:nowrap;transition:width .25s}
+.cost u{background:var(--ink);color:var(--bg)}
+.val u{background:var(--ok)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.facts div{border-top:3px solid var(--ink);padding-top:6px;font-size:12px;color:var(--sub)}
+.facts strong{display:block;font-family:Archivo,"Noto Sans JP",sans-serif;font-size:20px;color:var(--ink)}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.formula{background:var(--card);border-radius:12px;padding:14px 16px;font-weight:700}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
+th{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+.mbar{display:none}
+@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:20px;font-family:Archivo,"Noto Sans JP",sans-serif}body{padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>AIの有料プランは、元が取れる？</h1>
+  <p class="lead">月額と、AIで1回あたりに浮く時間、自分の時給を入れると、月に何回使えば元が取れるかがその場でわかります。最初に入っている数字は例なので、自分の数字に変えてみてください。</p>
+
+  <div class="app">
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>1. 考えているプラン</legend>
+        <label for="plan">プラン（2026年12月時点の月額）</label>
+        <select id="plan">
+          <option value="usd:20:gpt">ChatGPT Plus（月20ドル）</option>
+          <option value="jpy:725:gplus">Gemini AI Plus（月725円）</option>
+          <option value="jpy:2900:gpro">Gemini AI Pro（月2,900円）</option>
+          <option value="usd:20:claude">Claude Pro（月20ドル）</option>
+          <option value="usd:16.67:claudey">Claude Pro・年払い（年200ドル＝月あたり約16.67ドル）</option>
+          <option value="jpy:3200:copilot">Microsoft 365 Premium（Copilot・月3,200円）</option>
+          <option value="usd:20:pplx">Perplexity Pro（月20ドル）</option>
+          <option value="custom">自分で金額を入れる</option>
+        </select>
+        <div class="two">
+          <div><label for="price">月額</label><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="20"></div>
+          <div><label for="cur">通貨</label><select id="cur"><option value="usd">ドル</option><option value="jpy">円</option></select></div>
+        </div>
+        <div id="rateBox"><label for="rate">1ドルは何円？</label><div class="f"><input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="150"><span>円</span></div><p class="small">150円は計算用の例です。今のレートか、カードの請求に近い金額に変えてください。</p></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. AIで浮く時間</legend>
+        <label for="min">1回使うと、だいたい何分浮く？</label>
+        <div class="f"><input id="min" type="number" inputmode="numeric" min="0" step="1" value="10"><span>分</span></div>
+        <p class="small">メールの下書き、要約、調べものなど、自分でやった場合と比べた目安です。</p>
+        <label for="uses">今、月に何回くらいAIを使っている？</label>
+        <div class="f"><input id="uses" type="number" inputmode="numeric" min="0" step="1" value="20"><span>回</span></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. 自分の時間の値段</legend>
+        <label for="wage">時給にすると、いくらくらい？</label>
+        <div class="f"><input id="wage" type="number" inputmode="numeric" min="0" step="10" value="1500"><span>円</span></div>
+        <p class="small">お給料の時給でも、「この時間ならこのくらいの価値」という自分の感覚でも大丈夫です。</p>
+      </fieldset>
+    </form>
+
+    <a class="mbar" href="#out" id="mbar"><span id="mtxt">元が取れる回数</span><b id="mneed">–</b></a>
+    <div class="out" id="out" aria-live="polite">
+      <p class="verdict" id="verdict">–</p>
+      <p class="note" id="sub" style="margin:0"></p>
+      <div class="need" id="need">–</div>
+      <p class="note" style="margin:0">使えば元が取れる回数（1か月）</p>
+      <div class="cmp">
+        <div class="cost"><span>月額</span><i><u id="bc"></u></i></div>
+        <div class="val"><span>浮く時間の価値</span><i><u id="bv"></u></i></div>
+      </div>
+      <div class="facts">
+        <div><strong id="fy">–</strong>月額（円）</div>
+        <div><strong id="fo">–</strong>1回あたりの価値</div>
+        <div><strong id="fd">–</strong>1日あたりの回数</div>
+      </div>
+      <div class="tip" id="tip"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>計算のしかた</h2>
+  <p class="formula">元が取れる回数 ＝ 月額（円）÷（1回で浮く時間 ÷ 60 × 時給）</p>
+  <p>たとえば、月3,000円のプランで、1回10分浮き、時給1,500円と考えると、1回あたり250円分の時間が浮きます。3,000円 ÷ 250円 ＝ 12なので、月12回使えば元が取れる計算です。</p>
+  <p class="note">浮く時間はあくまで自分の見積もりです。このツールは入れた数字を計算するだけで、どのプランがよいかをすすめるものではありません。入力した数字はこの画面の中だけで計算し、どこにも送っていません。</p>
+
+  <h2 style="margin-top:32px">主なプランの月額（2026年12月時点）</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>AI</th><th>おもな有料プラン（月額）</th></tr></thead>
+    <tbody>
+      <tr><td>ChatGPT</td><td>Plus：20ドル（安いGoプランもあり）</td></tr>
+      <tr><td>Gemini</td><td>AI Plus：725円／AI Pro：2,900円</td></tr>
+      <tr><td>Claude</td><td>Pro：20ドル（年払いは年200ドル）</td></tr>
+      <tr><td>Copilot</td><td>Microsoft 365 Premium：3,200円</td></tr>
+      <tr><td>Perplexity</td><td>Pro：20ドル</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">各社の公式情報をもとにした2026年12月時点の金額です。ドル建てのものは為替で円の金額が変わり、スマホアプリから申し込むと金額が変わることもあります。申し込む前に公式サイトで最新の金額を確かめてください。</p>
+
+  <h2 style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>無料プランのままでも大丈夫ですか？</summary><p>質問や文章づくりは無料プランで一通りできます。無料版の上限に当たって待たされることが増えてきたら、有料プランを考えるくらいの順番で十分です。</p></details>
+    <details><summary>いくつものAIに課金したほうがいいですか？</summary><p>払うなら、いちばん使っている1つだけにすると無駄がありません。GmailやGoogleドキュメントをよく使うならGemini、WordやExcelならCopilot、という選び方もあります。</p></details>
+    <details><summary>年払いにしたほうが得ですか？</summary><p>年払いは割安なことが多いですが、途中でやめても返金されないことがあります。しばらく月払いで使って、使い続けると決めてからにしましょう。</p></details>
+    <details><summary>時間以外のよさは計算に入りますか？</summary><p>入っていません。性能の高いモデルが使える、画像や資料づくりの回数が増える、といった時間以外の理由で選ぶ人もいます。計算結果は判断材料の1つとして使ってください。</p></details>
+  </div>
+
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=251">ChatGPT以外のAIを分野別に整理｜会話型AIの料金比較</a></li>
+    <li><a href="https://ozaken.blog/?p=394">Claude（クロード）とは？得意なこと・苦手なこと・料金プラン</a></li>
+    <li><a href="/ai-erabi/">どのAIにするか迷ったら：AI選び診断</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:NaN};
+const KEY="ai-yuryo";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const k of ["plan","price","cur","rate","min","uses","wage"])if(s[k]!=null&&$(k))$(k).value=s[k]}catch(e){}
+function save(){try{const o={};for(const k of ["plan","price","cur","rate","min","uses","wage"])o[k]=$(k).value;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+$("plan").addEventListener("change",()=>{const v=$("plan").value;if(v!=="custom"){const[c,p]=v.split(":");$("cur").value=c;$("price").value=p}calc()});
+["price","cur"].forEach(id=>$(id).addEventListener("input",()=>{$("plan").value="custom";calc()}));
+["rate","min","uses","wage"].forEach(id=>$(id).addEventListener("input",calc));
+$("f").addEventListener("submit",e=>e.preventDefault());
+function calc(){
+  const usd=$("cur").value==="usd";$("rateBox").hidden=!usd;
+  const price=num("price"),rate=usd?num("rate"):1,min=num("min"),uses=num("uses"),wage=num("wage");
+  const monthly=price*rate,per=min/60*wage;
+  save();
+  if(![monthly,per,uses].every(isFinite)){$("mneed").textContent="–";$("mtxt").textContent="数字を入れてください";$("verdict").textContent="数字を入れてください";$("verdict").className="verdict";$("need").textContent="–";$("sub").textContent="";$("tip").textContent="空欄やマイナスの数字があると計算できません。";return}
+  $("fy").textContent=yen(monthly);$("fo").textContent=yen(per);
+  if(per<=0){$("mneed").textContent="–";$("mtxt").textContent="浮く時間か時給が0です";$("need").innerHTML="–";$("verdict").textContent="浮く時間か時給が0です";$("verdict").className="verdict";$("sub").textContent="";$("fd").textContent="–";$("tip").textContent="1回で浮く時間と時給を入れると、元が取れる回数が出ます。";bars(monthly,0);return}
+  const need=Math.ceil(monthly/per),value=uses*per;
+  $("need").innerHTML=`${need.toLocaleString("ja-JP")}<small> 回</small>`;
+  $("fd").textContent=(need/30).toFixed(1)+"回";
+  let v,cls,tip;
+  if(monthly===0){v="無料で使えています";cls="ok";tip="月額が0円なので、使えば使うほど得になります。"}
+  else if(uses>=need*1.5){v="元が取れそうです";cls="ok";tip=`今の使い方（月${uses}回）なら、浮く時間の価値は月${yen(value)}。月額を十分に上回っています。無料版の上限で待たされることが多いなら、有料にすると気持ちよく使えそうです。`}
+  else if(uses>=need){v="ぎりぎり元が取れます";cls="ok";tip=`今の使い方（月${uses}回）で、月額とほぼ同じくらいの価値です。まずは月払いで1か月試して、使う回数が増えるか見てみるのがおすすめです。`}
+  else{v="今の使い方なら、無料でも十分かも";cls="ng";tip=`今は月${uses}回なので、あと${need-uses}回くらい使うようになると元が取れます。無料版の上限に当たって困ることが増えてから考えても遅くありません。`}
+  $("verdict").textContent=v;$("verdict").className="verdict "+cls;
+  $("sub").textContent=`月額${yen(monthly)} ÷ 1回あたり${yen(per)}`;
+  $("tip").textContent=tip;bars(monthly,value);
+  $("mneed").textContent=need.toLocaleString("ja-JP")+"回";$("mtxt").textContent=v;
+}
+function bars(c,v){const m=Math.max(c,v,1);$("bc").style.width=Math.max(c/m*100,c>0?8:0)+"%";$("bc").textContent=yen(c);$("bv").style.width=Math.max(v/m*100,v>0?8:0)+"%";$("bv").textContent=yen(v)}
+calc();
+}
+</script>
+</body>
+</html>
