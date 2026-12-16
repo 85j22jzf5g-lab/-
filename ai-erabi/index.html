@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI選び診断｜ChatGPT・Gemini・Claude・Copilot・Perplexity、自分に合うのはどれ？</title>
+<meta name="description" content="ChatGPT・Gemini・Claude・Copilot・Perplexity、どれを使えばいい？7つの質問に答えるだけで、使い方に合いそうなAIと、最初に試す頼み方がわかる無料診断。料金の目安も2026年12月時点でまとめています。">
+<link rel="canonical" href="https://tools.ozaken.blog/ai-erabi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI選び診断｜自分に合うAIはどれ？">
+<meta property="og:description" content="7つの質問で、ChatGPT・Gemini・Claude・Copilot・Perplexityから使い方に合いそうなAIがわかる無料診断。">
+<meta property="og:url" content="https://tools.ozaken.blog/ai-erabi/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"ChatGPT・Gemini・Claudeは無料で使えますか？","acceptedAnswer":{"@type":"Answer","text":"どれも無料プランがあり、質問や文章づくりは無料プランで一通りできます。使える回数や機能には上限があり、たくさん使うと時間をおかないと続きが使えないことがあります。"}},
+{"@type":"Question","name":"AIはいくつも使い分けたほうがいいですか？","acceptedAnswer":{"@type":"Answer","text":"最初は1つに決めて使い込むのがおすすめです。物足りなくなったら、調べものはPerplexity、画像はChatGPTやGeminiのように、目的に合わせて2つ目を足せば十分です。"}},
+{"@type":"Question","name":"有料プランにするべきですか？","acceptedAnswer":{"@type":"Answer","text":"まず無料プランで自分の使い方に合うか試してからで遅くありません。払うなら、いちばん使っている1つだけにすると無駄がありません。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 14px}
+.lead{color:var(--sub);margin:0 0 16px;max-width:34em}
+.facts{display:flex;gap:24px;flex-wrap:wrap}
+.facts div{border-top:3px solid var(--ink);padding-top:6px}
+.facts strong{font-family:Archivo,sans-serif;font-size:34px;line-height:1;display:block}
+.facts span{font-size:13px;color:var(--sub)}
+.board{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:6.6em minmax(0,1fr) 2em;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.row i{display:block;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.row u{display:block;height:100%;width:0;background:var(--ink);text-decoration:none;transition:width .3s}
+.row.lead1 u{background:var(--red)}
+.row em{font-style:normal;font-family:Archivo,sans-serif;text-align:right}
+.board small{color:var(--sub);font-size:13px}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.prog .wrap{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.prog small{font-size:13px;font-weight:700;white-space:nowrap}
+ol.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.q{counter-increment:q;border-bottom:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px}
+.q::before{content:counter(q,decimal-leading-zero);font-family:Archivo,sans-serif;font-weight:800;font-size:26px;line-height:1.1;color:var(--line);grid-row:span 2}
+.q.done::before{color:var(--ink)}
+.q p{margin:0;font-weight:700;font-size:17px}
+.ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-top:10px}
+.ch button{font:inherit;font-size:15px;line-height:1.4;text-align:left;min-height:52px;padding:10px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;cursor:pointer}
+.ch button:hover{border-color:var(--ink)}
+.ch button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:52px;padding:10px 28px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:disabled{background:var(--line);color:var(--sub);cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:15px;min-height:46px}
+.hint{font-size:13px;color:var(--sub)}
+#res{border-top:10px solid var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:start}
+.big{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(40px,8vw,72px);line-height:1;margin:6px 0 4px;color:var(--red)}
+.maker{color:var(--sub);font-weight:700;margin:0 0 12px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+h3{font-size:18px;margin:26px 0 10px}
+.why{margin:0;padding-left:1.2em}
+.why li{margin:4px 0}
+.prompt{background:var(--card);border-radius:14px;padding:16px 18px;white-space:pre-wrap;font-size:15px;margin:0}
+.second{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:10px}
+.second strong{font-size:18px}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.tbl{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub)}
+td:first-child{font-weight:900;white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:760px){.hero,.top{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}.q::before{grid-row:auto;font-size:18px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-weight:400;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>自分に合うAIはどれ？<br>AI選び診断</h1>
+    <p class="lead">ChatGPT・Gemini・Claude・Copilot・Perplexity。7つの質問に答えると、使い方に合いそうなAIと、最初に試す頼み方がわかります。答えるたびに、右のグラフが動きます。</p>
+    <div class="facts">
+      <div><strong>7</strong><span>質問</span></div>
+      <div><strong>5</strong><span>AIから選ぶ</span></div>
+      <div><strong>0円</strong><span>登録なし</span></div>
+    </div>
+  </div>
+  <div class="board" id="board" aria-live="polite"></div>
+</div></section>
+
+<div class="prog"><div class="wrap"><div class="bar"><i id="pbar"></i></div><small id="ptxt">0 / 7</small></div></div>
+
+<section class="band"><div class="wrap">
+  <ol class="qs" id="qs"></ol>
+  <div class="go">
+    <button class="btn" id="show" disabled>結果を見る</button>
+    <button class="btn ghost" id="reset">最初からやり直す</button>
+    <span class="hint" id="left">あと7問</span>
+  </div>
+</div></section>
+
+<section class="band" id="res" hidden><div class="wrap" id="resin"></div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>5つのAIの違い（2026年12月時点）</h2>
+  <p>どれも無料で使えて、質問や文章づくりは無料プランで一通りできます。違いは「何と相性がいいか」です。</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>AI</th><th>会社</th><th>向いていること</th><th>おもな有料プラン（月額）</th></tr></thead>
+    <tbody>
+      <tr><td data-l="AI">ChatGPT</td><td data-l="会社">OpenAI</td><td data-l="向いていること">利用者がいちばん多い定番。画像づくりなど機能が幅広い</td><td data-l="有料プラン">Plus：20ドル（安いGoプランもあり）</td></tr>
+      <tr><td data-l="AI">Gemini</td><td data-l="会社">Google</td><td data-l="向いていること">GmailやGoogleドキュメントなど、Googleのサービスと相性がいい</td><td data-l="有料プラン">AI Plus：725円／AI Pro：2,900円</td></tr>
+      <tr><td data-l="AI">Claude</td><td data-l="会社">Anthropic</td><td data-l="向いていること">長い文章の読み書きや、自然な日本語が得意。画像は作れない</td><td data-l="有料プラン">Pro：20ドル</td></tr>
+      <tr><td data-l="AI">Copilot</td><td data-l="会社">Microsoft</td><td data-l="向いていること">WordやExcelなど、Officeの中で使える</td><td data-l="有料プラン">Microsoft 365 Premium：3,200円</td></tr>
+      <tr><td data-l="AI">Perplexity</td><td data-l="会社">Perplexity</td><td data-l="向いていること">調べもの向け。答えに出典（参考にしたサイト）が付く</td><td data-l="有料プラン">Pro：20ドル</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">料金は各社の公式情報をもとにした2026年12月時点の金額です。ドル建てのものは為替で円の金額が変わり、スマホアプリから申し込むと金額が変わることもあります。申し込む前に公式サイトで最新の金額を確かめてください。</p>
+
+  <h2 style="margin-top:36px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>ChatGPT・Gemini・Claudeは無料で使えますか？</summary><p>どれも無料プランがあり、質問や文章づくりは無料プランで一通りできます。使える回数や機能には上限があり、たくさん使うと時間をおかないと続きが使えないことがあります。</p></details>
+    <details><summary>AIはいくつも使い分けたほうがいいですか？</summary><p>最初は1つに決めて使い込むのがおすすめです。物足りなくなったら、調べものはPerplexity、画像はChatGPTやGeminiのように、目的に合わせて2つ目を足せば十分です。</p></details>
+    <details><summary>有料プランにするべきですか？</summary><p>まず無料プランで自分の使い方に合うか試してからで遅くありません。払うなら、いちばん使っている1つだけにすると無駄がありません。</p></details>
+    <details><summary>この診断の結果はどうやって決めていますか？</summary><p>答えごとに、相性のいいAIに点数を足して、合計がいちばん高いAIを表示しています。各AIの特徴は、ブログ「AIでちょっとラクする生活」で各社の公式情報をもとにまとめた内容を使っています。AIの性能を測ったものではなく、「最初に試すならどれか」を決めるための目安です。回答はこの画面の中だけで計算し、どこにも送っていません。</p></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const AI={
+ chatgpt:{n:"ChatGPT",m:"OpenAI",d:"利用者がいちばん多い定番で、文章・相談・画像づくりまで幅広くこなせます。迷ったらまずこれ、と言いやすいAIです。",p:"今日の夕飯の献立を3案出して。冷蔵庫には鶏むね肉、キャベツ、卵があります。調理時間の短い順に並べて、それぞれの買い足しが必要な材料も書いてください。",url:"https://chatgpt.com/"},
+ gemini:{n:"Gemini",m:"Google",d:"GmailやGoogleドキュメントなど、Googleのサービスと相性がいいAIです。画像づくり（Nano Banana）もアプリから試せます。",p:"次のメールの要点を3行でまとめて、返信の下書きを丁寧な言い方で作って。\n（ここにメールの本文を貼る。名前や連絡先は消しておく）",url:"https://gemini.google.com/"},
+ claude:{n:"Claude",m:"Anthropic",d:"長い文章や資料をまとめて読むことと、自然な日本語で書くことが得意なAIです。画像や動画は作れません。",p:"次の文章を、意味を変えずに読みやすく直して。直した理由も箇条書きで教えてください。\n（ここに文章を貼る）",url:"https://claude.ai/"},
+ copilot:{n:"Copilot",m:"Microsoft",d:"WordやExcelなど、Officeの中で使えるAIです。ふだんの仕事でOfficeを使う時間が長い人ほど、手間が減らせます。",p:"この表の売上の列から、月ごとの合計と前月比を出す方法を教えて。Excelの関数で、セルの番地も例として書いてください。",url:"https://copilot.microsoft.com/"},
+ perplexity:{n:"Perplexity",m:"Perplexity",d:"調べもの向けのAIで、答えに出典（参考にしたサイト）が付きます。答えの根拠をあとから自分で確かめたい人に向いています。",p:"一人暮らしの電気代の平均を、公的な統計をもとに教えて。出典のページ名と、いつの数字かも書いてください。",url:"https://www.perplexity.ai/"}
+};
+const K=Object.keys(AI);
+const Q=[
+ {t:"AIでいちばんやりたいことは？",c:[["文章を書く・直す",{claude:2,chatgpt:1}],["調べもの・情報集め",{perplexity:2,gemini:1}],["画像やイラストも作りたい",{chatgpt:2,gemini:2}],["いろいろ幅広く試したい",{chatgpt:2,gemini:1}]]},
+ {t:"ふだんよく使うサービスは？",c:[["Gmail・Googleドキュメント",{gemini:3}],["Word・Excel・Teams",{copilot:3}],["LINEやブラウザくらい",{chatgpt:1,claude:1}],["特に決まっていない",{chatgpt:1}]]},
+ {t:"長いPDFや資料を、まとめて読ませたいことは？",c:[["よくある",{claude:2,gemini:1}],["ときどきある",{claude:1}],["ほとんどない",{}]]},
+ {t:"答えの根拠（出典）は、どのくらい気になる？",c:[["自分で確かめたいので、とても気になる",{perplexity:3}],["ある程度は気になる",{perplexity:1,gemini:1}],["まずは答えがほしい",{chatgpt:1}]]},
+ {t:"画像やイラストも作りたい？",c:[["よく作りたい",{chatgpt:2,gemini:2}],["たまに",{chatgpt:1,gemini:1}],["文章だけで十分",{claude:1}]]},
+ {t:"文章の仕上がりで、いちばん気にするのは？",c:[["自然な日本語であること",{claude:2}],["情報が多く入っていること",{perplexity:1,chatgpt:1}],["表やリストで整っていること",{copilot:1,chatgpt:1}]]},
+ {t:"使い方を調べるときに安心なのは？",c:[["使っている人が多く、情報が見つけやすい",{chatgpt:2}],["ふだんのアカウントで、そのまま使える",{gemini:1,copilot:1}],["特にこだわらない",{}]]}
+];
+let A=new Array(Q.length).fill(-1);
+try{const s=JSON.parse(localStorage.getItem("ai-erabi")||"null");if(Array.isArray(s)&&s.length===Q.length)A=s}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("ai-erabi",JSON.stringify(A))}catch(e){}};
+$("qs").innerHTML=Q.map((q,i)=>`<li class="q" id="q${i}"><p>${q.t}</p><div class="ch" role="group" aria-label="${q.t}">${q.c.map((c,j)=>`<button id="a${i}-${j}" data-i="${i}" data-j="${j}" aria-pressed="false">${c[0]}</button>`).join("")}</div></li>`).join("");
+function score(){const s={};K.forEach(k=>s[k]=0);A.forEach((j,i)=>{if(j<0)return;const w=Q[i].c[j][1];for(const k in w)s[k]+=w[k]});return s}
+const rank=s=>[...K].sort((a,b)=>s[b]-s[a]||K.indexOf(a)-K.indexOf(b));
+function board(){const s=score(),r=rank(s),mx=Math.max(1,...K.map(k=>s[k])),any=A.some(j=>j>=0);
+  $("board").innerHTML=r.map((k,i)=>`<div class="row${any&&i===0?" lead1":""}"><span>${AI[k].n}</span><i><u style="width:${s[k]/mx*100}%"></u></i><em>${s[k]}</em></div>`).join("")+`<small>${any?"いま、いちばん相性がいいのは "+AI[r[0]].n:"答えると、相性のいいAIのグラフが伸びます"}</small>`}
+function paint(){Q.forEach((q,i)=>{$("q"+i).classList.toggle("done",A[i]>=0);q.c.forEach((c,j)=>$(`a${i}-${j}`).setAttribute("aria-pressed",A[i]===j))});
+  const n=A.filter(j=>j>=0).length;$("pbar").style.width=n/Q.length*100+"%";$("ptxt").textContent=`${n} / ${Q.length}`;$("show").disabled=n<Q.length;$("left").textContent=n<Q.length?`あと${Q.length-n}問`:"全部答えました";board()}
+function result(){
+  const s=score(),r=rank(s),a=AI[r[0]],b=AI[r[1]];
+  const why=[];A.forEach((j,i)=>{const w=Q[i].c[j][1];if(w[r[0]])why.push(`「${Q[i].c[j][0]}」と答えた`)});
+  $("resin").innerHTML=`<div class="top"><div>
+    <div class="hint">あなたが最初に試すなら</div>
+    <div class="big">${a.n}</div><p class="maker">${a.m}</p>
+    <p>${a.d}</p>
+    <h3>そう判定した理由</h3><ul class="why">${why.slice(0,4).map(x=>`<li>${x}</li>`).join("")}</ul>
+    <h3>最初に試す頼み方（コピーして使えます）</h3>
+    <pre class="prompt" id="pr">${a.p}</pre>
+    <div class="go" style="margin-top:12px"><button class="btn ghost" id="copy">頼み方をコピー</button><a class="btn" href="${a.url}" rel="noopener" target="_blank">${a.n}を開く（公式）</a><span class="hint" id="cmsg"></span></div>
+  </div><div>
+    <h3 style="margin-top:0">2番目に相性がいいAI</h3>
+    <div class="second"><strong>${b.n}</strong><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">${b.d}</p></div>
+    <h3>使い方のコツ</h3>
+    <p style="font-size:15px">最初は1つに決めて使い込むのがおすすめです。名前や住所、パスワードなどの個人情報は入れないこと、お金・健康・法律のことはAIの答えだけで決めないことも押さえておきましょう。</p>
+  </div></div>
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=251">ChatGPT以外のAIを分野別に整理｜会話型AIの料金比較</a></li>
+    ${r[0]==="claude"||r[1]==="claude"?`<li><a href="https://ozaken.blog/?p=394">Claude（クロード）とは？得意なこと・苦手なこと・料金プラン</a></li>`:""}
+    ${r[0]==="perplexity"||r[1]==="perplexity"?`<li><a href="https://ozaken.blog/?p=388">Perplexity（パープレキシティ）とは？出典つきで調べられるAI検索</a></li>`:""}
+    <li><a href="https://ozaken.blog/?p=457">AIに乗り遅れた気がする人へ｜今からの始め方と、少しずつ慣れる最初の7日間</a></li>
+    <li><a href="https://ozaken.blog/?p=130">AIを使うときに気をつけたい5つのこと</a></li>
+  </ul></div>`;
+  $("res").hidden=false;
+  $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("pr").textContent);$("cmsg").textContent="コピーしました"}catch(e){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents($("pr"));sel.removeAllRanges();sel.addRange(rg);$("cmsg").textContent="コピーできなかったので、文章を選んだ状態にしました"}};
+  $("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;A[i]=+b.dataset.j;save();paint();if(!$("res").hidden)result();
+  const nx=A.findIndex((v,j)=>j>i&&v<0);if(nx>=0)$("q"+nx).scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("show").onclick=result;
+$("reset").onclick=()=>{A=new Array(Q.length).fill(-1);save();$("res").hidden=true;paint();$("qs").scrollIntoView()};
+paint();
+}
+</script>
+</body>
+</html>
