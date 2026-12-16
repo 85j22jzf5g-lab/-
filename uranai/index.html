@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>今日のひとこと占い｜3枚から1枚引くだけ。今日のひとことと、AIに頼んでみること</title>
+<meta name="description" content="伏せられた3枚のカードから1枚選ぶだけの、無料のひとこと占い。今日のひとこと・小さな行動・ラッキーカラーと、今日AIに頼んでみるとよさそうなことがわかります。毎日新しいカードが引けます。">
+<link rel="canonical" href="https://tools.ozaken.blog/uranai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="今日のひとこと占い｜3枚から1枚引くだけ">
+<meta property="og:description" content="3枚のカードから1枚選ぶだけ。今日のひとことと、AIに頼んでみることがわかる無料の占い。毎日引けます。">
+<meta property="og:url" content="https://tools.ozaken.blog/uranai/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/uranai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/uranai.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"今日のひとこと占いは、1日に何回引けますか？","acceptedAnswer":{"@type":"Answer","text":"1日1回です。同じ日にもう一度開くと、その日に引いたカードが表示されます。日付が変わると、新しいカードが引けます。"}},
+{"@type":"Question","name":"結果はどうやって決まりますか？","acceptedAnswer":{"@type":"Answer","text":"日付ごとに24枚のカードから3枚が並び、選んだ位置のカードが出ます。気分転換として楽しむための占いで、何かを当てたり決めたりするものではありません。"}},
+{"@type":"Question","name":"「AIに頼んでみること」はどのAIで使えますか？","acceptedAnswer":{"@type":"Answer","text":"ChatGPT・Gemini・Claudeなど、どのチャット型AIでも使えます。無料プランで大丈夫です。〇〇のところは自分のことに変えて使ってください。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(32px,5.4vw,54px);line-height:1.1;margin:0 0 12px}
+.date{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:800;font-size:18px;margin:0 0 6px;color:var(--red)}
+.lead{color:var(--sub);margin:0 0 8px;max-width:38em}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,24px);max-width:720px;margin:24px 0 0}
+.c{perspective:900px;aspect-ratio:2/3;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.c:disabled{cursor:default}
+.c .in{position:relative;display:block;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.c.open .in{transform:rotateY(180deg)}
+.c .bk,.c .fr{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;text-align:center}
+.c .bk{background:var(--red);color:#fff;border:6px solid var(--ink);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 10px,transparent 10px 20px)}
+.c .bk b{font-family:Archivo,sans-serif;font-size:clamp(30px,7vw,56px);line-height:1}
+.c .bk small{display:block;font-weight:700;font-size:clamp(11px,2vw,14px);margin-top:6px}
+.c .fr{transform:rotateY(180deg);background:var(--card);border:3px solid var(--ink);padding:8px}
+.c .fr .e{font-size:clamp(34px,8vw,64px);line-height:1}
+.c .fr strong{display:block;font-size:clamp(14px,2.6vw,20px);margin-top:6px}
+.c:not(:disabled):hover .bk{transform:translateY(-4px)}
+.c:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:16px}
+.c.dim{opacity:.4}
+.hint{font-size:14px;color:var(--sub);margin:14px 0 0}
+#res{border-top:10px solid var(--ink)}
+#res[hidden]{display:none}
+.kicker{font-weight:700;color:var(--sub);margin:0}
+.rh{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 4px}
+.rh .e{font-size:clamp(48px,9vw,72px);line-height:1}
+h2{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:0}
+.mood{display:inline-block;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;border-radius:999px;padding:4px 14px;margin-top:6px}
+.msg{font-size:clamp(18px,2.4vw,22px);font-weight:900;line-height:1.55;margin:18px 0 0;max-width:30em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:22px;align-items:start}
+.box{background:var(--card);border-radius:14px;padding:16px 18px}
+.box h3{font-size:15px;margin:0 0 6px;color:var(--sub)}
+.box p{margin:0;font-weight:700}
+.sw{display:inline-block;width:1em;height:1em;border-radius:50%;vertical-align:-.12em;margin-right:6px;border:1px solid var(--line)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:inherit;font-weight:900;font-size:15px;min-height:46px;padding:8px 22px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.x{background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.blog{background:var(--soft);border-radius:14px;padding:16px 18px;margin-top:18px}
+.blog a{font-weight:700}
+.tmr{font-size:14px;color:var(--sub);margin-top:18px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.note{font-size:13px;color:var(--sub)}
+.more{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.more ul{margin:6px 0 0;padding-left:1.2em}
+.more a{font-weight:700}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.c .in{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <p class="date" id="today"></p>
+  <h1>今日のひとこと占い</h1>
+  <p class="lead">気になるカードを1枚選んでください。今日のひとことと、小さな行動、今日AIに頼んでみるとよさそうなことがわかります。</p>
+  <div class="deck" id="deck"></div>
+  <p class="hint" id="hint">直感で、1枚どうぞ。</p>
+</div></section>
+
+<section class="band" id="res" hidden aria-live="polite"><div class="wrap">
+  <p class="kicker" id="rk">今日のあなたのカードは</p>
+  <div class="rh"><span class="e" id="re"></span><div><h2 id="rn"></h2><span class="mood" id="rm"></span></div></div>
+  <p class="msg" id="rmsg"></p>
+  <div class="grid">
+    <div>
+      <div class="box"><h3>今日の小さな行動</h3><p id="ract"></p></div>
+      <div class="box" style="margin-top:12px"><h3>ラッキーカラー</h3><p><span class="sw" id="rsw"></span><span id="rcol"></span></p></div>
+      <div class="btns">
+        <a class="btn x" id="sx" href="#" target="_blank" rel="noopener">Xでシェアする</a>
+        <a class="btn red" id="try" href="/uranai/" hidden>自分も引いてみる</a>
+      </div>
+      <p class="tmr" id="tmr">明日また、新しいカードが引けます。</p>
+    </div>
+    <div>
+      <div class="box"><h3>今日AIに頼んでみること</h3>
+        <pre id="rp"></pre>
+        <div class="btns"><button class="btn" id="cp" type="button">コピーする</button></div>
+        <p class="note" style="margin:8px 0 0">〇〇のところを自分のことに変えて、ChatGPT・Gemini・Claudeなど好きなAIに貼ってみてください。</p>
+      </div>
+      <div class="blog"><strong>くわしいやり方はブログで</strong><br><a id="rb" href="#"></a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2 style="font-size:clamp(22px,3vw,30px);margin-bottom:14px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>1日に何回引けますか？</summary><p>1日1回です。同じ日にもう一度開くと、その日に引いたカードが表示されます。日付が変わると、新しいカードが引けます。</p></details>
+    <details><summary>結果はどうやって決まりますか？</summary><p>日付ごとに24枚のカードから3枚が並び、選んだ位置のカードが出ます。気分転換として楽しむための占いで、何かを当てたり決めたりするものではありません。</p></details>
+    <details><summary>「AIに頼んでみること」はどのAIで使えますか？</summary><p>ChatGPT・Gemini・Claudeなど、どのチャット型AIでも使えます。無料プランで大丈夫です。名前や住所などの個人情報は入れないようにしてください。</p></details>
+  </div>
+  <div class="more"><strong>ほかの診断もどうぞ</strong><ul>
+    <li><a href="/ai-type/">AIの使い方16タイプ診断</a></li>
+    <li><a href="/ai-erabi/">AI選び診断：自分に合うAIはどれ？</a></li>
+    <li><a href="/">診断・計算ツールの一覧</a></li>
+  </ul></div>
+  <p class="note">この占いは遊びとして楽しめるように作ったものです。大事なことは、占いの結果ではなく自分で決めてください。</p>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// [絵, 名前, 今日の調子, ひとこと, 小さな行動, AIに頼むこと, 記事ID, 記事名, 色名, 色]
+const C=[
+ ["🗼","灯台","追い風の日","迷ったら、先に目的を一行で書くと進みやすい日。","今日いちばん終わらせたいことを、1つだけ決める。","今日やることを書き出すので、優先順位をつけて3つに絞ってください。\n（ここにやることを書く）",575,"日記・1日の振り返りをAIと一緒にする方法","白","#ffffff"],
+ ["🌱","双葉","ととのえる日","小さく始めたことが、少しずつ育ちそうな日。","気になっていた場所を、ほんの少しだけ片付ける。","片付けたい場所は〇〇です。小さな作業に分けて、今日できる順に並べてください。",539,"片付けをAIで進める方法","若草色","#8fcf5a"],
+ ["🍳","フライパン","のんびりの日","食卓から元気をもらえる日。","冷蔵庫を見て、使い切りたい食材を1つ決める。","冷蔵庫に〇〇と〇〇があります。かんたんに作れる夕飯を3つ教えてください。",128,"ChatGPTで献立と買い物リストを一緒に作る方法","オレンジ","#f39a2b"],
+ ["✉️","便せん","つながる日","ひとこと伝えると、気持ちが軽くなる日。","最近お世話になった人を、1人思い浮かべる。","〇〇さんにお礼を伝えたいです。短くて、気持ちが伝わる文を考えてください。",549,"お礼状・季節の挨拶文をAIで下書きする方法","桜色","#f6b6c8"],
+ ["🗺️","地図","挑戦の日","知らない場所に、ヒントがありそうな日。","行ってみたい場所を1つ、メモに残す。","予算〇〇円で、日帰りで行ける〇〇周辺のおでかけプランを考えてください。",531,"AIで旅行の計画を立てる方法","空色","#7cc4ee"],
+ ["🎀","リボン","つながる日","誰かを喜ばせる準備がはかどる日。","身近な人の好きなものを、1つ思い出す。","〇〇が好きな人へのプレゼントを考えています。予算〇〇円で、候補を5つ出してください。",551,"プレゼント選びをAIに相談する方法","赤","#e4002b"],
+ ["📷","カメラ","ひらめきの日","身近なものに、小さな発見がありそうな日。","気になったものを、1枚写真に撮っておく。","（写真を見せて）これは何ですか？使い方も教えてください。",573,"スマホの写真をAIに見せて聞く方法","銀色","#c0c4c8"],
+ ["📓","ノート","ととのえる日","書き出すと、頭がすっきりする日。","寝る前に、今日あったことを3行書く。","今日の出来事を書くので、よかったことを1つ見つけてください。\n（ここに今日のことを書く）",575,"日記・1日の振り返りをAIと一緒にする方法","紺色","#1f3a6e"],
+ ["👟","スニーカー","挑戦の日","体を動かすと、気分が上がりそうな日。","いつもより少しだけ、歩く道を変えてみる。","自宅でできる、道具なしの軽い運動を5つ教えてください。初心者です。",537,"AIで筋トレメニューを作る方法","黄緑","#b5d334"],
+ ["📚","本","ひらめきの日","読んだものが、あとで力になる日。","読みかけの本を、数ページだけ開く。","読んだ本の感想をうまく言葉にしたいです。質問をして、私の考えを引き出してください。",802,"読んだ本の要約・感想メモをAIと作る方法","茶色","#8a5a35"],
+ ["🌍","地球儀","挑戦の日","新しい言葉に出会えそうな日。","英語のフレーズを、1つだけ覚えてみる。","中学レベルの英語で話しかけてください。私が間違えたら、直してください。",793,"英会話の練習相手をAIにしてもらう方法","青","#2a6fd6"],
+ ["📮","ポスト","ととのえる日","後回しにしていた連絡が、片づきそうな日。","返していないメッセージに、1つだけ返事をする。","この誘いを、相手が嫌な気持ちにならないように断る返信を考えてください。\n（ここに届いたメッセージを貼る）",547,"角が立たない断り方・お詫びLINEをAIで作る方法","薄紫","#b9a6e0"],
+ ["🧮","そろばん","ととのえる日","数字を見直すと、気持ちに余裕が出る日。","毎月払っているものを、1つ思い出してみる。","毎月払っているものを書き出すので、年間でいくらになるか表にしてください。\n（ここに書き出す）",533,"AIで固定費を見直す方法","金色","#d4a72c"],
+ ["📦","段ボール","挑戦の日","次の準備を始めるのに、ちょうどいい日。","来月の予定で、準備がいるものを1つ確かめる。","〇〇の準備でやることを、順番と期限つきでリストにしてください。",535,"引っ越しのやることリストをAIで作る方法","ベージュ","#e3cfa8"],
+ ["🍱","お弁当箱","のんびりの日","明日の自分に、やさしくできる日。","明日の朝の準備を、1つだけ今夜のうちにやっておく。","明日のお弁当を作ります。前の日の夜にやることと、朝にやることに分けてください。",561,"お弁当・作り置きの段取りをAIで組む方法","黄色","#f5d63d"],
+ ["❓","はてな","ひらめきの日","「なんで？」が楽しくなる日。","気になった言葉を、1つ調べてみる。","〇〇について、小学生にもわかるように、たとえ話で説明してください。",814,"難しい用語をAIにかみ砕いてもらう方法","水色","#8fd8e8"],
+ ["🎤","マイク","挑戦の日","話す準備が、実を結びそうな日。","人前で話す予定があれば、最初のひとことだけ決める。","〇〇について話します。聞かれそうな質問を5つ出してください。",803,"発表・プレゼンの準備をAIに手伝ってもらう方法","赤紫","#b0306e"],
+ ["📅","カレンダー","ととのえる日","予定を組むと、時間が生まれる日。","今週の空き時間を、1つ見つけておく。","今週の予定を書くので、すき間の時間で〇〇を進める計画を立ててください。\n（ここに予定を書く）",851,"社会人の勉強時間をAIと作る方法","緑","#2f9e5b"],
+ ["🖊️","ペン","ひらめきの日","言葉が、すっと出てきそうな日。","書きたいことを、箇条書きでメモしておく。","このメモを、読みやすい文章に整えてください。内容は変えないでください。\n（ここにメモを貼る）",129,"AIに文章を添削・リライトしてもらう方法","黒","#111111"],
+ ["📱","スマホ","ひらめきの日","誰かに話したくなることがありそうな日。","今日ちょっとうれしかったことを、1つ思い出す。","今日あったことから、SNSに投稿する文の案を3つ考えてください。名前や場所は入れないでください。\n（ここに今日のことを書く）",717,"SNSのネタ切れをAIで解消する方法","ピンク","#ff8fb1"],
+ ["🧾","レシート","ととのえる日","小さな記録が、あとで役に立つ日。","今日のレシートを、1枚とっておく。","このレシートの内容を、食費・日用品などの費目ごとに分けてください。\n（ここにレシートの内容を書く）",747,"家計簿が続かない人のためのAI活用","灰色","#9a9a9a"],
+ ["🃏","カード","挑戦の日","覚えたことが、身につきやすい日。","覚えたいことを、1つだけ書き出す。","このメモから、問題と答えのカードを5枚作ってください。\n（ここにメモを貼る）",849,"ノートやプリントから暗記カードをAIで作る方法","山吹色","#f0a500"],
+ ["☕","マグカップ","のんびりの日","一度立ち止まると、うまくいく日。","飲み物を1杯いれて、ひと息つく。","最近ちょっとバタバタしています。家でできる、気分転換になる小さなことを5つ提案してください。",97,"生成AIの使い方｜毎日の「ちょっと面倒」を任せる5つの例","ラベンダー","#c8b6f0"],
+ ["🔑","鍵","追い風の日","止まっていたことが、動き出しそうな日。","途中で止まっている作業の、次の一手だけ書いておく。","〇〇が途中で止まっています。次にやることを、1つだけ提案してください。",457,"AIに乗り遅れた気がする人へ｜今からの始め方","琥珀色","#d98a1c"]
+];
+const KEY="uranai";
+const pad=n=>String(n).padStart(2,"0");
+const jst=()=>{const d=new Date(Date.now()+9*3600e3);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:d.getUTCDay()}};
+const T=jst(),dk=T.y+"-"+pad(T.m)+"-"+pad(T.d);
+$("today").textContent=T.y+"年"+T.m+"月"+T.d+"日（"+"日月火水木金土"[T.w]+"）のカード";
+// 日付から3枚を決める（同じ日はいつも同じ並び）
+function rnd(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+let h=2166136261;for(const ch of dk){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}
+const r=rnd(h),idx=[...C.keys()];for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+const three=idx.slice(0,3);
+let saved=null;try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.d===dk&&Number.isInteger(s.p)&&s.p>=0&&s.p<3)saved=s.p}catch(e){}
+const deck=$("deck");
+three.forEach((ci,p)=>{
+  const b=document.createElement("button");b.type="button";b.className="c";b.setAttribute("aria-label",(p+1)+"枚目のカードを引く");
+  b.innerHTML="<span class='in'><span class='bk'><span><b>"+(p+1)+"</b><small>タップでめくる</small></span></span><span class='fr'><span><span class='e'></span><strong></strong></span></span></span>";
+  b.querySelector(".fr .e").textContent=C[ci][0];b.querySelector(".fr strong").textContent=C[ci][1];
+  b.addEventListener("click",()=>pick(p,true));deck.appendChild(b)});
+function pick(p,anim){
+  [...deck.children].forEach((b,i)=>{b.disabled=true;if(i===p){b.classList.add("open");b.setAttribute("aria-label",C[three[i]][1]+"のカード")}else b.classList.add("dim")});
+  try{localStorage.setItem(KEY,JSON.stringify({d:dk,p}))}catch(e){}
+  $("hint").textContent="今日のカードを引きました。日付が変わると、また引けます。";
+  const go=()=>show(three[p],true);
+  if(anim&&!matchMedia("(prefers-reduced-motion:reduce)").matches)setTimeout(go,650);else go();
+}
+function show(ci,mine){
+  const [e,n,m,msg,act,pr,pid,pname,col,hex]=C[ci];
+  $("res").hidden=false;
+  $("rk").textContent=mine?"今日のあなたのカードは":"このカードは";
+  $("re").textContent=e;$("rn").textContent=n;$("rm").textContent=m;$("rmsg").textContent=msg;
+  $("ract").textContent=act;$("rcol").textContent=col;$("rsw").style.background=hex;
+  $("rp").textContent=pr;
+  $("rb").href="https://ozaken.blog/?p="+pid;$("rb").textContent=pname;
+  const url="https://tools.ozaken.blog/uranai/?c="+(ci+1);
+  const txt=(mine?"今日のひとこと占いは「"+n+"」のカード。":"今日のひとこと占い「"+n+"」のカード。")+"\n"+msg+"\nラッキーカラーは"+col+"\n#今日のひとこと占い";
+  $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url);
+  $("try").hidden=!!mine;$("tmr").hidden=!mine;
+  if(mine){const y=$("res").getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+}
+$("cp").addEventListener("click",async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("rp").textContent);b.textContent="コピーしました"}catch(e){b.textContent="コピーできませんでした"}setTimeout(()=>b.textContent="コピーする",2000)});
+const q=parseInt(new URLSearchParams(location.search).get("c"),10);
+if(saved!=null)pick(saved,false);
+else if(q>=1&&q<=C.length){show(q-1,false);$("try").href="#deck";$("try").addEventListener("click",e=>{e.preventDefault();deck.scrollIntoView({behavior:"smooth",block:"center"})})}
+}
+</script>
+</body>
+</html>
