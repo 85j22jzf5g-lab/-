@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tools.ozaken.blog/sitemap.xml

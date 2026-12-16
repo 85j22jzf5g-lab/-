@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>業界向き不向き診断｜AIでちょっとラクする生活</title>
+<meta name="description" content="18の質問に答えるだけで、仕事の興味の6タイプと向いていそうな業界・職種の例がわかる無料の業界診断。就活中の人にも、転職を考え中の人にも。登録不要。">
+<link rel="canonical" href="https://tools.ozaken.blog/industry/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="業界向き不向き診断｜AIでちょっとラクする生活">
+<meta property="og:description" content="18の質問に答えるだけで、向いていそうな業界と職種の例がわかる無料診断。">
+<meta property="og:url" content="https://tools.ozaken.blog/industry/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{color:inherit;text-decoration:none;font-weight:900;font-size:15px;letter-spacing:.02em}
+.logo b{color:var(--red)}
+.mode{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.mode button{font:inherit;font-size:14px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(32px,5.4vw,52px);line-height:1.1;margin:0 0 14px}
+.lead{color:var(--sub);margin:0 0 18px;max-width:34em}
+.facts{display:flex;gap:24px;flex-wrap:wrap}
+.facts div{border-top:3px solid var(--ink);padding-top:6px}
+.facts strong{font-family:Archivo,sans-serif;font-size:34px;line-height:1;display:block}
+.facts span{font-size:13px;color:var(--sub)}
+svg{display:block;width:100%;max-width:420px;margin:0 auto;height:auto}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.prog .wrap{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.prog small{font-size:13px;font-weight:700;white-space:nowrap}
+ol.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.q{counter-increment:q;border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px}
+.q::before{content:counter(q,decimal-leading-zero);font-family:Archivo,sans-serif;font-weight:800;font-size:26px;line-height:1.1;color:var(--line);grid-row:span 2}
+.q.done::before{color:var(--ink)}
+.q p{margin:0;font-weight:700;font-size:17px}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.sc button{font:inherit;font-size:13px;line-height:1.3;min-height:48px;padding:6px 4px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.sc button:hover{border-color:var(--ink)}
+.sc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:52px;padding:10px 28px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer}
+.btn:disabled{background:var(--line);color:var(--sub);cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:15px;min-height:46px}
+.hint{font-size:13px;color:var(--sub)}
+#res{border-top:10px solid var(--ink)}
+.code{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,120px);line-height:.9;letter-spacing:.02em}
+.code b{color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:12px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:10px 0 8px}
+h3{font-size:18px;margin:28px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.chips.hot li{background:var(--red);border-color:var(--red);color:#fff}
+.chips.light li{border-color:var(--line);font-weight:400}
+.rank{display:grid;gap:10px;margin:6px 0 0}
+.rank div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;align-items:center;gap:10px;font-size:14px}
+.rank i{display:block;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.rank i u{display:block;height:100%;background:var(--ink);text-decoration:none}
+.rank div:first-child i u{background:var(--red)}
+.rank em{font-style:normal;font-family:Archivo,sans-serif;font-weight:800;text-align:right}
+.sub2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.sub2 article{background:var(--card);border-radius:14px;padding:18px}
+.sub2 h4{margin:0 0 6px;font-size:17px}
+.sub2 p{margin:0 0 10px;font-size:14px;color:var(--sub)}
+.next{background:var(--soft);border-radius:14px;padding:20px;margin-top:28px}
+.next ol{margin:6px 0 0;padding-left:1.4em}
+.next li{margin:4px 0}
+.ad{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--sub);font-size:14px;margin-top:20px}
+.note{font-size:13px;color:var(--sub);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+@media(max-width:760px){.hero,.top{grid-template-columns:minmax(0,1fr)}.sub2{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:320px}.q{grid-template-columns:minmax(0,1fr)}.q::before{grid-row:auto;font-size:18px}}
+@media(max-width:420px){.sc button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}.foot a{color:inherit}
+body{margin:0}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a>
+  <div class="mode" role="group" aria-label="いまの状況">
+    <button id="m-job" aria-pressed="true">就活中</button>
+    <button id="m-change" aria-pressed="false">転職を考え中</button>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>あなたに向いている業界は？</h1>
+    <p class="lead">18の質問に「あてはまる〜あてはまらない」で答えるだけ。答えるたびに右の六角形が育って、仕事の興味のかたちが見えてきます。</p>
+    <div class="facts">
+      <div><strong>18</strong><span>質問</span></div>
+      <div><strong>6</strong><span>興味のタイプ</span></div>
+      <div><strong>0円</strong><span>登録なし</span></div>
+    </div>
+  </div>
+  <svg id="hex" viewBox="0 0 340 320" role="img" aria-label="6つの興味タイプのグラフ"></svg>
+</div></section>
+
+<div class="prog"><div class="wrap"><div class="bar"><i id="pbar"></i></div><small id="ptxt">0 / 18</small></div></div>
+
+<section class="band"><div class="wrap">
+  <ol class="qs" id="qs"></ol>
+  <div class="go">
+    <button class="btn" id="show" disabled>結果を見る</button>
+    <button class="btn ghost" id="reset">最初からやり直す</button>
+    <span class="hint" id="left">あと18問</span>
+  </div>
+</div></section>
+
+<section class="band" id="res" hidden><div class="wrap" id="resin"></div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const T={
+R:{n:"現実型",k:"つくる・動かす",d:"手や体を動かして、目に見える形にするのが得意なタイプ。道具や機械、ものづくりの現場で力を発揮しやすい。",s:["手先・体を使った作業","しくみを理解して直す力","現場での段取り"],ind:["メーカー（製造）","自動車・機械","建設・住宅","電力・ガス・インフラ","食品メーカー","物流"],job:["技術職","施工管理","生産管理","整備・メンテナンス"]},
+I:{n:"研究型",k:"しらべる・考える",d:"「なぜ？」を追いかけて、筋道立てて答えを出すのが得意なタイプ。データや知識を使う仕事と相性がいい。",s:["調べて分析する力","ひとりで深く考える集中力","根拠を大事にする姿勢"],ind:["IT・ソフトウェア","製薬・化学","研究開発（メーカー）","調査・シンクタンク","医療機器","データ分析"],job:["エンジニア","研究職","データアナリスト","品質保証"]},
+A:{n:"芸術型",k:"表現する",d:"自分のアイデアを、文章や絵、映像などのかたちにするのが得意なタイプ。自由度の高い仕事でいきいきしやすい。",s:["発想力","見た目や言葉へのこだわり","ゼロから形にする力"],ind:["広告・マーケティング","出版・メディア","ゲーム・エンタメ","Web制作・デザイン","アパレル","放送・映像"],job:["デザイナー","編集・ライター","企画","クリエイター"]},
+S:{n:"社会型",k:"人を支える",d:"人の話を聞いたり教えたりして、誰かの役に立つことにやりがいを感じるタイプ。人と関わる仕事で強みが出やすい。",s:["相手の気持ちをくむ力","教える・伝える力","チームを支える気配り"],ind:["教育","医療・福祉","人材サービス","ホテル・観光","公務（住民サービス）","NPO・団体"],job:["講師・トレーナー","人事","接客・サービス","相談員"]},
+E:{n:"企業型",k:"まとめる・引っぱる",d:"目標に向かって人を動かし、結果を出すことに燃えるタイプ。交渉やリーダー役が求められる場面で力を発揮しやすい。",s:["人を巻きこむ力","交渉・説得力","結果へのこだわり"],ind:["商社","不動産（仲介・開発）","金融（営業）","コンサルティング","小売・流通","ベンチャー企業"],job:["営業","事業企画","店長・マネージャー","経営企画"]},
+C:{n:"慣習型",k:"整える・正確に",d:"決まったルールや手順を守って、ミスなく正確に進めるのが得意なタイプ。数字や書類を扱う仕事で信頼されやすい。",s:["正確さ・ていねいさ","整理整頓の力","計画どおりに進める力"],ind:["銀行・信用金庫","保険","官公庁・自治体","会計事務所","物流（管理部門）","インフラ（事務部門）"],job:["経理・財務","総務","一般事務","品質管理"]}
+};
+const ORD=["R","I","A","S","E","C"];
+const Q=[
+["R","手を動かして、物を組み立てたり直したりするのが好き"],
+["I","「なぜそうなるのか」を、納得いくまで調べたくなる"],
+["A","文章・絵・音楽・映像などで、何かを表現するのが好き"],
+["S","人の相談にのったり、何かを教えたりするのが好き"],
+["E","目標を決めて、人をまとめて進めるのが好き"],
+["C","決まった手順どおりに、正確に進めるのが得意"],
+["R","机に向かうより、現場や外で体を動かすほうがいい"],
+["I","データや数字から、答えを見つけるのが楽しい"],
+["A","決まったやり方より、自分なりの工夫を入れたい"],
+["S","誰かに「ありがとう」と言われると、いちばんやる気が出る"],
+["E","人を説得したり、交渉したりするのは苦にならない"],
+["C","書類やデータを、きれいに整理するのが好き"],
+["R","機械や道具、乗り物のしくみに興味がある"],
+["I","ひとりで集中して、じっくり考える時間が好き"],
+["A","デザインや見た目のよさが、つい気になる"],
+["S","チームの雰囲気をよくするために、自分から動くほうだ"],
+["E","売上や順位など、結果がはっきり出る勝負が好き"],
+["C","計画を立てて、そのとおりに進むと安心する"]
+];
+const LB=["あてはまらない","あまり","どちらとも","ややあてはまる","あてはまる"];
+let A=new Array(Q.length).fill(0),mode="job";
+try{const s=JSON.parse(localStorage.getItem("ind-shindan")||"null");if(s&&Array.isArray(s.a)&&s.a.length===Q.length){A=s.a;mode=s.m==="change"?"change":"job"}}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("ind-shindan",JSON.stringify({a:A,m:mode}))}catch(e){}};
+
+$("qs").innerHTML=Q.map((q,i)=>`<li class="q" id="q${i}"><p>${q[1]}</p><div class="sc" role="group" aria-label="${q[1]}">${LB.map((l,v)=>`<button id="a${i}-${v+1}" data-i="${i}" data-v="${v+1}" aria-pressed="false">${l}</button>`).join("")}</div></li>`).join("");
+
+const scores=()=>{const s={};ORD.forEach(k=>s[k]=0);Q.forEach((q,i)=>{if(A[i])s[q[0]]+=A[i]});return s};
+const answered=()=>A.filter(Boolean).length;
+
+function hex(){
+  const s=scores(),cx=170,cy=160,R=110,pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+  let g="";
+  [1,.66,.33].forEach(f=>{g+=`<polygon points="${ORD.map((k,i)=>pt(i,R*f).join(",")).join(" ")}" fill="none" stroke="var(--line)" stroke-width="${f===1?2:1}"/>`});
+  ORD.forEach((k,i)=>{const[x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
+  const poly=ORD.map((k,i)=>pt(i,Math.max(6,R*s[k]/15)).join(",")).join(" ");
+  g+=`<polygon points="${poly}" fill="var(--red)" fill-opacity=".18" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`;
+  ORD.forEach((k,i)=>{const[x,y]=pt(i,Math.max(6,R*s[k]/15));g+=`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--red)"/>`;
+    const[lx,ly]=pt(i,R+30);g+=`<text x="${lx}" y="${ly-4}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${T[k].n}</text><text x="${lx}" y="${ly+13}" text-anchor="middle" font-size="11" fill="var(--sub)">${T[k].k}</text>`});
+  $("hex").innerHTML=g;
+}
+function paint(){
+  Q.forEach((q,i)=>{$("q"+i).classList.toggle("done",!!A[i]);for(let v=1;v<=5;v++)$(`a${i}-${v}`).setAttribute("aria-pressed",A[i]===v)});
+  const n=answered();$("pbar").style.width=(n/Q.length*100)+"%";$("ptxt").textContent=`${n} / ${Q.length}`;
+  $("show").disabled=n<Q.length;$("left").textContent=n<Q.length?`あと${Q.length-n}問`:"全部答えました";
+  $("m-job").setAttribute("aria-pressed",mode==="job");$("m-change").setAttribute("aria-pressed",mode==="change");
+  hex();
+}
+function result(){
+  const s=scores(),rk=[...ORD].sort((a,b)=>s[b]-s[a]||ORD.indexOf(a)-ORD.indexOf(b));
+  const [a,b,c]=rk,ta=T[a],tb=T[b],tc=T[c];
+  const both=[...ta.ind.slice(0,4),...tb.ind.slice(0,2)];
+  const steps=mode==="job"
+    ?["気になった業界を2〜3個えらんで、その業界の大手企業と中小企業を1社ずつ調べる","会社説明会やインターンで、実際の1日の仕事の流れを聞く","OB・OG訪問や社員座談会で「向いている人・向いていない人」を質問する"]
+    :["今の仕事で「楽しい」「つらい」と感じる作業を書き出して、結果のタイプと比べる","求人サイトで、気になった業界の求人を眺めて職種名と仕事内容を調べる","業界を変えるか職種を変えるか、どちらが近道か、転職エージェントに相談してみる"];
+  $("resin").innerHTML=`
+  <div class="top">
+    <div>
+      <div class="hint">あなたの興味のタイプ</div>
+      <div class="code"><b>${a}</b>${b}${c}</div>
+      <h2>${ta.n}（${ta.k}）がいちばん強いタイプ</h2>
+      <p>${ta.d}</p>
+      <h3>向いていそうな業界</h3>
+      <ul class="chips hot">${both.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <h3>合いそうな職種の例</h3>
+      <ul class="chips">${[...ta.job,...tb.job.slice(0,2)].map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">タイプ別のスコア</h3>
+      <div class="rank">${rk.map(k=>`<div><span>${T[k].n}</span><i><u style="width:${s[k]/15*100}%"></u></i><em>${s[k]}</em></div>`).join("")}</div>
+      <h3>強みになりやすいこと</h3>
+      <ul class="chips light">${ta.s.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div>
+  </div>
+  <h3>2番目・3番目のタイプ</h3>
+  <div class="sub2">${[tb,tc].map(t=>`<article><h4>${t.n}（${t.k}）</h4><p>${t.d}</p><ul class="chips light">${t.ind.slice(0,4).map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")}</div>
+  <div class="next"><strong>${mode==="job"?"就活中のあなたへ：次にやること":"転職を考え中のあなたへ：次にやること"}</strong><ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+  <div class="ad">広告枠（試作のため空き）<br>${mode==="job"?"就活サイト・逆求人サービスなど":"転職サイト・転職エージェントなど"}</div>
+  <div class="go"><button class="btn ghost" id="copy">結果をコピー</button><span class="hint" id="cmsg"></span></div>
+  <p class="note">この診断は、アメリカの心理学者ホランドが考えた「職業興味の6タイプ」の考え方をもとに、このサイトで独自に作った簡易版です。正式な検査（VPI職業興味検査など）ではありません。業界や職種は一例で、向き・不向きを決めるものではありません。実際の仕事内容は、説明会や求人情報、働いている人の話で確かめてください。</p>`;
+  $("res").hidden=false;
+  $("copy").onclick=async()=>{const t=`業界向き不向き診断の結果：${a}${b}${c}（いちばん強いのは${ta.n}）\n向いていそうな業界：${both.join("、")}`;
+    try{await navigator.clipboard.writeText(t);$("cmsg").textContent="コピーしました"}catch(e){$("cmsg").textContent="コピーできませんでした"}};
+  $("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;A[i]=+b.dataset.v;save();paint();
+  if(!$("res").hidden)result();
+  const nx=A.findIndex((v,j)=>j>i&&!v);if(nx>=0&&matchMedia("(max-width:760px)").matches){$("q"+nx).scrollIntoView({block:"center",behavior:"smooth"})}});
+$("show").onclick=result;
+$("reset").onclick=()=>{A=new Array(Q.length).fill(0);save();$("res").hidden=true;paint();$("qs").scrollIntoView()};
+$("m-job").onclick=()=>{mode="job";save();paint();if(!$("res").hidden)result()};
+$("m-change").onclick=()=>{mode="change";save();paint();if(!$("res").hidden)result()};
+paint();
+}
+</script>
+
+</body>
+</html>
