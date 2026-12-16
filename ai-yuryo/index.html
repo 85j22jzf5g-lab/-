@@ -107,9 +107,9 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
         </select>
         <div class="two">
           <div><label for="price">月額</label><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="20"></div>
-          <div><label for="cur">通貨</label><select id="cur"><option value="usd">ドル</option><option value="jpy">円</option></select></div>
+          <div><label for="cur">通貨</label><select id="cur"><option value="jpy">円</option><option value="usd" selected>米ドル</option><option value="eur">ユーロ</option><option value="gbp">英ポンド</option><option value="aud">豪ドル</option><option value="cad">カナダドル</option><option value="chf">スイスフラン</option><option value="cny">中国人民元</option></select></div>
         </div>
-        <div id="rateBox"><label for="rate">1ドルは何円？</label><div class="f"><input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="150"><span>円</span></div><p class="small">150円は計算用の例です。今のレートか、カードの請求に近い金額に変えてください。</p></div>
+        <div id="rateBox"><label for="rate" id="rateL">1米ドルは何円？</label><div class="f"><input id="rate" type="number" inputmode="decimal" min="1" step="0.1" value="150"><span>円</span></div><p class="small" id="rateN">150円は計算用の例です。今のレートか、カードの請求に近い金額に変えてください。</p></div>
       </fieldset>
       <fieldset>
         <legend>2. AIで浮く時間</legend>
@@ -189,15 +189,23 @@ const $=id=>document.getElementById(id);
 const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
 const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:NaN};
 const KEY="ai-yuryo";
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const k of ["plan","price","cur","rate","min","uses","wage"])if(s[k]!=null&&$(k))$(k).value=s[k]}catch(e){}
+const CUR={usd:["米ドル",150],eur:["ユーロ",165],gbp:["英ポンド",195],aud:["豪ドル",100],cad:["カナダドル",110],chf:["スイスフラン",180],cny:["中国人民元",21]};
+let rates={};
+try{rates=JSON.parse(localStorage.getItem(KEY+"-rates")||"{}")||{}}catch(e){}
+let lastCur=null;
+function syncRate(){const c=$("cur").value;if(c===lastCur||!CUR[c]){lastCur=c;return}lastCur=c;const r=rates[c]!=null?rates[c]:CUR[c][1];$("rate").value=r;$("rateL").textContent="1"+CUR[c][0]+"は何円？";$("rateN").textContent=rates[c]!=null?"前に入れたレートです。今のレートか、カードの請求に近い金額に変えてください。":CUR[c][1]+"円は計算用の例です。今のレートか、カードの請求に近い金額に変えてください。"}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const k of ["plan","price","cur","rate","min","uses","wage"])if(s[k]!=null&&$(k))$(k).value=s[k];if(s&&s.cur&&CUR[s.cur]&&rates[s.cur]==null&&s.rate)rates[s.cur]=s.rate}catch(e){}
+if(!$("cur").value)$("cur").value="usd";
+{const c=$("cur").value;lastCur=c;if(CUR[c]){$("rateL").textContent="1"+CUR[c][0]+"は何円？";if(rates[c]!=null)$("rateN").textContent="前に入れたレートです。今のレートか、カードの請求に近い金額に変えてください。";else{$("rate").value=CUR[c][1];$("rateN").textContent=CUR[c][1]+"円は計算用の例です。今のレートか、カードの請求に近い金額に変えてください。"}}}
 function save(){try{const o={};for(const k of ["plan","price","cur","rate","min","uses","wage"])o[k]=$(k).value;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 $("plan").addEventListener("change",()=>{const v=$("plan").value;if(v!=="custom"){const[c,p]=v.split(":");$("cur").value=c;$("price").value=p}calc()});
 ["price","cur"].forEach(id=>$(id).addEventListener("input",()=>{$("plan").value="custom";calc()}));
-["rate","min","uses","wage"].forEach(id=>$(id).addEventListener("input",calc));
+$("rate").addEventListener("input",()=>{const c=$("cur").value;if(CUR[c]){rates[c]=$("rate").value;try{localStorage.setItem(KEY+"-rates",JSON.stringify(rates))}catch(e){}}calc()});
+["min","uses","wage"].forEach(id=>$(id).addEventListener("input",calc));
 $("f").addEventListener("submit",e=>e.preventDefault());
 function calc(){
-  const usd=$("cur").value==="usd";$("rateBox").hidden=!usd;
-  const price=num("price"),rate=usd?num("rate"):1,min=num("min"),uses=num("uses"),wage=num("wage");
+  syncRate();const fx=$("cur").value!=="jpy";$("rateBox").hidden=!fx;
+  const price=num("price"),rate=fx?num("rate"):1,min=num("min"),uses=num("uses"),wage=num("wage");
   const monthly=price*rate,per=min/60*wage;
   save();
   if(![monthly,per,uses].every(isFinite)){$("mneed").textContent="–";$("mtxt").textContent="数字を入れてください";$("verdict").textContent="数字を入れてください";$("verdict").className="verdict";$("need").textContent="–";$("sub").textContent="";$("tip").textContent="空欄やマイナスの数字があると計算できません。";return}
