@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>転職タイプ診断｜AIでちょっとラクする生活</title>
+<meta name="description" content="辞める？残る？15の質問に答えるだけで、仕事の中身と会社・環境への満足度から、今の自分に近い動き方が5タイプでわかる無料の転職診断。登録不要。">
+<link rel="canonical" href="https://tools.ozaken.blog/tenshoku/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="転職タイプ診断｜AIでちょっとラクする生活">
+<meta property="og:description" content="15の質問で、今の自分に近い動き方が5タイプでわかる無料の転職診断。">
+<meta property="og:url" content="https://tools.ozaken.blog/tenshoku/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{color:inherit;text-decoration:none;font-weight:900;font-size:15px;letter-spacing:.02em}
+.logo b{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(32px,5.4vw,52px);line-height:1.1;margin:0 0 14px}
+.lead{color:var(--sub);margin:0 0 18px;max-width:34em}
+.facts{display:flex;gap:24px;flex-wrap:wrap}
+.facts div{border-top:3px solid var(--ink);padding-top:6px}
+.facts strong{font-family:Archivo,sans-serif;font-size:34px;line-height:1;display:block}
+.facts span{font-size:13px;color:var(--sub)}
+svg{display:block;width:100%;max-width:400px;margin:0 auto;height:auto}
+.tired{max-width:400px;margin:10px auto 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.tired i{display:block;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.tired u{display:block;height:100%;width:0;background:var(--ink);text-decoration:none;transition:width .25s}
+.tired.hi u{background:var(--red)}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.prog .wrap{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.prog small{font-size:13px;font-weight:700;white-space:nowrap}
+h3.grp{font-size:14px;color:var(--sub);margin:28px 0 0;font-weight:700}
+h3.grp:first-child{margin-top:0}
+ol.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.q{counter-increment:q;border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px}
+.q::before{content:counter(q,decimal-leading-zero);font-family:Archivo,sans-serif;font-weight:800;font-size:26px;line-height:1.1;color:var(--line);grid-row:span 2}
+.q.done::before{color:var(--ink)}
+.q p{margin:0;font-weight:700;font-size:17px}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.sc button{font:inherit;font-size:13px;line-height:1.3;min-height:48px;padding:6px 4px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.sc button:hover{border-color:var(--ink)}
+.sc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:52px;padding:10px 28px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:disabled{background:var(--line);color:var(--sub);cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:15px;min-height:46px}
+.hint{font-size:13px;color:var(--sub)}
+#res{border-top:10px solid var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:start}
+.big{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(34px,6vw,56px);line-height:1.1;margin:4px 0 10px}
+.big b{color:var(--red)}
+h3{font-size:18px;margin:26px 0 10px}
+.meter{display:grid;gap:10px}
+.meter div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14px}
+.meter i{display:block;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.meter u{display:block;height:100%;background:var(--ink);text-decoration:none}
+.meter em{font-style:normal;font-family:Archivo,sans-serif;font-weight:800;text-align:right}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;background:var(--card);border-radius:12px;padding:14px}
+.steps li::before{content:counter(s);font-family:Archivo,sans-serif;font-weight:800;font-size:22px;line-height:1.2;color:var(--red)}
+.warn{background:var(--soft);border-radius:14px;padding:16px 18px;margin-top:18px;font-size:15px}
+.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:8px}
+.others div{border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.others div.me{border-color:var(--red)}
+.others strong{display:block;font-size:15px}
+.ad{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--sub);font-size:14px;margin-top:22px}
+.link{margin-top:18px;background:var(--card);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.note{font-size:13px;color:var(--sub);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+@media(max-width:760px){.hero,.top{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:320px}.q{grid-template-columns:minmax(0,1fr)}.q::before{grid-row:auto;font-size:18px}}
+@media(max-width:420px){.sc button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}.foot a{color:inherit}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>辞める？残る？<br>転職タイプ診断</h1>
+    <p class="lead">15の質問に答えると、「仕事の中身」と「会社・環境」への満足度から、いまの自分に近い動き方がわかります。答えるたびに、右の地図の点が動きます。</p>
+    <div class="facts">
+      <div><strong>15</strong><span>質問</span></div>
+      <div><strong>5</strong><span>タイプ</span></div>
+      <div><strong>0円</strong><span>登録なし</span></div>
+    </div>
+  </div>
+  <div>
+    <svg id="map" viewBox="0 0 340 340" role="img" aria-label="仕事の中身と会社・環境の満足度の地図"></svg>
+    <div class="tired" id="tired"><span>疲れ度</span><i><u id="tbar"></u></i><span id="tval">–</span></div>
+  </div>
+</div></section>
+
+<div class="prog"><div class="wrap"><div class="bar"><i id="pbar"></i></div><small id="ptxt">0 / 15</small></div></div>
+
+<section class="band"><div class="wrap">
+  <div id="qs"></div>
+  <div class="go">
+    <button class="btn" id="show" disabled>結果を見る</button>
+    <button class="btn ghost" id="reset">最初からやり直す</button>
+    <span class="hint" id="left">あと15問</span>
+  </div>
+</div></section>
+
+<section class="band" id="res" hidden><div class="wrap" id="resin"></div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const G=[
+ {k:"job",t:"仕事の中身について",q:[["今の仕事の内容そのものは、おもしろいと感じる",1],["今の仕事で身につくスキルは、この先も役に立ちそうだ",1],["同じ仕事なら、別の会社でも続けたいと思う",1],["仕事の内容を考えると「本当はほかのことがしたい」と思う",-1]]},
+ {k:"env",t:"会社・職場について",q:[["職場の人間関係には、おおむね満足している",1],["給料や待遇は、仕事の量に見合っている",1],["会社の方針や将来に、大きな不安はない",1],["働く時間や休みの取りやすさに、不満がある",-1]]},
+ {k:"tire",t:"いまの状態について",q:[["休みの日も、仕事のことが頭から離れない",1],["朝、仕事に行くのがつらい日が多い",1],["最近、仕事以外のことをする元気が残っていない",1]]},
+ {k:"go",t:"変化への気持ちについて",q:[["新しい仕事を一から覚えることに、わくわくする",1],["収入が一時的に下がっても、やりたいことを優先したい",1],["転職サイトや求人を、すでに見たことがある",1],["今の会社の中で、ほかの部署の仕事にも興味がある",1]]}
+];
+const Q=[];G.forEach(g=>g.q.forEach(q=>Q.push({g:g.k,t:q[0],w:q[1]})));
+const LB=["あてはまらない","あまり","どちらとも","ややあてはまる","あてはまる"];
+const TY={
+ stay:{n:"今の職場で調整型",s:"仕事も職場も、おおむね合っています",d:"仕事の中身にも会社にも大きな不満はなさそうです。辞めるより、今の場所で働き方を少し変えるほうが近道かもしれません。",st:["いちばん気になっていることを1つだけ書き出す（仕事量、評価、人など）","上司との面談や1on1で、その1つを具体的に相談してみる","資格や講座など、今の仕事の延長で伸ばせるスキルを1つ選ぶ"],ad:"スキルアップ講座・オンライン学習など"},
+ inside:{n:"社内で挑戦型",s:"会社は好き、でも仕事の中身を変えたい",d:"職場や待遇には不満が少ない一方で、仕事の内容にはもの足りなさがありそうです。会社を変える前に、社内の異動や新しい役割を探してみる価値があります。",st:["社内公募や異動の制度があるか、人事や社内の資料で確かめる","興味のある部署の人に、仕事の中身を聞いてみる","その部署で役立ちそうなスキルを、今のうちに少しずつ学ぶ"],ad:"スキルアップ講座・オンライン学習など"},
+ same:{n:"同じ職種で転職型",s:"仕事は好き、でも会社が合っていない",d:"仕事の内容には満足していて、不満は会社や職場の環境のほうにありそうです。同じ職種のまま、条件や雰囲気の合う会社を探すのがいちばん近い選び方です。",st:["「ゆずれない条件」を3つまで書き出す（給料、勤務時間、人間関係など）","転職サイトで、今と同じ職種の求人を条件で絞って眺めてみる","今の会社で身についたスキルと実績を、箇条書きにしておく"],ad:"転職サイト・転職エージェントなど"},
+ change:{n:"キャリアチェンジ型",s:"仕事の中身も、会社も変えたい",d:"仕事の内容にも職場にも、もの足りなさを感じていそうです。職種そのものを変える選択肢を考えてもいい時期かもしれません。ただし未経験の仕事への転職は準備が大切です。",st:["業界診断で、自分の興味に合いそうな業界・職種を見てみる","気になる職種の求人で「求められるスキル」を調べて、今の自分との差を書き出す","その差を埋めるための勉強や資格を1つ決めて、始めてみる"],ad:"転職エージェント・未経験向けの転職サービスなど"},
+ rest:{n:"ひと休み優先型",s:"いまは、まず回復を",d:"疲れがかなりたまっているようです。この状態で大きな決断をすると、あとで後悔しやすくなります。転職を考えるのは、少し元気が戻ってからでも遅くありません。",st:["休みの日は、仕事の連絡を見ない時間をつくる","信頼できる人に、今の状況を話してみる","つらさが続くときは、医療機関や公的な相談窓口に相談する"],ad:""}
+};
+let A=new Array(Q.length).fill(0);
+try{const s=JSON.parse(localStorage.getItem("tenshoku-shindan")||"null");if(Array.isArray(s)&&s.length===Q.length)A=s}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("tenshoku-shindan",JSON.stringify(A))}catch(e){}};
+
+let n0=0;
+$("qs").innerHTML=G.map(g=>`<h3 class="grp">${g.t}</h3><ol class="qs" start="${n0+1}" style="counter-reset:q ${n0}">${g.q.map((q,j)=>{const i=n0+j;return `<li class="q" id="q${i}"><p>${q[0]}</p><div class="sc" role="group" aria-label="${q[0]}">${LB.map((l,v)=>`<button id="a${i}-${v+1}" data-i="${i}" data-v="${v+1}" aria-pressed="false">${l}</button>`).join("")}</div></li>`}).join("")}${(n0+=g.q.length,"")}</ol>`).join("");
+
+function sc(){
+  const o={};G.forEach(g=>{let s=0,c=0;Q.forEach((q,i)=>{if(q.g===g.k&&A[i]){s+=q.w>0?A[i]:6-A[i];c++}});o[g.k]=c?Math.round((s/c-1)/4*100):null});return o;
+}
+function typeOf(s){
+  if(s.tire!==null&&s.tire>=70)return"rest";
+  const j=s.job??50,e=s.env??50;
+  if(j>=50&&e>=50)return"stay";if(j<50&&e>=50)return"inside";if(j>=50&&e<50)return"same";return"change";
+}
+function map(){
+  const s=sc(),P=40,W=260,x=P+W*((s.job??50)/100),y=P+W*(1-(s.env??50)/100),t=typeOf(s);
+  const q=[[P,P,"社内で挑戦","inside"],[P+W/2,P,"今の職場で調整","stay"],[P,P+W/2,"キャリアチェンジ","change"],[P+W/2,P+W/2,"同じ職種で転職","same"]];
+  let g=q.map(([a,b,l,k])=>`<rect x="${a}" y="${b}" width="${W/2}" height="${W/2}" fill="${k===t&&A.some(Boolean)?"var(--soft)":"transparent"}" stroke="var(--line)"/><text x="${a+W/4}" y="${b+W/4+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${k===t&&A.some(Boolean)?"var(--red)":"var(--sub)"}">${l}</text>`).join("");
+  g+=`<rect x="${P}" y="${P}" width="${W}" height="${W}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=`<text x="${P+W/2}" y="${P+W+26}" text-anchor="middle" font-size="12" fill="var(--sub)">仕事の中身の満足 →</text>`;
+  g+=`<text x="${P-14}" y="${P+W/2}" text-anchor="middle" font-size="12" fill="var(--sub)" transform="rotate(-90 ${P-14} ${P+W/2})">会社・環境の満足 →</text>`;
+  if(A.some(Boolean))g+=`<circle cx="${x}" cy="${y}" r="14" fill="var(--red)" fill-opacity=".2"/><circle cx="${x}" cy="${y}" r="7" fill="var(--red)"/><text x="${x}" y="${y-18}" text-anchor="middle" font-size="12" font-weight="900" fill="var(--red)">いま</text>`;
+  $("map").innerHTML=g;
+  const tv=s.tire;$("tbar").style.width=(tv??0)+"%";$("tval").textContent=tv===null?"–":tv;$("tired").classList.toggle("hi",tv!==null&&tv>=70);
+}
+function paint(){
+  Q.forEach((q,i)=>{$("q"+i).classList.toggle("done",!!A[i]);for(let v=1;v<=5;v++)$(`a${i}-${v}`).setAttribute("aria-pressed",A[i]===v)});
+  const n=A.filter(Boolean).length;$("pbar").style.width=(n/Q.length*100)+"%";$("ptxt").textContent=`${n} / ${Q.length}`;
+  $("show").disabled=n<Q.length;$("left").textContent=n<Q.length?`あと${Q.length-n}問`:"全部答えました";map();
+}
+function result(){
+  const s=sc(),k=typeOf(s),t=TY[k],quad=k==="rest"?typeOf({...s,tire:0}):null;
+  const lowGo=s.go<40&&(k==="change"||k==="same");
+  $("resin").innerHTML=`
+  <div class="top">
+    <div>
+      <div class="hint">あなたに近いのは</div>
+      <div class="big"><b>${t.n}</b></div>
+      <p style="font-weight:700;margin:0 0 6px">${t.s}</p>
+      <p>${t.d}</p>
+      ${k==="rest"?`<div class="warn">疲れを除いて考えると、地図の上では「${TY[quad].n}」の位置にいます。元気が戻ったら、もう一度診断してみてください。</div>`:""}
+      ${lowGo?`<div class="warn">「変化への気持ち」はまだ控えめです。すぐに動かず、まずは求人を眺めて情報を集めるところからで十分です。</div>`:""}
+      <h3>次にやること</h3>
+      <ol class="steps">${t.st.map(x=>`<li><span>${x}</span></li>`).join("")}</ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">あなたのスコア</h3>
+      <div class="meter">${[["仕事の中身の満足","job"],["会社・環境の満足","env"],["疲れ度","tire"],["変化への気持ち","go"]].map(([l,key])=>`<div><span>${l}</span><i><u style="width:${s[key]}%;${key==="tire"&&s[key]>=70?"background:var(--red)":""}"></u></i><em>${s[key]}</em></div>`).join("")}</div>
+      <h3>5つのタイプ</h3>
+      <div class="others">${Object.entries(TY).map(([kk,v])=>`<div class="${kk===k?"me":""}"><strong>${v.n}</strong>${v.s}</div>`).join("")}</div>
+    </div>
+  </div>
+  ${k==="change"||k==="inside"?`<div class="link"><span>向いていそうな業界・職種も見てみる</span><a class="btn ghost" href="/industry/">業界向き不向き診断へ</a></div>`:""}
+  ${t.ad?`<div class="ad">広告枠（試作のため空き）<br>${t.ad}</div>`:""}
+  <div class="go"><button class="btn ghost" id="copy">結果をコピー</button><span class="hint" id="cmsg"></span></div>
+  <p class="note">この診断は、このサイトが独自に作った簡易的なものです。転職するべきかどうかを決めるものではありません。点数は答えから計算した目安です。強い疲れや、眠れない・食欲がないといった状態が続くときは、診断より先に、医療機関や公的な相談窓口に相談してください。</p>`;
+  $("res").hidden=false;
+  $("copy").onclick=async()=>{const txt=`転職タイプ診断の結果：${t.n}（${t.s}）`;try{await navigator.clipboard.writeText(txt);$("cmsg").textContent="コピーしました"}catch(e){$("cmsg").textContent="コピーできませんでした"}};
+  $("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;A[i]=+b.dataset.v;save();paint();if(!$("res").hidden)result();
+  const nx=A.findIndex((v,j)=>j>i&&!v);if(nx>=0&&matchMedia("(max-width:760px)").matches)$("q"+nx).scrollIntoView({block:"center",behavior:"smooth"})});
+$("show").onclick=result;
+$("reset").onclick=()=>{A=new Array(Q.length).fill(0);save();$("res").hidden=true;paint();$("qs").scrollIntoView()};
+paint();
+}
+</script>
+
+</body>
+</html>

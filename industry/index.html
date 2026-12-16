@@ -216,6 +216,7 @@ function result(){
   <h3>2番目・3番目のタイプ</h3>
   <div class="sub2">${[tb,tc].map(t=>`<article><h4>${t.n}（${t.k}）</h4><p>${t.d}</p><ul class="chips light">${t.ind.slice(0,4).map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")}</div>
   <div class="next"><strong>${mode==="job"?"就活中のあなたへ：次にやること":"転職を考え中のあなたへ：次にやること"}</strong><ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+  ${mode==="change"?`<div class="next" style="background:var(--card);margin-top:16px">辞めるか残るかで迷っているなら <a href="/tenshoku/" style="font-weight:900;color:var(--red)">転職タイプ診断</a> もどうぞ。</div>`:""}
   <div class="ad">広告枠（試作のため空き）<br>${mode==="job"?"就活サイト・逆求人サービスなど":"転職サイト・転職エージェントなど"}</div>
   <div class="go"><button class="btn ghost" id="copy">結果をコピー</button><span class="hint" id="cmsg"></span></div>
   <p class="note">この診断は、アメリカの心理学者ホランドが考えた「職業興味の6タイプ」の考え方をもとに、このサイトで独自に作った簡易版です。正式な検査（VPI職業興味検査など）ではありません。業界や職種は一例で、向き・不向きを決めるものではありません。実際の仕事内容は、説明会や求人情報、働いている人の話で確かめてください。</p>`;
