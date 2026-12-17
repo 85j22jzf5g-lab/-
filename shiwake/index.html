@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AIに任せる作業の仕分け｜任せる・下書きだけ・自分でやるに分ける無料ツール（ChatGPT・Gemini・Claude）</title>
+<meta name="description" content="自分の作業を入れて、頻度・作業の中身・個人情報の有無・間違えたときの影響を選ぶと、「AIに任せる」「下書きだけAI」「自分でやる」に仕分けます。人が確認するところと、そのまま使える頼み方つき。入力はどこにも送りません。">
+<link rel="canonical" href="https://tools.ozaken.blog/shiwake/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIに任せる作業の仕分け｜任せる・下書きだけ・自分でやる">
+<meta property="og:description" content="作業ごとに4つ選ぶだけで、AIに任せていいもの・下書きだけ頼むもの・自分でやるものに分かれます。確認するところと頼み方つき。">
+<meta property="og:url" content="https://tools.ozaken.blog/shiwake/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/shiwake.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/shiwake.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"AIに任せていい作業と、任せないほうがいい作業の違いは？","acceptedAnswer":{"@type":"Answer","text":"目安は「間違えたときにすぐ気づけて、直すのが簡単か」です。メールの下書き・要約・アイデア出しのように、自分で読めば間違いに気づける作業は任せやすく、お金・契約・健康・法律のように間違いの影響が大きいものは、AIには下書きや整理だけを頼み、決めるのは人にします。"}},
+{"@type":"Question","name":"仕事でAIを使うとき、まず何を確認すればいいですか？","acceptedAnswer":{"@type":"Answer","text":"会社のルールです。使っていいAIサービスと、入力していい情報（顧客情報や社外秘を入れていいか）が決まっていることが多いので、先に確認してください。ルールがない場合も、実名や顧客の情報は「A社」「〇〇さん」のように置きかえてから使うのが安心です。"}},
+{"@type":"Question","name":"このツールに入れた作業は、どこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。仕分けはこの画面の中だけで行います。入力内容は次に開いたときのために、使っているブラウザの中にだけ保存されます。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--ok:light-dark(#0a7a45,#3ecf8e);--mid:light-dark(#b26a00,#f0b14a);--warn:light-dark(#fff6d6,#2e2608)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:42em}
+.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+.lbl{font-weight:900;font-size:17px;margin:0 0 8px}
+.task{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.task .top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.task .no{font-family:Archivo,sans-serif;font-weight:900;color:var(--red);width:22px;flex:none}
+.task input{font:inherit;font-size:16px;flex:1;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.task .del{min-height:40px;padding:4px 12px;font-size:13px;border-width:1px;border-color:var(--line)}
+.sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sel label{display:block;font-size:12px;font-weight:700;color:var(--sub)}
+.sel select{font:inherit;font-size:15px;width:100%;min-height:44px;margin-top:2px;padding:6px 4px 6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.ex{font-size:13px;color:var(--sub);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;min-height:36px;padding:4px 12px;border-width:1px;border-color:var(--line)}
+.small{font-size:13px;color:var(--sub);margin:10px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sum div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(32px,6vw,44px);line-height:1.1}
+.sum span{font-size:12px;font-weight:700;color:var(--sub)}
+.s1 b{color:var(--ok)}.s2 b{color:var(--mid)}.s3 b{color:var(--red)}
+.first{background:var(--bg);border-left:6px solid var(--ok);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:14px}
+.first strong{display:block;font-size:16px}
+.res{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.res>li{background:var(--bg);border-radius:12px;padding:12px 14px;border-left:6px solid var(--line)}
+.res>li.b1{border-left-color:var(--ok)}.res>li.b2{border-left-color:var(--mid)}.res>li.b3{border-left-color:var(--red)}
+.res .h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.res .h strong{font-size:16px}
+.tag{font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;color:#fff}
+.b1 .tag{background:var(--ok)}.b2 .tag{background:var(--mid)}.b3 .tag{background:var(--red)}
+.res p{margin:6px 0 0;font-size:14px}
+.res .ck{font-size:13px;color:var(--sub);margin:6px 0 0;padding-left:1.2em}
+.res details{margin-top:8px}
+.res summary{font-size:13px;font-weight:700;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;margin:6px 0 0}
+.cp{min-height:36px;font-size:13px;padding:4px 12px;margin-top:6px}
+.share{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;margin-top:14px}
+.empty{color:var(--sub);font-size:14px;margin:12px 0 0}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.pts{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:p}
+.pts li{background:var(--card);border-radius:12px;padding:12px 16px;counter-increment:p}
+.pts li::before{content:counter(p);font-family:Archivo,sans-serif;font-weight:900;color:var(--red);margin-right:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+.mbar{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:16px}body{padding-bottom:64px}}
+@media(max-width:380px){.sel{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>AIに任せる作業の仕分け</h1>
+  <p class="lead">ふだんの作業を入れて、4つの質問を選ぶだけ。「AIに任せる」「下書きだけAI」「自分でやる」に分けて、人が確認するところと、そのまま使える頼み方を出します。</p>
+
+  <div class="app">
+    <div>
+      <p class="lbl">仕分けたい作業（8つまで）</p>
+      <div id="list"></div>
+      <div class="row">
+        <button type="button" class="main" id="add">＋ 作業を追加</button>
+        <button type="button" id="clr">全部消す</button>
+      </div>
+      <p class="ex">よくある作業から追加する</p>
+      <div class="chips" id="chips"></div>
+      <p class="small">入力した作業はこの画面の中だけで仕分けていて、どこにも送りません（次に開いたときのために、このブラウザの中にだけ保存します）。</p>
+      <p class="small">「影響が大きい」は、お金・契約・健康・法律にかかわるもののことです。「置きかえ不可」は、実名や顧客の情報を入れないとできない作業のことです。</p>
+    </div>
+
+    <div class="out" id="out" aria-live="polite">
+      <div class="sum">
+        <div class="s1"><b id="n1">0</b><span>AIに任せる</span></div>
+        <div class="s2"><b id="n2">0</b><span>下書きだけAI</span></div>
+        <div class="s3"><b id="n3">0</b><span>自分でやる</span></div>
+      </div>
+      <div class="first" id="first" hidden></div>
+      <p class="empty" id="empty">左で作業を追加すると、ここに仕分けが出ます。</p>
+      <ul class="res" id="res"></ul>
+      <a class="share" id="sx" target="_blank" rel="noopener" hidden>結果をXでシェア</a>
+    </div>
+  </div>
+</div></section>
+<a class="mbar" href="#out"><span>仕分けの結果を見る</span><b id="mb">0件</b></a>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>仕分けの考え方</h2>
+  <ol class="pts">
+    <li><strong>間違いにすぐ気づける作業から任せる。</strong>メールの下書き・要約・アイデア出しは、読めば変なところに気づけるので任せやすい作業です。</li>
+    <li><strong>影響が大きいものは「下書きだけ」。</strong>お金・契約・健康・法律にかかわるものは、AIには整理や下書きだけを頼み、数字や中身は人が元の資料で確かめます。</li>
+    <li><strong>決めること・人と向き合うことは自分で。</strong>AIには選択肢の整理や話す前の準備を手伝ってもらい、決めるのと伝えるのは自分がやります。</li>
+    <li><strong>実名や顧客の情報は入れない。</strong>「A社」「〇〇さん」に置きかえられないものは、ひな形だけAIに作ってもらい、中身は自分で入れます。</li>
+    <li><strong>回数が多い作業ほど、任せたときにラクになる。</strong>毎日・毎週の作業から試すのがおすすめです。</li>
+  </ol>
+  <p class="note">このツールは、選んだ答えから決まったルールで仕分けているだけで、目安です。仕事で使うときは、使っていいAIや入力していい情報について、会社のルールを先に確認してください。</p>
+
+  <h2 style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>AIに任せていい作業と、任せないほうがいい作業の違いは？</summary><p>目安は「間違えたときにすぐ気づけて、直すのが簡単か」です。メールの下書き・要約・アイデア出しのように、自分で読めば間違いに気づける作業は任せやすく、お金・契約・健康・法律のように影響が大きいものは、AIには下書きや整理だけを頼み、決めるのは人にします。</p></details>
+    <details><summary>仕事でAIを使うとき、まず何を確認すればいいですか？</summary><p>会社のルールです。使っていいAIサービスと、入力していい情報（顧客情報や社外秘を入れていいか）が決まっていることが多いので、先に確認してください。ルールがない場合も、実名や顧客の情報は「A社」「〇〇さん」のように置きかえてから使うのが安心です。</p></details>
+    <details><summary>「AIに任せる」に入った作業は、確認しなくていいですか？</summary><p>いいえ。最後に一度は目を通してください。AIはもっともらしい間違いを書くことがあります。「AIに任せる」は、確認が短く済みそうな作業という意味です。</p></details>
+    <details><summary>このツールに入れた作業は、どこかに送られますか？</summary><p>送られません。仕分けはこの画面の中だけで行います。入力内容は次に開いたときのために、使っているブラウザの中にだけ保存されます。</p></details>
+  </div>
+
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=452">会社員のためのAI活用ガイド</a></li>
+    <li><a href="https://ozaken.blog/?p=465">事務職のためのAI活用ガイド</a></li>
+    <li><a href="https://ozaken.blog/?p=623">会議の文字起こしから議事録をAIでまとめる</a></li>
+    <li><a href="https://ozaken.blog/?p=635">日報・週報をAIで手早くまとめる</a></li>
+    <li><a href="https://ozaken.blog/?p=130">AIを使うときに気をつけたいこと（まちがい・個人情報など）</a></li>
+    <li><a href="/prompt-check/">頼み方を見直すなら：プロンプトのチェック</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY="shiwake",MAX=8;
+const Q={
+  f:{t:"どのくらいやる？",o:[["d","毎日"],["w","毎週"],["m","毎月"],["r","たまに"]]},
+  k:{t:"作業の中身は？",o:[["w","文章・まとめ"],["i","アイデア出し"],["s","調べもの"],["c","計算・表・関数"],["j","決める・判断"],["p","人と話す・会う"]]},
+  p:{t:"名前や社外秘は？",o:[["n","入っていない"],["r","置きかえればOK"],["x","置きかえ不可"]]},
+  e:{t:"間違えたら？",o:[["s","すぐ直せる"],["m","確かめが必要"],["b","影響が大きい"]]}
+};
+const PRE=[
+  ["議事録のまとめ","w","w","r","m"],["日報・週報","d","w","r","s"],["お礼メール","w","w","r","s"],["企画のアイデア出し","m","i","n","s"],
+  ["Excelの関数","w","c","n","m"],["お客さまへの謝罪メール","r","w","r","b"],["取引先との価格交渉","r","j","x","b"],["新しいツールの下調べ","m","s","n","m"],["面談・1on1","m","p","x","m"]
+];
+const CK={
+  w:["名前・日付・数字が元のメモのとおりか","言っていないこと・約束していないことが足されていないか"],
+  i:["実際にできる案か（予算・時間・ルール）","最後に選ぶのは自分"],
+  s:["大事なところは公式サイトなど元の情報で確かめる","情報が古くないか（日付）"],
+  c:["小さな例を手で計算して、結果が合うか","範囲・端数・空欄のときの動き"],
+  j:["AIの整理は材料。決めるのは自分","決めた理由を自分の言葉で言えるか"],
+  p:["話す前の準備と練習に使う","本番の言葉は自分で選ぶ"]
+};
+const PR={
+  w:"次のメモを、［相手］向けの［メール／報告文］にまとめてください。日付・数字・名前は変えないでください。わからないところは［？］のまま残してください。\n\n（ここにメモを貼る）",
+  i:"［テーマ］のアイデアを10個出してください。条件は［予算・期間・人数など］です。それぞれ一言の理由をつけて、表にしてください。",
+  s:"［調べたいこと］について、確かめるべきポイントを箇条書きにしてください。それぞれ、どの公式の情報で確かめればいいかも書いてください。わからないことは「わからない」と書いてください。",
+  c:"［やりたいこと］をするExcelの関数を教えてください。A列に［ ］、B列に［ ］が入っています。小さな例で、答えが合っているかの確かめ方も教えてください。",
+  j:"［決めたいこと］について、選択肢を並べて、それぞれのよい点・気になる点を表にしてください。どれにするかは自分で決めるので、おすすめは書かなくて大丈夫です。",
+  p:"［場面］で話す前の準備をしたいです。伝えたいことを3つにまとめて、相手に聞かれそうな質問を5つ出してください。"
+};
+const FW={d:4,w:3,m:2,r:1};
+let S=[];
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(s))S=s.filter(x=>x&&typeof x==="object").slice(0,MAX).map(x=>({n:String(x.n||"").slice(0,40),f:Q.f.o.some(o=>o[0]===x.f)?x.f:"w",k:Q.k.o.some(o=>o[0]===x.k)?x.k:"w",p:Q.p.o.some(o=>o[0]===x.p)?x.p:"n",e:Q.e.o.some(o=>o[0]===x.e)?x.e:"s"}))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+function judge(t){
+  // returns [bucket(1..3), reason, extra note]
+  if(t.p==="x")return[3,"実名や社外秘を置きかえられないので、AIには入れないのが安心です。","中身を入れずに、ひな形や考え方だけAIに聞くことはできます。"];
+  if(t.k==="j")return[3,"決めるのは自分。AIには選択肢とよい点・気になる点の整理だけを頼みます。",""];
+  if(t.k==="p")return[3,"人と向き合う作業なので本番は自分で。話す前の準備や練習相手にAIを使えます。",""];
+  if(t.e==="b")return[2,"間違いの影響が大きいので、AIは下書きや整理まで。数字や中身は元の資料で人が確かめます。",""];
+  if(t.e==="m"||t.k==="s")return[2,"AIに下書きを作ってもらい、確かめてから使う作業です。",""];
+  return[1,"間違いにすぐ気づけるので任せやすい作業です。最後に一度だけ目を通します。",""];
+}
+
+function build(){
+  const L=$("list");L.innerHTML="";
+  S.forEach((t,i)=>{
+    const d=document.createElement("div");d.className="task";
+    d.innerHTML='<div class="top"><span class="no">'+(i+1)+'</span><input type="text" maxlength="40" aria-label="作業'+(i+1)+'の名前" placeholder="例）議事録のまとめ"><button type="button" class="del">消す</button></div><div class="sel"></div>';
+    const inp=d.querySelector("input");inp.value=t.n;
+    inp.addEventListener("input",()=>{t.n=inp.value;save();render()});
+    d.querySelector(".del").addEventListener("click",()=>{S.splice(i,1);save();build()});
+    const sel=d.querySelector(".sel");
+    for(const q of ["f","k","p","e"]){
+      const lb=document.createElement("label");lb.textContent=Q[q].t;
+      const s=document.createElement("select");
+      for(const [v,tx] of Q[q].o){const o=document.createElement("option");o.value=v;o.textContent=tx;s.appendChild(o)}
+      s.value=t[q];s.addEventListener("change",()=>{t[q]=s.value;save();render()});
+      lb.appendChild(s);sel.appendChild(lb);
+    }
+    L.appendChild(d);
+  });
+  $("add").disabled=S.length>=MAX;
+  document.querySelectorAll("#chips button").forEach(b=>b.disabled=S.length>=MAX||S.some(t=>t.n===b.textContent));
+  render();
+}
+
+function addTask(t){if(S.length>=MAX)return;S.push(t);save();build();const ins=document.querySelectorAll("#list input");if(!t.n&&ins.length)ins[ins.length-1].focus()}
+
+function render(){
+  const R=S.map((t,i)=>({t,i,j:judge(t),name:t.n.trim()||("作業"+(i+1))}));
+  const c=[0,0,0,0];R.forEach(r=>c[r.j[0]]++);
+  $("n1").textContent=c[1];$("n2").textContent=c[2];$("n3").textContent=c[3];
+  $("mb").textContent="任せる"+c[1]+"・下書き"+c[2]+"・自分"+c[3];
+  $("empty").hidden=R.length>0;
+  const ul=$("res");ul.innerHTML="";
+  const order=R.slice().sort((a,b)=>a.j[0]-b.j[0]||FW[b.t.f]-FW[a.t.f]||a.i-b.i);
+  const TAG=["","AIに任せる","下書きだけAI","自分でやる"];
+  for(const r of order){
+    const li=document.createElement("li");li.className="b"+r.j[0];
+    li.innerHTML='<div class="h"><strong></strong><span class="tag"></span></div><p></p><ul class="ck"></ul><details><summary>頼み方の例を見る</summary><pre></pre><button type="button" class="cp">コピーする</button></details>';
+    li.querySelector("strong").textContent=r.name;
+    li.querySelector(".tag").textContent=TAG[r.j[0]];
+    li.querySelector("p").textContent=r.j[1]+(r.j[2]?" "+r.j[2]:"");
+    const ck=li.querySelector(".ck");
+    const items=CK[r.t.k].slice();
+    if(r.t.p==="r")items.push("送る前に、名前や会社名を「〇〇さん」「A社」に置きかえる");
+    if(r.t.e==="b"&&r.j[0]!==3)items.push("金額・期限・条件は元の資料と1つずつ照らし合わせる");
+    for(const x of items){const e=document.createElement("li");e.textContent="確認："+x;ck.appendChild(e)}
+    let pr=PR[r.t.k];
+    if(r.t.p==="x")pr="（実際の名前や中身は入れずに使ってください）\n"+pr.replace("\n\n（ここにメモを貼る）","\n\n（中身は入れず、［A社］［〇〇さん］のままにして、ひな形だけ作ってもらう）");
+    else if(r.t.p==="r")pr+="\n\n※名前・会社名は［A社］［〇〇さん］に置きかえて貼ってください。";
+    const pre=li.querySelector("pre");pre.textContent=pr;
+    const b=li.querySelector(".cp");
+    b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent="コピーしました"}catch(e){const g=document.createRange();g.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(g);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2000)});
+    ul.appendChild(li);
+  }
+  const f=$("first");
+  const cand=order.find(r=>r.j[0]===1)||order.find(r=>r.j[0]===2);
+  if(cand){f.hidden=false;f.innerHTML="<strong></strong><span></span>";f.querySelector("strong").textContent="まず試すなら：「"+cand.name+"」";f.querySelector("span").textContent=cand.j[0]===1?"任せやすくて回数も多い作業です。下の頼み方の例から始めてみてください。":"下書きをAIに作ってもらい、確認するところだけ自分で見る形から始めてみてください。"}else f.hidden=true;
+  const sx=$("sx");
+  if(R.length){sx.hidden=false;const txt="AIに任せる作業を仕分けてみたら、任せる"+c[1]+"・下書きだけ"+c[2]+"・自分でやる"+c[3]+"でした。 #AI仕分け";sx.href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/shiwake/")}else sx.hidden=true;
+}
+
+const ch=$("chips");
+for(const p of PRE){const b=document.createElement("button");b.type="button";b.textContent=p[0];b.addEventListener("click",()=>addTask({n:p[0],f:p[1],k:p[2],p:p[3],e:p[4]}));ch.appendChild(b)}
+$("add").addEventListener("click",()=>addTask({n:"",f:"w",k:"w",p:"n",e:"s"}));
+$("clr").addEventListener("click",()=>{S=[];save();build()});
+if(!S.length)S=[PRE[0],PRE[3],PRE[5]].map(p=>({n:p[0],f:p[1],k:p[2],p:p[3],e:p[4]}));
+build();
+}
+</script>
+</body>
+</html>
