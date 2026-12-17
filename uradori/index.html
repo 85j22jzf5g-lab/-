@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AIの回答の裏取りチェック｜確かめたい数字・日付・名前に色がつく無料ツール（ChatGPT・Gemini・Claude）</title>
+<meta name="description" content="ChatGPT・Gemini・ClaudeなどAIの答えを貼ると、確かめたほうがいい数字・日付・名前・制度・言い切り表現・URLに色をつけて、確かめ方とAIへの聞き直し方を出す無料ツール。貼った文章はどこにも送りません。">
+<link rel="canonical" href="https://tools.ozaken.blog/uradori/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIの回答の裏取りチェック｜確かめたいところに色がつく">
+<meta property="og:description" content="AIの答えを貼ると、数字・日付・名前・制度・言い切り・URLなど、確かめたいところに色がつきます。確かめ方つき。入力はどこにも送りません。">
+<meta property="og:url" content="https://tools.ozaken.blog/uradori/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/uradori.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/uradori.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"AIの答えは、どこを確かめればいいですか？","acceptedAnswer":{"@type":"Answer","text":"数字・金額、日付や期限、会社やサービスの名前、制度や法律の名前、URL、「必ず」「誰でも」のような言い切り、「最新の研究では」のような出典の話です。AIはもっともらしい間違いを書くことがあるので、こうしたところは公式サイトなど元の情報で確かめてください。"}},
+{"@type":"Question","name":"このツールに貼った文章は、どこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。チェックはこの画面の中だけで行い、保存もしていません。ページを閉じると消えます。"}},
+{"@type":"Question","name":"色がつかなかったところは、正しいということですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。このツールは、数字や言い切りなど言葉の形を手がかりに「確かめたほうがいいところ」を探すだけで、内容が正しいかどうかは判定していません。色がないところにも間違いがあることはあります。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--warn:light-dark(#fff6d6,#2e2608);
+--c-url:light-dark(#6b3fd4,#b39bff);--c-date:light-dark(#0b6bcb,#6cb4ff);--c-num:light-dark(#d14a00,#ff9a5c);--c-name:light-dark(#0a7a45,#3ecf8e);--c-rule:light-dark(#9a5b00,#f0b14a);--c-strong:light-dark(#e4002b,#ff5c7a);--c-time:light-dark(#00838f,#4dd0e1);--c-src:light-dark(#ad1f8f,#f07ad8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:42em}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+label{display:block;font-weight:900;font-size:17px;margin:0 0 8px}
+textarea{font:inherit;font-size:16px;width:100%;min-height:240px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.cnt{margin-left:auto;font-size:13px;color:var(--sub)}
+button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex{font-size:13px;color:var(--sub);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;min-height:36px;padding:4px 12px;border-width:1px;border-color:var(--line)}
+.small{font-size:13px;color:var(--sub);margin:10px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(48px,9vw,72px);line-height:1}
+.score span{font-weight:700;color:var(--sub)}
+.verdict{font-weight:900;font-size:clamp(18px,2.4vw,22px);line-height:1.4;margin:8px 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.legend li{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--bg);border:2px solid var(--c)}
+.warn{background:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.warn[hidden],[hidden]{display:none!important}
+h3{font-size:16px;margin:20px 0 8px}
+.view{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.9;white-space:pre-wrap;word-break:break-word;max-height:380px;overflow:auto}
+mark{color:inherit;background:color-mix(in srgb,var(--c) 20%,transparent);border-bottom:2px solid var(--c);border-radius:3px;padding:0 1px}
+ul.how{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.how li{background:var(--bg);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;font-size:14px}
+.how strong{display:block}
+.how small{display:block;color:var(--sub);font-size:13px;line-height:1.6}
+.how .eg{margin-top:4px;font-size:12px;color:var(--sub)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:0}
+.copy{margin-top:8px}
+.share{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;margin-top:16px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.pts{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:p}
+.pts li{background:var(--card);border-radius:12px;padding:12px 16px;counter-increment:p}
+.pts li::before{content:counter(p);font-family:Archivo,sans-serif;font-weight:900;color:var(--red);margin-right:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>AIの回答の裏取りチェック</h1>
+  <p class="lead">ChatGPT・Gemini・ClaudeなどAIの答えを貼ると、確かめたほうがいい数字・日付・名前・制度・言い切り・URLに色をつけて、確かめ方とAIへの聞き直し方を出します。</p>
+
+  <div class="app">
+    <div>
+      <label for="p">AIの答えを貼る</label>
+      <textarea id="p" placeholder="ここにAIの答えを貼りつけてください"></textarea>
+      <div class="row">
+        <button type="button" class="main" id="go">チェックする</button>
+        <button type="button" id="clr">消す</button>
+        <span class="cnt" id="cnt">0文字</span>
+      </div>
+      <p class="ex">例の文章で試す（どれも架空の例です）</p>
+      <div class="chips">
+        <button type="button" data-ex="〇〇市の子育て応援金は、2026年4月から1人あたり月5,000円に増えます。申請は必ず6月30日までに、市役所の窓口で行ってください。くわしくは https://example.com/kosodate をご覧ください。">役所の手続きの例</button>
+        <button type="button" data-ex="株式会社サンプル食品は1998年に設立された会社で、従業員は約3,200人です。看板商品の「まるごとトマトスープ」は、2025年に国内で約500万食が売れました。">会社の説明の例</button>
+        <button type="button" data-ex="このやり方なら、誰でも必ず1か月で英単語を2,000語覚えられます。最新の研究でも効果が証明されていて、ある調査では9割の人が「続けられた」と答えています。">言い切りが多い例</button>
+      </div>
+      <p class="small">貼った文章はこの画面の中だけでチェックしていて、どこにも送らず、保存もしません。</p>
+    </div>
+
+    <div class="out" id="out" aria-live="polite">
+      <div class="score"><b id="sc">–</b><span id="of"></span></div>
+      <p class="verdict" id="vd">AIの答えを貼って「チェックする」を押してください</p>
+      <ul class="legend" id="lg"></ul>
+      <div class="warn" id="ym" hidden></div>
+      <div id="more" hidden>
+        <h3>確かめたいところ（色つき）</h3>
+        <div class="view" id="view"></div>
+        <h3>確かめ方</h3>
+        <ul class="how" id="how"></ul>
+        <h3>同じAIに聞き直すなら</h3>
+        <pre id="tpl"></pre>
+        <button type="button" class="copy" id="cp">コピーする</button>
+        <p class="small">答えを出したのと同じ会話の続きに貼ってください。AIが自分で「不確か」と言ったところは、特にていねいに確かめましょう。</p>
+        <a class="share" id="sx" target="_blank" rel="noopener">結果をXでシェア</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>AIの答えを確かめるときのポイント</h2>
+  <ol class="pts">
+    <li><strong>数字・日付・名前は、元の情報で確かめる。</strong>AIはもっともらしい数字や名前を書くことがあります。公式サイトや元の資料と1つずつ照らし合わせます。</li>
+    <li><strong>URLは開いてみる。</strong>AIが書いたURLは、実在しないページのこともあります。開いて、書いてある内容と合っているかまで見ます。</li>
+    <li><strong>「必ず」「誰でも」は言いすぎを疑う。</strong>例外や条件が抜けていないか、自分の場合に当てはまるかを考えます。</li>
+    <li><strong>お金・健康・法律・手続きは、AIの答えで決めない。</strong>役所・省庁・メーカー・病院などの公式の情報か、専門家に確かめます。</li>
+    <li><strong>「いつ時点の話か」を気にする。</strong>制度や料金は変わります。AIの知識は古いことがあるので、最新の情報は公式で見ます。</li>
+  </ol>
+  <p class="note">このツールは、数字や言い切りなど言葉の形を手がかりに「確かめたほうがいいところ」を探すだけで、内容が正しいかどうかは判定していません。色がつかなかったところにも間違いがあることはあります。</p>
+
+  <h2 style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>AIの答えは、どこを確かめればいいですか？</summary><p>数字・金額、日付や期限、会社やサービスの名前、制度や法律の名前、URL、「必ず」「誰でも」のような言い切り、「最新の研究では」のような出典の話です。こうしたところは公式サイトなど元の情報で確かめてください。</p></details>
+    <details><summary>AIに「本当？」と聞き直すのは意味がありますか？</summary><p>確かめるべきところを洗い出してもらう目的なら役に立ちます。ただ、AIが「正しいです」と答えても、それ自体が確認にはなりません。最後は公式の情報で確かめてください。出典つきで答えるAI検索を使う方法もあります。</p></details>
+    <details><summary>このツールに貼った文章は、どこかに送られますか？</summary><p>送られません。チェックはこの画面の中だけで行い、保存もしていません。ページを閉じると消えます。</p></details>
+    <details><summary>色がつかなかったところは、正しいということですか？</summary><p>いいえ。言葉の形を手がかりにしているだけなので、色がないところにも間違いがあることはあります。目安として使ってください。</p></details>
+  </div>
+
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=130">AIを使うときに気をつけたい5つのこと（まちがい・個人情報など）</a></li>
+    <li><a href="https://ozaken.blog/?p=388">Perplexityとは？出典つきで調べられるAI検索</a></li>
+    <li><a href="https://ozaken.blog/?p=97">生成AIの使い方｜毎日の「ちょっと面倒」を任せる5つの例と頼み方のコツ</a></li>
+    <li><a href="/prompt-check/">頼む前に見直すなら：プロンプトのチェック</a></li>
+    <li><a href="/shiwake/">どの作業をAIに任せるか：AIに任せる作業の仕分け</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const D="[0-9０-９]";
+const UNIT="円|ドル|ユーロ|[%％]|パーセント|割|倍|人|名|件|個|回|歳|才|時間|分|秒|日間|日|週間|か月|ヶ月|カ月|年間|年|km|キロ|m|kg|g|mg|ml|GB|MB|位|社|店舗|語|ページ|食|本|台|冊|点";
+const NG_RULE=/(方法|文法|手法|用法|作法|寸法|魔法|技法|説法|加法|減法|乗法|除法)$/;
+const NG_NAME=/^(会社|当社|自社|弊社|御社|他社|各社|貴社|本社|入社|出社|退社|社|大学)$/;
+const CAT=[
+  {k:"url",t:"URL",re:/https?:\/\/[^\s「」『』（）()<>、。]+/g,how:"開いて、本当にそのページがあるか、書いてある内容と合っているかを見ます。AIは実在しないURLを書くことがあります。"},
+  {k:"date",t:"日付・期限",re:new RegExp("(?:令和|平成|昭和)"+D+"{1,2}年(?:"+D+"{1,2}月(?:"+D+"{1,2}日)?)?|"+D+"{4}年(?:度)?(?:"+D+"{1,2}月(?:"+D+"{1,2}日)?)?|"+D+"{1,2}月"+D+"{1,2}日|"+D+"{1,2}月(?:末|中|上旬|中旬|下旬)|[0-9]{4}[/\\-][0-9]{1,2}(?:[/\\-][0-9]{1,2})?","g"),how:"公式の発表日や更新日で確かめます。期限は、自分の場合も同じ日かを見ます。"},
+  {k:"num",t:"数字・金額",re:new RegExp("(?:約|およそ|最大|最低|最大で)?"+D+"[0-9０-９,，.．]*\\s*(?:(?:万|億|千)?(?:"+UNIT+")|万|億)|"+D+"{1,3}(?:[,，]"+D+"{3})+|"+D+"{3,}","g"),how:"元の資料や公式サイトの数字と照らし合わせます。単位（円・万円・%）や、税込み・税抜きの違いも見ます。"},
+  {k:"rule",t:"制度・法律・ルール",re:/[一-龠々ァ-ヴーA-Za-z0-9]{1,14}(?:法|条例|制度|税|手当|給付金|補助金|助成金|支援金|応援金|控除|保険|年金|規約|規則)/g,ng:NG_RULE,how:"役所・省庁など、その制度を決めているところの公式ページで確かめます。名前・条件・対象者が合っているかを見ます。"},
+  {k:"name",t:"名前・かぎかっこの言葉",re:/株式会社[一-龠々ァ-ヴーA-Za-z0-9・]{1,15}|[一-龠々ァ-ヴーA-Za-z0-9]{1,14}(?:株式会社|社|大学|省|庁|協会|財団|研究所)|「[^」\n]{1,30}」|『[^』\n]{1,30}』|[A-Z][A-Za-z0-9.+&\-]*(?: [A-Z][A-Za-z0-9.+&\-]*)*/g,ng:NG_NAME,how:"公式サイトで、正しい名前・表記かを確かめます。かぎかっこの言葉は、本当にそう書かれているか（引用なら元の文）も見ます。"},
+  {k:"strong",t:"言い切り",re:/必ず|絶対(?:に)?|確実(?:に)?|間違いなく|100[%％]|誰でも|だれでも|どんな人でも|一切|完全に|すべての人|全員|証明され|保証|〜だけで|だけで(?:OK|大丈夫|十分)|心配いりません|問題ありません/g,how:"例外や条件が抜けていないか、自分の場合に当てはまるかを考えます。AIの言いすぎのことがあります。"},
+  {k:"time",t:"時期で変わる話",re:/最新(?:の)?|現在|現時点|今年|昨年|去年|来年|今月|最近|近年|今後|新しく|変更され|改正/g,how:"いつ時点の話かを確かめます。AIの知識は古いことがあるので、最新の情報は公式で見ます。"},
+  {k:"src",t:"出典の話",re:/によると|の調査|ある調査|調査では|研究では|研究によ|研究でも|統計|論文|専門家(?:は|によ|も)|報告され|発表され/g,how:"その調査・研究が本当にあるか、名前と発表元で探して確かめます。見つからないときは、その話は使わないほうが安心です。"}
+];
+const YM=[["お金",/円|税|年金|保険|投資|金利|ローン|給付|補助金|助成金|手当|控除|料金|返金/],["健康",/薬|症状|病気|病院|治療|副作用|診断|mg|ミリグラム|妊娠|アレルギー|サプリ|ダイエット/],["法律・手続き",/法律|法で|法の|条例|契約|申請|届出|届け出|手続き|罰則|罰金|違反|規約|窓口/]];
+function scan(t){
+  const hits=[];
+  for(const c of CAT){
+    c.re.lastIndex=0;let m;
+    while((m=c.re.exec(t))){
+      const s=m[0];if(!s){c.re.lastIndex++;continue}
+      if(c.ng&&c.ng.test(s))continue;
+      if(c.k==="name"&&/^(?:[A-Z]|AI|OK|PC|URL|PDF|SNS|Q|A)$/.test(s))continue;
+      hits.push({a:m.index,b:m.index+s.length,k:c.k,s});
+    }
+  }
+  // keep earlier categories first when overlapping
+  const ord=Object.fromEntries(CAT.map((c,i)=>[c.k,i]));
+  hits.sort((x,y)=>x.a-y.a||ord[x.k]-ord[y.k]||(y.b-y.a)-(x.b-x.a));
+  const out=[];let end=-1;
+  for(const h of hits){if(h.a>=end){out.push(h);end=h.b}else{const p=out[out.length-1];if(ord[h.k]<ord[p.k]&&h.a===p.a){out[out.length-1]=h;end=h.b}}}
+  return out;
+}
+function render(){
+  const t=$("p").value;
+  $("cnt").textContent=t.length.toLocaleString("ja-JP")+"文字";
+  if(!t.trim()){$("sc").textContent="–";$("of").textContent="";$("vd").textContent="AIの答えを貼って「チェックする」を押してください";$("lg").innerHTML="";$("ym").hidden=true;$("more").hidden=true;return}
+  const H=scan(t);
+  const cnt={};H.forEach(h=>cnt[h.k]=(cnt[h.k]||0)+1);
+  $("sc").textContent=H.length;$("of").textContent="か所 確かめたいところ";
+  let v;
+  if(!H.length)v="形から見つかる「確かめたいところ」はありませんでした。それでも中身が正しいとは限りません";
+  else if(H.length<=3)v="確かめるところは少なめです。色のところだけ見ておきましょう";
+  else if(H.length<=10)v="いくつか確かめてから使いましょう";
+  else v="確かめるところが多めです。大事なところから順に見ていきましょう";
+  $("vd").textContent=v;
+  const lg=$("lg");lg.innerHTML="";
+  for(const c of CAT)if(cnt[c.k]){const li=document.createElement("li");li.style.setProperty("--c","var(--c-"+c.k+")");li.textContent=c.t+" "+cnt[c.k];lg.appendChild(li)}
+  const ym=YM.filter(([,re])=>re.test(t)).map(x=>x[0]);
+  if(ym.length){$("ym").hidden=false;$("ym").textContent="⚠ "+ym.join("・")+"にかかわる話が入っているようです。ここはAIの答えだけで決めずに、役所・省庁・メーカー・病院などの公式の情報か、専門家で確かめてください。"}else $("ym").hidden=true;
+  const view=$("view");view.textContent="";
+  let i=0;
+  for(const h of H){
+    if(h.a>i)view.appendChild(document.createTextNode(t.slice(i,h.a)));
+    const m=document.createElement("mark");m.style.setProperty("--c","var(--c-"+h.k+")");m.title=CAT.find(c=>c.k===h.k).t;m.textContent=t.slice(h.a,h.b);view.appendChild(m);i=h.b;
+  }
+  if(i<t.length)view.appendChild(document.createTextNode(t.slice(i)));
+  const how=$("how");how.innerHTML="";
+  for(const c of CAT)if(cnt[c.k]){
+    const li=document.createElement("li");li.style.setProperty("--c","var(--c-"+c.k+")");
+    li.innerHTML="<strong></strong><small></small><div class='eg'></div>";
+    li.querySelector("strong").textContent=c.t+"（"+cnt[c.k]+"）";
+    li.querySelector("small").textContent=c.how;
+    const ex=[...new Set(H.filter(h=>h.k===c.k).map(h=>h.s))].slice(0,5);
+    li.querySelector(".eg").textContent="例："+ex.join("　/　");
+    how.appendChild(li);
+  }
+  const items=[...new Set(H.filter(h=>h.k!=="strong"&&h.k!=="time"&&h.k!=="src").map(h=>h.s))].slice(0,12);
+  let tpl="さっきの答えについて、確かめたいところを一覧にしてください。\n\n・数字・日付・名前・制度・URLなど、事実として書いたところを表にしてください。\n・それぞれ、確かめるならどの公式の情報（サイト名や発行元）を見ればいいかも書いてください。\n・自信がないものは「不確か」と書いてください。わからないことは「わからない」で大丈夫です。";
+  if(items.length)tpl+="\n\n特に気になっているところ：\n"+items.map(s=>"・"+s).join("\n");
+  if(cnt.strong)tpl+="\n\n「必ず」「誰でも」のように言い切っているところは、例外や条件があれば教えてください。";
+  $("tpl").textContent=tpl;
+  const txt="AIの答えを貼ってみたら、確かめたいところが"+H.length+"か所見つかった。 #AIの裏取り";
+  $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/uradori/");
+  $("more").hidden=false;
+}
+let tm;
+$("p").addEventListener("input",()=>{$("cnt").textContent=$("p").value.length.toLocaleString("ja-JP")+"文字";clearTimeout(tm);if($("sc").textContent!=="–")tm=setTimeout(render,300)});
+$("go").addEventListener("click",()=>{render();if(matchMedia("(max-width:800px)").matches&&$("p").value.trim())$("out").scrollIntoView({behavior:"smooth",block:"start"})});
+$("clr").addEventListener("click",()=>{$("p").value="";render();$("p").focus()});
+document.querySelectorAll("[data-ex]").forEach(b=>b.addEventListener("click",()=>{$("p").value=b.dataset.ex;render()}));
+$("cp").addEventListener("click",async()=>{const t=$("tpl").textContent;try{await navigator.clipboard.writeText(t);$("cp").textContent="コピーしました"}catch(e){const r=document.createRange();r.selectNodeContents($("tpl"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cp").textContent="選択しました。コピーしてください"}setTimeout(()=>$("cp").textContent="コピーする",2000)});
+}
+</script>
+</body>
+</html>
