@@ -87,6 +87,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 .mbar{display:none}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:20px;font-family:Archivo,"Noto Sans JP",sans-serif}body{padding-bottom:64px}}
 @media(max-width:560px){.rev{grid-template-columns:minmax(0,1fr)}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -133,6 +166,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 
   <h2 style="margin-top:36px">年ごとの残高</h2>
   <div class="tbl"><table><thead><tr><th>年</th><th>元本</th><th>増えた分</th><th>合計の目安</th></tr></thead><tbody id="yr"></tbody></table></div>
+  <div id="tdet"></div>
 
   <h2 style="margin-top:36px">目標の金額から、毎月の額を逆算する</h2>
   <div class="rev">
@@ -166,7 +200,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+function tDetail(m,y,r,i){
+  const D=DX,yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
+  const fin=(mm,yy)=>sim(mm,yy,r,i).pop();
+  const ms=[...new Set([Math.round(m/2),m,Math.round(m*1.5),m*2].filter(x=>x>0))].sort((a,b)=>a-b);
+  const s1=D.sec("d-m","毎月の額を変えたら",y+"年・年"+r+"%・最初の"+yen(i)+"はそのままで、毎月の額だけ変えた場合です。",D.table(["毎月","元本","増えた分","合計の目安"],ms.map(mm=>{const L=fin(mm,y);return [yen(mm)+(mm===m?"（いま）":""),yen(L.p),yen(L.v-L.p),yen(L.v)]}),{num:[1,2,3],on:ms.indexOf(m)}));
+  const ys=[...new Set([y-5,y,y+5,y+10].filter(x=>x>=1&&x<=50))].sort((a,b)=>a-b);
+  const s2=D.sec("d-y","続ける年数を変えたら","毎月"+yen(m)+"・年"+r+"%のまま、年数だけ変えた場合です。",D.table(["年数","元本","増えた分","合計の目安"],ys.map(yy=>{const L=fin(m,yy);return [yy+"年"+(yy===y?"（いま）":""),yen(L.p),yen(L.v-L.p),yen(L.v)]}),{num:[1,2,3],on:ys.indexOf(y)}));
+  const all=sim(m,50,r,i);const goals=[1e6,3e6,5e6,1e7,2e7];
+  const s3=D.sec("d-goal","合計が節目に届くのは何年目？","いまの条件のまま続けた場合の、計算上の目安です（最長50年まで）。",D.table(["節目","届く年","そのときの元本"],goals.map(g=>{const h=all.find(x=>x.v>=g);return [yen(g),h?h.yr+"年目":"50年以内には届かない",h?yen(h.p):"—"]}),{num:[2]}));
+  const s4=D.sec("d-note","この計算の前提",null,D.cards([{t:"計算に入っているもの",li:["毎月の積立額","最初に入れる金額","入力した年利（毎月、同じ割合で増える前提）"]},{t:"計算に入っていないもの",li:["手数料・税金","年ごとの増え減り（実際は毎年ちがう）","途中で金額を変えたり、引き出したりすること"]}],2));
+  const s5=D.sec("d-chk","続けるときに確かめたいこと",null,D.chk(["引き落とし日と、引き落とされる口座を確かめた","金額を変えたくなったら、この計算でいまと比べてみる","制度や商品のくわしい内容は、公式サイトや金融機関の説明で確かめる","年に1回、入力した条件と実際の結果を見比べる日を決めた"]));
+  const tp=[["計算のしかたを確かめる","毎月"+yen(m)+"を"+y+"年、年"+r+"%の複利（毎月計算）で積み立て、最初に"+yen(i)+"入れた場合の合計を計算したいです。\n計算式と、1年目・"+y+"年目の途中経過を示してください。手数料や税金は考えなくてかまいません。"],["表計算で同じ計算を作る","Excel（またはスプレッドシート）で、毎月の積立額・年数・年利・最初の金額を入れると、年ごとの元本・増えた分・合計が表になるシートを作りたいです。セルの配置と関数を、初心者向けに手順つきで教えてください。"],["わからない言葉を聞く","「複利」「元本」「年利」の意味を、中学生にもわかるように、たとえ話を入れて説明してください。最後に理解を確かめる質問を3つ出してください。"]];
+  const s6=D.sec("d-tpl","AIに頼める文面（3つ）","どの商品を選ぶか、いくら積み立てるかの判断はAIに任せず、自分で決めましょう。",D.tpls(tp));
+  return D.wrap("くわしい結果","入力した条件をもとに、毎月の額・年数を変えた場合の比較、節目に届く年、計算の前提、確かめたいこと、AIに頼める文面をまとめました。",[["d-m","毎月の額",s1],["d-y","年数",s2],["d-goal","節目",s3],["d-note","前提",s4],["d-chk","チェック",s5],["d-tpl","AIの文面",s6]],"入力した数字だけで計算した目安で、将来の結果を約束するものではありません。特定の商品をすすめるものでもありません。");
+}
+
+
 const $=id=>document.getElementById(id);
 const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
 const man=n=>{const a=Math.abs(n);return a>=1e4?(n<0?"-":"")+(a/1e4).toLocaleString("ja-JP",{maximumFractionDigits:a>=1e6?0:1})+"万円":yen(n)};
@@ -189,7 +255,7 @@ function chart(rows){
 function calc(){
   save();
   const m=num("m",0,1e8),y=Math.round(num("y",1,50)),r=num("r",-10,20),i=num("i",0,1e10);
-  if(![m,y,r,i].every(isFinite)){$("tot").innerHTML="–";$("mtot").textContent="–";$("pr").textContent="–";$("gn").textContent="–";$("ch").innerHTML="";$("msg").innerHTML='<span class="err">毎月の額・年数（1〜50年）・年利（-10〜20%）を確かめてください。</span>';$("cmp").innerHTML="";$("yr").innerHTML="";return}
+  if(![m,y,r,i].every(isFinite)){$("tot").innerHTML="–";$("mtot").textContent="–";$("pr").textContent="–";$("gn").textContent="–";$("ch").innerHTML="";$("msg").innerHTML='<span class="err">毎月の額・年数（1〜50年）・年利（-10〜20%）を確かめてください。</span>';$("cmp").innerHTML="";$("yr").innerHTML="";$("tdet").innerHTML="";return}
   const rows=sim(m,y,r,i),last=rows[rows.length-1],gain=last.v-last.p;
   $("ttl").textContent=y+"年後の合計の目安";$("mtx").textContent=y+"年後の合計の目安";
   $("tot").innerHTML=Math.round(last.v).toLocaleString("ja-JP")+"<small> 円</small>";$("mtot").textContent=man(last.v);
@@ -199,6 +265,7 @@ function calc(){
   const rs=[...new Set([0,Math.max(r-2,-10),r,Math.min(r+2,20)].map(v=>Math.round(v*10)/10))].sort((a,b)=>a-b);
   $("cmp").innerHTML="";rs.forEach(v=>{const L=sim(m,y,v,i).pop();const tr=document.createElement("tr");if(v===Math.round(r*10)/10)tr.className="me";[v+"%",yen(L.v),yen(L.p),yen(L.v-L.p)].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});$("cmp").appendChild(tr)});
   $("yr").innerHTML="";rows.forEach(x=>{const tr=document.createElement("tr");[x.yr+"年",yen(x.p),yen(x.v-x.p),yen(x.v)].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});$("yr").appendChild(tr)});
+  $("tdet").innerHTML=tDetail(m,y,r,i);
   $("fx").textContent=`=FV(${r}%/12, ${y}*12, -${m}, -${i})`;
 }
 function rev(){
