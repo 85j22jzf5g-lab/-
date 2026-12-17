@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>あなたを動物に例えると？診断｜9問でわかる8タイプと、相性のいい動物</title>
+<meta name="description" content="9問の2択に答えるだけで、あなたを動物に例えると何かがわかる無料診断。イルカ・オオカミ・キツネ・ワシ・ラッコ・ゾウ・ネコ・フクロウの8タイプから、得意なこと・休日の過ごし方・相性のいい動物と、そのタイプに合うAIの使い方がわかります。">
+<link rel="canonical" href="https://tools.ozaken.blog/doubutsu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あなたを動物に例えると？診断">
+<meta property="og:description" content="9問の2択で、あなたを動物に例えると何かがわかる無料診断。相性のいい動物と、合うAIの使い方つき。">
+<meta property="og:url" content="https://tools.ozaken.blog/doubutsu/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/doubutsu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/doubutsu.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"あなたを動物に例えると？診断では、何がわかりますか？","acceptedAnswer":{"@type":"Answer","text":"「活発かおだやかか」「みんなと過ごすかひとりで過ごすか」「直感で動くか計画して動くか」の3つの軸で、イルカ・オオカミ・キツネ・ワシ・ラッコ・ゾウ・ネコ・フクロウの8タイプのどれに近いかがわかります。相性のいい動物と、そのタイプに合うAIの使い方も出ます。"}},
+{"@type":"Question","name":"性格診断ですか？","acceptedAnswer":{"@type":"Answer","text":"性格検査ではありません。友だちや家族と見せ合って楽しむための、気軽な診断です。そのときの気分によって結果が変わることもあります。"}},
+{"@type":"Question","name":"相性のいい動物はどうやって決まりますか？","acceptedAnswer":{"@type":"Answer","text":"「直感で動くか、計画して動くか」が自分と反対で、ほかの2つが同じ動物を、補い合える相手として出しています。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(32px,5.4vw,54px);line-height:1.1;margin:0 0 14px}
+.lead{color:var(--sub);margin:0 0 18px;max-width:38em}
+.facts{display:flex;gap:24px;flex-wrap:wrap}
+.facts div{border-top:3px solid var(--ink);padding-top:6px}
+.facts strong{font-family:Archivo,sans-serif;font-size:34px;line-height:1;display:block}
+.facts span{font-size:13px;color:var(--sub)}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.prog .wrap{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.prog small{font-size:13px;font-weight:700;white-space:nowrap}
+ol.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.q{counter-increment:q;border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px}
+.q::before{content:counter(q,decimal-leading-zero);font-family:Archivo,sans-serif;font-weight:800;font-size:26px;line-height:1.1;color:var(--line);grid-row:span 2}
+.q.done::before{color:var(--ink)}
+.q p{margin:0;font-weight:700;font-size:17px}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.ab button{font:inherit;font-size:15px;line-height:1.45;min-height:56px;padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;cursor:pointer;text-align:left}
+.ab button:hover{border-color:var(--ink)}
+.ab button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:52px;padding:10px 28px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:disabled{background:var(--line);color:var(--sub);cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:15px;min-height:46px}
+.btn.x{background:var(--ink);color:var(--bg);font-size:15px;min-height:46px}
+.hint{font-size:13px;color:var(--sub)}
+#res{border-top:10px solid var(--ink)}
+#res[hidden]{display:none}
+.kicker{font-weight:700;color:var(--sub);margin:0}
+.code{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(60px,13vw,128px);line-height:.95;letter-spacing:.04em;margin:6px 0 4px}
+.code span:nth-child(odd){color:var(--red)}
+h2{font-size:clamp(24px,3.4vw,36px);line-height:1.25;margin:0 0 8px}
+.catch{font-size:clamp(16px,2vw,19px);font-weight:700;margin:0 0 6px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:16px}
+h3{font-size:18px;margin:26px 0 10px}
+.axes{display:grid;gap:12px}
+.ax{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;font-size:13px;font-weight:700}
+.ax span:nth-child(3){text-align:right;grid-column:2;grid-row:1}
+.ax i{grid-column:1/3;grid-row:2}
+.ax .on{color:var(--red)}
+.ax i{position:relative;display:block;height:12px;background:var(--line);border-radius:6px}
+.ax i u{position:absolute;top:0;bottom:0;background:var(--red);border-radius:6px}
+.list{margin:0;padding-left:1.2em}
+.list li{margin:4px 0}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border-radius:12px;padding:14px 16px;font:inherit;font-size:15px;margin:0}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.opp{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:20px}
+.opp a{font-weight:700}
+.next{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:24px}
+.next ul{margin:6px 0 0;padding-left:1.2em}
+.next a{font-weight:700}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.types a{display:block;background:var(--card);border-radius:12px;padding:12px 14px;text-decoration:none;border:2px solid transparent}
+.types a:hover{border-color:var(--ink)}
+.types a.me{border-color:var(--red)}
+.types b{display:block;font-family:Archivo,sans-serif;font-size:20px;letter-spacing:.04em}
+.types strong{display:block;font-size:15px}
+.types small{display:block;font-size:12px;color:var(--sub);line-height:1.5;margin-top:4px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
+.legend div{background:var(--card);border-radius:10px;padding:10px 12px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:900px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}.q::before{grid-row:auto;font-size:18px}.legend{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.ab{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.emo{font-size:clamp(64px,13vw,120px);line-height:1;margin:6px 0 4px}
+.types .e{font-size:30px;line-height:1.2;display:block}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.pair .opp{margin-top:0}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>あなたを動物に<br>例えると？診断</h1>
+  <p class="lead">9問の2択に答えると、あなたを動物に例えると何に近いかがわかります。得意なこと・休日の過ごし方・相性のいい動物と、そのタイプに合うAIの使い方も出ます。友だちや家族と見せ合ってみてください。</p>
+  <div class="facts"><div><strong>9</strong><span>問（2択）</span></div><div><strong>8</strong><span>タイプ</span></div><div><strong>0</strong><span>円・登録なし</span></div></div>
+</div></section>
+
+<div class="prog" id="prog"><div class="wrap"><div class="bar"><i id="pbar"></i></div><small id="pnum">0 / 9</small></div></div>
+
+<section class="band" id="quiz"><div class="wrap narrow">
+  <ol class="qs" id="qs"></ol>
+  <div class="go"><button class="btn" id="show" disabled>結果を見る</button><button class="btn ghost" id="reset" type="button">はじめから</button><span class="hint" id="left">あと9問</span></div>
+</div></section>
+
+<section class="band" id="res" hidden aria-live="polite"><div class="wrap">
+  <p class="kicker" id="rk">あなたを動物に例えると</p>
+  <div class="emo" id="remo"></div>
+  <h2 id="rname"></h2>
+  <p class="catch" id="rcatch"></p>
+  <div class="share">
+    <a class="btn x" id="sx" href="#" target="_blank" rel="noopener">Xでシェアする</a>
+    <button class="btn ghost" id="slink" type="button">結果のリンクをコピー</button>
+    <a class="btn ghost" id="retry" href="/doubutsu/" hidden>自分も診断してみる</a>
+  </div>
+  <div class="top">
+    <div>
+      <h3>3つの軸</h3>
+      <div class="axes" id="raxes"></div>
+      <h3>得意なこと</h3>
+      <ul class="list" id="rgood"></ul>
+      <h3>気をつけたいこと</h3>
+      <p id="rcare" style="margin:0"></p>
+      <h3>休日の過ごし方</h3>
+      <p id="rhol" style="margin:0"></p>
+    </div>
+    <div>
+      <h3>このタイプに合うAIの使い方</h3>
+      <p id="rai" style="margin:0 0 8px;font-weight:700"></p>
+      <pre id="rprompt"></pre>
+      <div class="share"><button class="btn ghost" id="cp" type="button">頼み方をコピーする</button></div>
+      <p class="note">〇〇のところを自分のことに変えて、ChatGPT・Gemini・Claudeなど好きなAIに貼って使ってください。くわしいやり方は<a id="rblog" href="#"></a>に書いています。</p>
+      <div class="pair">
+        <div class="opp" id="rbest"></div>
+        <div class="opp" id="rnear"></div>
+      </div>
+    </div>
+  </div>
+  <div class="next"><strong>ほかの診断もどうぞ</strong><ul>
+    <li><a href="/ai-type/">AIの使い方16タイプ診断</a></li>
+    <li><a href="/uranai/">今日のひとこと占い</a></li>
+    <li><a href="/">診断・計算ツールの一覧</a></li>
+  </ul></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>8タイプの一覧</h2>
+  <p class="note" style="margin-top:0">3つの軸の組み合わせで8タイプに分かれます。動物を押すと、そのタイプの説明が見られます。</p>
+  <div class="types" id="types"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>よくある質問</h2>
+  <div class="faq">
+    <details><summary>性格診断ですか？</summary><p>性格検査ではありません。友だちや家族と見せ合って楽しむための、気軽な診断です。そのときの気分によって結果が変わることもあります。</p></details>
+    <details><summary>相性のいい動物はどうやって決まりますか？</summary><p>「直感で動くか、計画して動くか」が自分と反対で、ほかの2つが同じ動物を、補い合える相手として出しています。「似ている動物」は「活発か、おだやかか」だけが反対の動物です。</p></details>
+    <details><summary>答えた内容は保存されますか？</summary><p>回答はこの画面の中だけで集計していて、どこにも送っていません。続きから答えられるよう、このブラウザの中にだけ一時的に覚えています。</p></details>
+  </div>
+  <p class="note">この診断は遊びとして楽しめるように作ったもので、心理検査や性格検査ではありません。</p>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const AX=[["活発","おだやか"],["みんなと","ひとりで"],["直感","計画"]];
+// [id, 絵, 名前, ひとこと, 得意3つ, 気をつけたいこと, 休日, AIの使い方, 頼み方, 記事ID, 記事名]
+const A=[
+ ["iruka","🐬","イルカ","好奇心とノリで、まわりを巻き込む人気者。",["新しいことに、すぐ飛びこめる","場の空気を明るくできる","人と人をつなぐのが得意"],"楽しいことが重なって、予定がいっぱいになりがち。たまに何もない日をつくると、もっと身軽に動けます。","友だちを誘って、行ったことのない場所へ。","遊びや集まりの企画を、AIと一緒にふくらませる。","友だち〇人で集まります。予算〇〇円で楽しめるプランを、ちがう方向で5つ出してください。",531,"AIで旅行の計画を立てる方法"],
+ ["ookami","🐺","オオカミ","仲間と段取りよく進める、頼れるまとめ役。",["みんなの予定をまとめるのが得意","役割分担がうまい","決めたことを最後までやりきる"],"みんなの分まで抱えこみがち。「これはお願い」と人に任せる練習も大事です。","仲間と計画を立てて、しっかり遊ぶ。","集まりの段取りや役割分担を、AIに表にしてもらう。","〇人で〇〇をします。やることを洗い出して、担当と期限の表にしてください。",535,"引っ越しのやることリストをAIで作る方法"],
+ ["kitsune","🦊","キツネ","ひらめきで身軽に動く、アイデアの人。",["思いついたら、すぐ動ける","ほかの人が気づかない道を見つける","ひとりでも楽しめる"],"始めたことが途中で止まりがち。次の一手だけメモしておくと、再開しやすくなります。","ふと思い立った場所へ、ひとりでふらっと。","思いつきをAIに話して、形にするところまで手伝ってもらう。","こんなことを思いつきました：〇〇。形にするための最初の一歩を3つ教えてください。",717,"SNSのネタ切れをAIで解消する方法"],
+ ["washi","🦅","ワシ","目標を決めたら一直線に進む、集中の人。",["ゴールから逆算できる","ひとりで集中できる","決めたことを続けられる"],"がんばりすぎて、休むのを忘れがち。休む日もあらかじめ予定に入れておきましょう。","自分の目標のために、まとまった時間を使う。","目標までの計画を、AIに立ててもらう。","〇〇までに〇〇できるようになりたいです。週ごとの計画を表にしてください。休む日も入れてください。",127,"AIに勉強計画を立ててもらう方法"],
+ ["rakko","🦦","ラッコ","マイペースに、みんなを和ませる癒やし担当。",["いっしょにいる人を安心させる","無理をしないペースづくりが上手","小さな幸せを見つけるのが得意"],"頼まれると、断れずに引き受けがち。やわらかい断り方を1つ持っておくと気がラクです。","気の合う人と、のんびりおしゃべり。","断りにくい連絡の文を、AIにやわらかく作ってもらう。","この誘いを、相手が嫌な気持ちにならないように断る文を考えてください。また誘ってほしい気持ちも入れてください。",547,"角が立たない断り方・お詫びLINEをAIで作る方法"],
+ ["zou","🐘","ゾウ","面倒見がよく、着実にみんなを支える人。",["まわりの人のことをよく覚えている","約束をきちんと守る","長く続けるのが得意"],"自分のことを後回しにしがち。家の用事をAIに少し任せて、自分の時間をつくりましょう。","家族や身近な人と、ていねいに過ごす。","献立や家の用事の段取りをAIに任せて、自分の時間をつくる。","1週間分の夕飯の献立と、買い物リストを作ってください。〇人分です。",128,"ChatGPTで献立と買い物リストを一緒に作る方法"],
+ ["neko","🐈","ネコ","気分を大事にする、自由なマイペース。",["好きなことがはっきりしている","気持ちの切りかえが上手","ひとりの時間を楽しめる"],"気が乗らないことを、先のばしにしがち。小さく分けると、意外とすぐ終わります。","好きなことだけして、気ままに過ごす。","やる気が出ない用事を、AIに小さく分けてもらう。","〇〇をやらないといけないけれど、気が乗りません。今日できる小さな一歩に分けてください。",539,"片付けをAIで進める方法"],
+ ["fukurou","🦉","フクロウ","静かに考えて、しっかり準備する知恵の人。",["物事をじっくり調べられる","準備がていねいで、失敗が少ない","落ち着いて判断できる"],"考えすぎて、動き出すのが遅くなりがち。「まず小さく試す」を自分に許してみましょう。","本や調べものに、ひとりでじっくり。","知りたいことの全体像をAIに整理してもらい、確かめるポイントを出してもらう。","〇〇について知りたいです。全体像をかんたんに説明して、自分で確かめたほうがいい点も教えてください。",814,"難しい用語をAIにかみ砕いてもらう方法"]
+];
+const Q=[
+ [0,"休みの日の朝、最初に思うのは？","「どこか出かけよう」","「今日はゆっくりしよう」"],
+ [1,"ごはんを食べるなら？","誰かとわいわい","ひとりで好きなものを"],
+ [2,"旅行の計画は？","行き先だけ決めて、あとは現地で","日程表を作ってから"],
+ [0,"近くに新しいお店ができたら？","すぐ行ってみる","落ち着いたころに行く"],
+ [1,"グループで何かするとき、多いのは？","みんなに声をかける側","自分の担当に集中する側"],
+ [2,"買い物は？","ピンときたら買う","くらべてから買う"],
+ [0,"疲れたときの回復方法は？","体を動かして、すっきり","ゴロゴロして、充電"],
+ [1,"うれしいことがあったら？","すぐ誰かに話したい","まずひとりでかみしめる"],
+ [2,"締め切りのある用事は？","気分が乗ったときに一気に","少しずつ、予定どおりに"]
+];
+const KEY="doubutsu";
+let ans=new Array(Q.length).fill(null);
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(s)&&s.length===Q.length)ans=s.map(v=>v===0||v===1?v:null)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}};
+const ix=b=>b[0]*4+b[1]*2+b[2];
+const bitsOf=i=>[i>>2&1,i>>1&1,i&1];
+const ol=$("qs");
+Q.forEach(([ax,t,a,b],i)=>{
+  const li=document.createElement("li");li.className="q";li.innerHTML="<p></p><div class='ab'><button type='button'></button><button type='button'></button></div>";
+  li.querySelector("p").textContent=t;const bs=li.querySelectorAll("button");bs[0].textContent=a;bs[1].textContent=b;
+  bs.forEach((btn,v)=>btn.addEventListener("click",()=>{ans[i]=v;save();paint();
+    const nx=ol.children[i+1];if(nx&&ans[i+1]==null){const y=nx.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}));
+  ol.appendChild(li)});
+function paint(){
+  const n=ans.filter(v=>v!=null).length;
+  [...ol.children].forEach((li,i)=>{li.classList.toggle("done",ans[i]!=null);li.querySelectorAll("button").forEach((b,v)=>b.setAttribute("aria-pressed",ans[i]===v))});
+  $("pbar").style.width=n/Q.length*100+"%";$("pnum").textContent=n+" / "+Q.length;
+  $("show").disabled=n<Q.length;$("left").textContent=n<Q.length?"あと"+(Q.length-n)+"問":"全部答えました";
+}
+const tg=$("types");
+A.forEach((x,i)=>{const a=document.createElement("a");a.href="?a="+x[0];a.dataset.i=i;a.innerHTML="<span class='e'></span><strong></strong><small></small>";a.querySelector(".e").textContent=x[1];a.querySelector("strong").textContent=x[2];a.querySelector("small").textContent=x[3];a.addEventListener("click",e=>{e.preventDefault();show(i,null,false)});tg.appendChild(a)});
+let cur=null;
+function link(box,label,i,note){
+  box.innerHTML="<strong></strong><br><a href='#'></a><p class='note' style='margin:6px 0 0'></p>";
+  box.querySelector("strong").textContent=label;const a=box.querySelector("a");a.href="?a="+A[i][0];a.textContent=A[i][1]+" "+A[i][2];
+  a.addEventListener("click",e=>{e.preventDefault();show(i,null,false)});box.querySelector("p").textContent=note;
+}
+function show(i,counts,mine){
+  cur=i;const [id,e,name,catch_,good,care,hol,ai,pr,pid,pname]=A[i],bits=bitsOf(i);
+  $("res").hidden=false;
+  $("rk").textContent=mine?"あなたを動物に例えると":"このタイプは";
+  $("remo").textContent=e;$("rname").textContent=name+"タイプ";$("rcatch").textContent=catch_;
+  $("raxes").innerHTML="";
+  AX.forEach((ax,k)=>{
+    const d=document.createElement("div");d.className="ax";
+    const pct=counts?Math.round(counts[k][bits[k]]/3*100):100;
+    d.innerHTML="<span></span><i><u></u></i><span></span>";
+    const sp=d.querySelectorAll("span");sp[0].textContent=ax[0];sp[1].textContent=ax[1];sp[bits[k]].className="on";
+    const u=d.querySelector("u");if(bits[k]===0){u.style.right="50%"}else{u.style.left="50%"}u.style.width=pct/2+"%";
+    $("raxes").appendChild(d)});
+  $("rgood").innerHTML="";good.forEach(g=>{const li=document.createElement("li");li.textContent=g;$("rgood").appendChild(li)});
+  $("rcare").textContent=care;$("rhol").textContent=hol;$("rai").textContent=ai;$("rprompt").textContent=pr;
+  $("rblog").href="https://ozaken.blog/?p="+pid;$("rblog").textContent="「"+pname+"」";
+  link($("rbest"),"相性のいい動物",ix([bits[0],bits[1],1-bits[2]]),"動き方がちがうからこそ、補い合える相手です。");
+  link($("rnear"),"似ている動物",ix([1-bits[0],bits[1],bits[2]]),"考え方は近くて、ペースだけちがう相手です。");
+  const url="https://tools.ozaken.blog/doubutsu/?a="+id;
+  const txt=(mine?"私を動物に例えると「"+name+"」タイプでした "+e:"動物に例えると「"+name+"」タイプ "+e)+"\n"+catch_+"\n#動物に例えると診断";
+  $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url);
+  $("retry").hidden=!!mine||ans.every(v=>v!=null);
+  [...tg.children].forEach(a=>a.classList.toggle("me",+a.dataset.i===i));
+  try{history.replaceState(null,"","?a="+id)}catch(e){}
+  const y=$("res").getBoundingClientRect().top+scrollY-($("prog").offsetHeight||0);scrollTo({top:y,behavior:"auto"});
+}
+$("show").addEventListener("click",()=>{
+  if(ans.some(v=>v==null))return;
+  const counts=AX.map(()=>[0,0]);Q.forEach(([ax],i)=>counts[ax][ans[i]]++);
+  show(ix(counts.map(c=>c[1]>c[0]?1:0)),counts,true)});
+$("reset").addEventListener("click",()=>{ans=ans.map(()=>null);save();paint();$("res").hidden=true;try{history.replaceState(null,"",location.pathname)}catch(e){}scrollTo({top:$("quiz").offsetTop-60})});
+const copy=async(text,btn,label)=>{try{await navigator.clipboard.writeText(text);btn.textContent="コピーしました"}catch(e){btn.textContent="コピーできませんでした"}setTimeout(()=>btn.textContent=label,2000)};
+$("cp").addEventListener("click",()=>copy($("rprompt").textContent,$("cp"),"頼み方をコピーする"));
+$("slink").addEventListener("click",()=>cur!=null&&copy("https://tools.ozaken.blog/doubutsu/?a="+A[cur][0],$("slink"),"結果のリンクをコピー"));
+paint();
+const q=new URLSearchParams(location.search).get("a"),qi=A.findIndex(x=>x[0]===q);
+if(qi>=0){show(qi,null,false);$("retry").hidden=false}
+}
+</script>
+</body>
+</html>
