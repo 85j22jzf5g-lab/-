@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AIの使い方16タイプ診断｜12問でわかる、あなたに合うAIへの頼み方</title>
-<meta name="description" content="12問の2択に答えるだけで、AIの使い方が16タイプのどれに近いかがわかる無料診断。タイプごとの得意なこと・気をつけたいこと・そのまま使える頼み方の文がわかります。ChatGPT・Gemini・Claudeなど、どのAIにも。">
+<meta name="description" content="12問の2択に答えるだけで、AIの使い方が16タイプのどれに近いかがわかる無料診断。4つの軸のくわしい説明、仕事・勉強・生活での使い方、頼み方テンプレ11個、1週間の練習メニューまでわかります。ChatGPT・Gemini・Claudeなど、どのAIにも。">
 <link rel="canonical" href="https://tools.ozaken.blog/ai-type/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AIの使い方16タイプ診断｜あなたはどのタイプ？">
@@ -96,6 +96,34 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border-rad
 .types b{display:block;font-family:Archivo,sans-serif;font-size:20px;letter-spacing:.04em}
 .types strong{display:block;font-size:15px}
 .types small{display:block;font-size:12px;color:var(--sub);line-height:1.5;margin-top:4px}
+.detail{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.toc a{font-size:14px;font-weight:700;text-decoration:none;background:var(--card);border-radius:999px;padding:6px 14px}
+.toc a:hover{background:var(--soft)}
+.dh{font-size:clamp(20px,2.6vw,26px);margin:36px 0 6px;scroll-margin-top:70px}
+.dl{color:var(--sub);font-size:14px;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cd{background:var(--card);border-radius:14px;padding:16px 18px}
+.cd .tg{font-family:Archivo,sans-serif;font-weight:800;color:var(--red);font-size:14px}
+.cd strong{display:block;font-size:17px;margin:2px 0 6px}
+.cd p{margin:0 0 8px;font-size:15px}
+.cd h4{font-size:14px;margin:12px 0 4px}
+.cd ul{margin:0;padding-left:1.2em;font-size:14px}
+.cd li{margin:3px 0}
+.cd li small{display:block;color:var(--sub)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tpls{display:grid;gap:12px}
+.tp{background:var(--card);border-radius:14px;padding:14px 16px}
+.tp strong{display:block;margin-bottom:6px}
+.tp pre{background:var(--bg);border:1px solid var(--line);font-size:14px}
+.tp button{margin-top:8px;font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+ol.week{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.week li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;background:var(--card);border-radius:12px;padding:12px 14px}
+.week b{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:800;color:var(--red)}
+.week span small{display:block;color:var(--sub);font-size:13px}
+.near a{font-weight:700}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
 .legend div{background:var(--card);border-radius:10px;padding:10px 12px}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
@@ -152,6 +180,26 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
       <p class="note">［ ］のところを自分の相談に変えて、ChatGPT・Gemini・Claudeなど好きなAIに貼って使ってください。</p>
       <div class="opp" id="ropp"></div>
     </div>
+  </div>
+  <div class="detail" id="detail">
+    <h3 class="dh" style="margin-top:20px">くわしい結果</h3>
+    <p class="dl" id="dsum"></p>
+    <nav class="toc" aria-label="くわしい結果の目次"><a href="#d-ax">4つの軸のくわしい説明</a><a href="#d-scene">仕事・勉強・生活での使い方</a><a href="#d-tpl">頼み方テンプレ集</a><a href="#d-week">1週間の練習メニュー</a><a href="#d-near">近いタイプ</a></nav>
+    <h3 class="dh" id="d-ax">4つの軸のくわしい説明</h3>
+    <p class="dl">あなたの答えから見た、4つの軸それぞれの特徴です。つまずきやすいところには、すぐ使える直し方をつけています。</p>
+    <div class="cards" id="dax"></div>
+    <h3 class="dh" id="d-scene">仕事・勉強・生活での使い方</h3>
+    <p class="dl">このタイプの強みを生かせる使い方を、場面ごとにまとめました。</p>
+    <div class="cols3" id="dscene"></div>
+    <h3 class="dh" id="d-tpl">頼み方テンプレ集</h3>
+    <p class="dl">［ ］のところを自分の相談に変えて、ChatGPT・Gemini・Claudeなど好きなAIに貼って使ってください。</p>
+    <div class="tpls" id="dtpl"></div>
+    <h3 class="dh" id="d-week">1週間の練習メニュー</h3>
+    <p class="dl">1日1つ、いつもの相談のついでに試せる小さな練習です。</p>
+    <ol class="week" id="dweek"></ol>
+    <h3 class="dh" id="d-near">あと1つちがうだけのタイプ</h3>
+    <p class="dl">軸が1つだけちがう4タイプです。相談によっては、こちらの頼み方がしっくりくることもあります。</p>
+    <div class="cards near" id="dnear"></div>
   </div>
   <div class="next"><strong>次にやってみる</strong><ul>
     <li><a href="/prompt-check/">今の頼み方に何が足りないか、プロンプトのチェックで確かめる</a></li>
@@ -262,6 +310,85 @@ function paint(){
 // 一覧
 const tg=$("types");
 for(let i=0;i<16;i++){const bits=[i>>3&1,i>>2&1,i>>1&1,i&1],c=code(bits),a=document.createElement("a");a.href="?t="+c;a.dataset.c=c;a.innerHTML="<b></b><strong></strong><small></small>";a.querySelector("b").textContent=c;a.querySelector("strong").textContent=TY[i][0];a.querySelector("small").textContent=TY[i][1];a.addEventListener("click",e=>{e.preventDefault();show(bits,null,false)});tg.appendChild(a)}
+const AXD=[
+ [{desc:"AIに頼むとき、まず候補をたくさん出してもらうのが好きなタイプです。自分では思いつかない方向の案に出会えるのが、AIを使ういちばんの楽しさになっています。",
+   good:["思いがけない案や切り口に出会える","行き詰まったときに、視点を変えるきっかけを作れる","雑談のような相談からでも、使える案を拾える"],
+   care:[["案が多すぎて選べなくなる","「この中から2つに絞って、理由も」と続ける"],["話がふくらみすぎて、目的からずれる","ときどき「最初の目的は〇〇でした」と伝え直す"],["面白さで選んで、実際にはやりにくい案を選びがち","「実際にやるときの手間も書いて」と足す"]],
+   scene:{work:"企画や会議のネタ出しで、最初に「ちがう方向の案を10個」と頼む",study:"レポートや自由研究のテーマ探しで、切り口を広く出してもらう",life:"週末の過ごし方や献立のマンネリを、候補出しで崩す"},
+   pr:[["案を広げる","［テーマ］について、ちがう方向の案を10個出してください。ありきたりなものと、意外なものを半分ずつにしてください。"],["絞りこむ（苦手を補う）","いま出た案の中から、［条件］に合うものを2つ選んで、選んだ理由と、実際にやるときの手間を書いてください。"]],
+   drill:"案を10個出してもらったあと、自分で3つに絞って理由を書いてみる"},
+  {desc:"最初に条件を伝えて、ぴったり合う答えをもらうのが好きなタイプです。ムダなやりとりが少なく、欲しい答えに早くたどり着けます。",
+   good:["欲しい答えに早くたどり着ける","予算・時間など、現実に合った答えをもらえる","答えを比べやすい形で受け取れる"],
+   care:[["条件を決めすぎて、思いがけない良い案を逃す","「条件を1つ外した案も1つ」と足す"],["条件の書き方があいまいだと、答えもずれる","時間・予算・数は数字で書く"],["最初に決めた条件にこだわりすぎる","「この条件をゆるめたら、何が変わる？」と聞く"]],
+   scene:{work:"資料やメールは、相手・長さ・目的を先に書いてから頼む",study:"残り日数・1日の時間・範囲を伝えて、計画を作ってもらう",life:"予算・人数・時間を伝えて、旅行や献立の候補を絞る"},
+   pr:[["条件で絞る","次の条件に合う案を2つに絞ってください。\n・目的：［ ］\n・予算／時間：［ ］\n・避けたいこと：［ ］\nそれぞれ、条件に合っている理由も書いてください。"],["広げる（苦手を補う）","いまの条件を1つだけ外したら、どんな案が出てきますか？外す条件を変えながら、3つ出してください。"]],
+   drill:"いつもの頼み方から条件を1つ外して、出てきた案を見比べる"}],
+ [{desc:"細かいやり方より先に、目的や全体の流れを知りたいタイプです。地図を持ってから歩き出すので、途中で迷子になりにくいのが強みです。",
+   good:["目的からずれにくい","やることの抜けや順番の間違いに気づきやすい","人に説明するときにまとめやすい"],
+   care:[["全体の話で満足して、手が止まる","「最初の一歩を具体的に」と頼む"],["説明が抽象的なまま進んでしまう","「たとえばの例を1つ」と足す"],["全体を考えすぎて、始めるのが遅れる","「今日やることを1つだけ」と聞く"]],
+   scene:{work:"新しい業務を覚えるとき、まず全体の流れと各ステップの目的を聞く",study:"新しい単元に入る前に、全体の地図と大事な3点を聞く",life:"引っ越しやイベントの準備を、全体の段取りから出してもらう"},
+   pr:[["全体から知る","［テーマ］について、最初に目的と全体の流れを3行で書いてください。そのあと、大事なポイントを3つ挙げてください。"],["具体に落とす（苦手を補う）","いまの流れのうち、今日すぐできる最初の一歩を1つだけ、具体的な手順で教えてください。"]],
+   drill:"全体の流れを聞いたあと、「今日やる1つ」まで落としてもらう"},
+  {desc:"説明より先に、見本や具体例を見たいタイプです。例があるとすぐまねして動けるので、形にするまでが速いのが強みです。",
+   good:["すぐ使える形で答えを受け取れる","見本をもとに、自分用に直すのが早い","わかったつもりになりにくい"],
+   care:[["例に引っぱられて、目的からずれる","「そもそもの目的に合っているか」を確かめる"],["見本をそのまま使って、自分の状況に合わない","「私の状況は〇〇です。合わせて直して」と足す"],["なぜそうするのかを知らないまま進む","「この例のポイントを3つ」と聞く"]],
+   scene:{work:"メールや資料は、まず完成形の見本を1つ出してもらってから直す",study:"解き方は、例題を1つ解いて見せてもらってから説明を聞く",life:"お礼の文や持ち物リストを、見本から自分用に直す"},
+   pr:[["見本から入る","［作りたいもの］の完成形の見本を1つ見せてください。そのあと、自分用に直すときに変えるべきところを教えてください。"],["全体を押さえる（苦手を補う）","いまの見本について、なぜこの形になっているのか、大事なポイントを3つ説明してください。"]],
+   drill:"見本を受け取ったら、「この例のポイントは？」と聞いてから直す"}],
+ [{desc:"少しずつやりとりしながら、答えを育てていくタイプです。途中で「やっぱりこうしたい」と方向を直せるので、最後は自分にぴったりの答えになりやすいです。",
+   good:["途中で方向を直せる","自分でも気づいていなかった希望に気づける","AIを相談相手として使いこなせる"],
+   care:[["やりとりが長くなって、何が決まったかわからなくなる","区切りで「ここまでを3行でまとめて」と頼む"],["会話が長くなると、最初の条件がぼやけることがある","大事な条件は、ときどきまとめて言い直す"],["決めきれずに終わる","「最後に、決めることを1つ選んで」と頼む"]],
+   scene:{work:"企画の壁打ちで、AIに質問してもらいながら考えを整理する",study:"わからないところを、聞き返しながら少しずつ理解する",life:"悩みごとや予定を、質問に答えながら整理してもらう"},
+   pr:[["話しながら進める","［相談したいこと］について、一度に1つずつ質問しながら一緒に考えてください。5つくらい質問したら、いったんまとめてください。"],["まとめる（苦手を補う）","ここまでの話で決まったことと、まだ決まっていないことを、それぞれ箇条書きにしてください。"]],
+   drill:"5往復くらい話したら、「ここまでを3行でまとめて」と頼む"},
+  {desc:"必要なことを最初にまとめて伝えて、一度で答えをもらうタイプです。やりとりが少なく済むので、忙しいときほど力を発揮します。",
+   good:["少ないやりとりで済む","頼み方を保存して、何度でも使い回せる","答えの形がそろうので比べやすい"],
+   care:[["読み違いに気づきにくい","「わからない点があれば先に質問して」と足す"],["一度で完ぺきを求めて、頼み方づくりに時間がかかる","まず7割の頼み方で出して、あとで直す"],["思っていた答えとちがうと、全部書き直しになりがち","「〇〇のところだけ直して」と部分だけ頼む"]],
+   scene:{work:"日報・議事録など毎回同じ作業は、頼み方をひな形にして貼るだけにする",study:"問題づくりや要約は、数と形を決めてまとめて頼む",life:"買い物リストや1週間の献立を、条件をまとめて一度で出してもらう"},
+   pr:[["まとめて頼む","次の内容で、［作りたいもの］を作ってください。\n・目的：［ ］\n・相手／使う場面：［ ］\n・形：［表／箇条書き／〇文字］\n足りない情報は仮に決めて、仮に決めたところがわかるようにしてください。"],["話しながら直す（苦手を補う）","作る前に、わからない点や確かめたい点があれば、先に3つまで質問してください。"]],
+   drill:"よく使う頼み方を1つ、ひな形としてメモに保存する"}],
+ [{desc:"まず手を動かして、使いながら直していくタイプです。早く形にできるので、試して覚えるのが得意です。",
+   good:["早く形にできる","新しいAIの機能にもすぐ慣れる","うまくいかなくても、直すのが早い"],
+   care:[["確かめずに使ってしまう","数字・名前・日付は元の情報で確かめる"],["お金・健康・手続きの話も、そのまま信じてしまいがち","大事なことは公式の情報か専門家に確かめる"],["個人情報をうっかり貼ってしまう","名前や番号は「Aさん」「〇〇」に置きかえてから貼る"]],
+   scene:{work:"資料はまず下書きを出してもらい、直しながら仕上げる",study:"説明を読む前に、まず問題を出してもらって解いてみる",life:"新しいレシピや段取りを、小さく試してから本番にする"},
+   pr:[["まず試す","［やりたいこと］について、すぐ試せる小さな例を1つ出してください。うまくいったら、次に広げる方法も教えてください。"],["確かめる（苦手を補う）","いまの答えのうち、確かめたほうがいい数字・名前・日付を一覧にして、それぞれ何で確かめればいいかを書いてください。"]],
+   drill:"AIの答えから確かめるところを1つ選んで、公式の情報で確かめる"},
+  {desc:"使う前に、注意点や正しさを確かめておきたいタイプです。まちがいに気づきやすく、安心して使える答えにできるのが強みです。",
+   good:["まちがいに気づきやすい","大事な場面でも安心して使える","AIの弱点（もっともらしいまちがい）をわかって使える"],
+   care:[["確認に時間をかけすぎて、始められない","「まず小さく試せる例を1つ」と頼む"],["全部を確かめようとして疲れる","確かめるのは、数字・名前・日付など大事なところだけにする"],["慎重すぎて、AIを使う場面が少なくなる","まちがえても困らない作業から使ってみる"]],
+   scene:{work:"社外に出す文書は、先に注意点を聞いてから作ってもらう",study:"答えを覚える前に、根拠や確かめ方を聞いておく",life:"手続きや買いものは、確認ポイントを先に出してもらう"},
+   pr:[["先に確かめる","［やりたいこと］について、始める前に注意点と、確かめる方法を書いてください。わからないことは「わからない」と書いてください。"],["まず試す（苦手を補う）","失敗しても困らない小さな練習として、まず1回試せる例を出してください。"]],
+   drill:"まちがえても困らない作業を1つ選んで、確かめる前にまず試してみる"}]
+];
+const SCN=[["work","仕事","［仕事の作業：例 会議資料の構成づくり］","答えは、そのまま共有できる形（見出しと箇条書き）にしてください。"],["study","勉強","［勉強したいこと：例 来月の試験の範囲］","最後に、理解できたか確かめる問題を3つつけてください。"],["life","生活","［生活の相談：例 1週間の献立］","手間とお金がかかりすぎない案にしてください。"]];
+
+function detail(bits){
+  const D=bits.map((b,k)=>AXD[k][b]);
+  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+  $("dsum").textContent="このタイプは「"+bits.map((b,k)=>AX[k].n[b]).join("」「")+"」の組み合わせです。下の目次から、気になるところを開いてください。";
+  const ax=$("dax");ax.innerHTML="";
+  D.forEach((d,k)=>{
+    const c=el("div","cd");c.appendChild(el("span","tg",AX[k].k[bits[k]]+"　"+AX[k].n[0]+" ／ "+AX[k].n[1]));
+    c.appendChild(el("strong",null,"「"+AX[k].n[bits[k]]+"」派"));c.appendChild(el("p",null,d.desc));
+    c.appendChild(el("h4",null,"得意なこと"));const g=el("ul");d.good.forEach(x=>g.appendChild(el("li",null,x)));c.appendChild(g);
+    c.appendChild(el("h4",null,"つまずきやすいところと直し方"));const u=el("ul");d.care.forEach(([a,b])=>{const li=el("li",null,a);li.appendChild(el("small",null,"→ "+b));u.appendChild(li)});c.appendChild(u);
+    ax.appendChild(c)});
+  const sc=$("dscene");sc.innerHTML="";
+  SCN.forEach(([key,lab])=>{const c=el("div","cd");c.appendChild(el("strong",null,lab));const u=el("ul");D.forEach(d=>u.appendChild(el("li",null,d.scene[key])));c.appendChild(u);sc.appendChild(c)});
+  const tp=$("dtpl");tp.innerHTML="";
+  const addT=(title,body)=>{const c=el("div","tp");c.appendChild(el("strong",null,title));const pre=el("pre",null,body);c.appendChild(pre);const b=el("button",null,"コピーする");b.type="button";b.addEventListener("click",()=>copy(body,b,"コピーする"));c.appendChild(b);tp.appendChild(c)};
+  SCN.forEach(([key,lab,ph,ex])=>addT(lab+"で使うなら（このタイプ向けの組み合わせ）",ph+"について手伝ってください。\n"+AX.map((a,k)=>a.p[bits[k]]).join("\n")+"\n"+ex+"\n自信のないところは、わからないと書いてください。"));
+  D.forEach(d=>addT(d.pr[0][0],d.pr[0][1]));
+  D.forEach(d=>addT(d.pr[1][0],d.pr[1][1]));
+  const wk=$("dweek");wk.innerHTML="";
+  const W=[["自分のタイプの頼み方の文を、実際の相談で1回使ってみる","上の「仕事で使うなら」などから1つ選ぶだけでOKです。"]].concat(D.map((d,k)=>[d.drill,AX[k].n[bits[k]]+"の強みを生かしつつ、つまずきを防ぐ練習です。"])).concat([["正反対のタイプの頼み方で、同じ相談をしてみる","ふだんとちがう答えが返ってくると、使い分けのヒントになります。"],["うまくいった頼み方をメモに保存する","次に同じ相談をするとき、貼るだけで済みます。"]]);
+  W.forEach(([t,n],i)=>{const li=el("li");li.appendChild(el("b",null,(i+1)+"日目"));const sp=el("span",null,t);sp.appendChild(el("small",null,n));li.appendChild(sp);wk.appendChild(li)});
+  const nr=$("dnear");nr.innerHTML="";
+  bits.forEach((b,k)=>{const nb=bits.slice();nb[k]=1-b;const c=el("div","cd"),j=idx(nb);
+    c.appendChild(el("span","tg",code(nb)));const a=el("a",null,TY[j][0]);a.href="?t="+code(nb);a.addEventListener("click",e=>{e.preventDefault();show(nb,null,false)});const st=el("strong");st.appendChild(a);c.appendChild(st);
+    c.appendChild(el("p",null,"「"+AX[k].n[b]+"」が「"+AX[k].n[1-b]+"」になったタイプ。"+TY[j][1]));
+    c.appendChild(el("p",null,"取り入れるなら："+AXD[k][1-b].pr[0][1].split("\n")[0]));nr.appendChild(c)});
+}
 // 結果
 let cur=null;
 function show(bits,counts,mine){
@@ -283,6 +410,7 @@ function show(bits,counts,mine){
   $("rgood").innerHTML="";$("rcare").innerHTML="";
   AX.forEach((ax,k)=>{const g=document.createElement("li");g.textContent=ax.good[bits[k]];$("rgood").appendChild(g);const cr=document.createElement("li");cr.textContent=ax.care[bits[k]];$("rcare").appendChild(cr)});
   $("rprompt").textContent="［相談したいこと］について手伝ってください。\n"+AX.map((ax,k)=>ax.p[bits[k]]).join("\n")+"\n自信のないところは、わからないと書いてください。";
+  detail(bits);
   const ob=bits.map(b=>1-b),oc=code(ob);
   $("ropp").innerHTML="<strong>逆のタイプ</strong><br><a href='?t="+oc+"'></a><p class='note' style='margin:6px 0 0'>ふだんと逆の頼み方をたまに試すと、ちがう答えが返ってきて発見があります。</p>";
   const oa=$("ropp").querySelector("a");oa.textContent=oc+"「"+TY[idx(ob)][0]+"」";oa.addEventListener("click",e=>{e.preventDefault();show(ob,null,false)});
