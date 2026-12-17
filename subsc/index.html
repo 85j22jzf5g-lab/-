@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>サブスク年間いくら？計算ツール｜月額と使う頻度から、年間の合計と1回あたりの金額がわかる</title>
+<meta name="description" content="毎月・毎年払っているサブスクを入れるだけで、月の合計・年間の合計・1回あたりの金額がその場でわかる無料計算ツール。やめるか考え中のものにチェックすると、やめた場合に年間いくら浮くかもわかります。入力はどこにも送りません。">
+<link rel="canonical" href="https://tools.ozaken.blog/subsc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="サブスク年間いくら？計算ツール">
+<meta property="og:description" content="サブスクを入れるだけで、年間の合計と1回あたりの金額がわかる無料ツール。">
+<meta property="og:url" content="https://tools.ozaken.blog/subsc/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/subsc.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/subsc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"サブスクの年間の金額はどうやって計算しますか？","acceptedAnswer":{"@type":"Answer","text":"月払いのものは月額×12、年払いのものはその金額をそのまま年額として足します。たとえば月990円のサブスクは、年間で11,880円です。"}},
+{"@type":"Question","name":"1回あたりの金額はどうやって出しますか？","acceptedAnswer":{"@type":"Answer","text":"月あたりの金額を、月に使う回数で割ります。使う頻度は、毎日＝月30回、週に数回＝月12回、週1回＝月4回、月1回＝月1回として計算しています。"}},
+{"@type":"Question","name":"入力した内容はどこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。計算はこの画面の中だけで行い、続きから使えるよう、このブラウザの中にだけ覚えています。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--ok:light-dark(#0a7a45,#3ecf8e)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:40em}
+.app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.lbl{font-weight:900;font-size:17px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips button{font:inherit;font-size:13px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.rows{display:grid;gap:10px}
+.row{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) 40px;gap:8px;align-items:end}
+.row label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin:0 0 4px}
+.row .use{grid-column:1/3}
+.row .stop{grid-column:3/5;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;min-height:44px}
+.row .stop input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.del{font:inherit;font-size:20px;line-height:1;min-height:44px;width:40px;border:0;border-radius:10px;background:transparent;color:var(--sub);cursor:pointer}
+.del:hover{background:var(--line);color:var(--ink)}
+.btn{font:inherit;font-weight:900;font-size:15px;min-height:46px;padding:8px 22px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.x{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.small{font-size:13px;color:var(--sub);margin:10px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.k{font-weight:700;color:var(--sub);margin:0;font-size:14px}
+.big{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(44px,8vw,72px);line-height:1;margin:6px 0 2px}
+.big small{font-size:18px;font-family:"Noto Sans JP",sans-serif}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{border-top:3px solid var(--ink);padding-top:6px;font-size:12px;color:var(--sub)}
+.facts strong{display:block;font-family:Archivo,"Noto Sans JP",sans-serif;font-size:20px;color:var(--ink)}
+.save{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+.save b{font-family:Archivo,"Noto Sans JP",sans-serif;font-size:22px;color:var(--red)}
+.list{display:grid;gap:8px;margin-top:10px}
+.it{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.it .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.it i{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.it i u{display:block;height:100%;background:var(--ink);text-decoration:none}
+.it.off i u{background:var(--red)}
+.it small{color:var(--sub);font-size:12px}
+.flag{display:inline-block;background:var(--red);color:#fff;font-size:11px;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:8px 0 0;max-height:260px;overflow:auto}
+.formula{background:var(--card);border-radius:12px;padding:14px 16px;font-weight:700}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+.mbar{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:20px;font-family:Archivo,"Noto Sans JP",sans-serif}body{padding-bottom:64px}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.row .nm{grid-column:1/3}.row .del{grid-column:3;grid-row:1}.row .use{grid-column:1/3}.row .stop{grid-column:1/4}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>サブスク、年間いくら？</h1>
+  <p class="lead">毎月・毎年払っているサブスクを入れると、月の合計と年間の合計、1回あたりの金額がその場でわかります。月額が小さくても、年額にすると意外と大きいことがあります。</p>
+
+  <div class="app">
+    <div>
+      <p class="lbl">払っているものを入れる</p>
+      <div class="chips" id="chips"></div>
+      <div class="rows" id="rows"></div>
+      <div class="acts">
+        <button type="button" class="btn" id="add">＋ 1行ふやす</button>
+        <button type="button" class="btn" id="ex">例を入れてみる</button>
+        <button type="button" class="btn" id="clr">全部消す</button>
+      </div>
+      <p class="small">スマホのサブスクは、iPhoneなら「設定」の自分の名前→「サブスクリプション」、Androidなら Google Play の「定期購入」で一覧を見られます。入力した内容はこの画面の中だけで計算し、どこにも送っていません。</p>
+    </div>
+
+    <a class="mbar" href="#out"><span>年間の合計</span><b id="myear">0円</b></a>
+    <div class="out" id="out" aria-live="polite">
+      <p class="k">年間の合計</p>
+      <div class="big" id="year">0<small> 円</small></div>
+      <div class="facts">
+        <div><strong id="month">0円</strong>月あたり</div>
+        <div><strong id="cnt">0件</strong>入れた数</div>
+      </div>
+      <div class="save" id="save" hidden></div>
+      <p class="k">年額が大きい順</p>
+      <div class="list" id="list"><p class="note" style="margin:0">左に入れると、ここに並びます。</p></div>
+      <div class="acts">
+        <a class="btn x" id="sx" href="#" target="_blank" rel="noopener">Xでシェアする</a>
+      </div>
+      <p class="note" style="margin:8px 0 0">シェアされるのは年間の合計と件数だけで、サービスの名前は入りません。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>AIに見直しの相談をする</h2>
+  <p>入れた内容を、AIに貼れる形にしました。コピーしてChatGPT・Gemini・Claudeなどに貼ると、役割が重なっているものや、見直す前に確かめることを一緒に整理できます。</p>
+  <pre id="ai"></pre>
+  <div class="acts"><button type="button" class="btn" id="cp">コピーする</button></div>
+  <p class="note">どれをやめるかを決めるのは自分です。解約の方法や締め日、違約金の有無は、各サービスの公式サイトで確かめてください。</p>
+
+  <h2 style="margin-top:32px">計算のしかた</h2>
+  <p class="formula">年額 ＝ 月払いの月額 × 12 ＋ 年払いの金額<br>1回あたり ＝ 月あたりの金額 ÷ 月に使う回数</p>
+  <p>月に使う回数は、毎日＝30回、週に数回＝12回、週1回＝4回、月1回＝1回として計算しています。たとえば月990円で週1回使うものは、年額11,880円、1回あたり約248円です。</p>
+
+  <h2 style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>年払いのものはどう入れればいいですか？</summary><p>金額に年額を入れて、「年払い」を選んでください。月あたりは年額÷12で計算します。</p></details>
+    <details><summary>家族で分けて払っているものは？</summary><p>自分が払っている分だけを入れると、自分の負担がわかります。</p></details>
+    <details><summary>どれをやめればいいか教えてくれますか？</summary><p>このツールは入れた数字を計算するだけで、どれをやめるかをすすめるものではありません。「ほぼ使っていない」ものには印が付くので、見直すときの材料にしてください。</p></details>
+  </div>
+
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=533">AIで固定費を見直す方法｜サブスクと毎月の支出の無駄を洗い出す手順</a></li>
+    <li><a href="https://ozaken.blog/?p=747">家計簿が続かない人のためのAI活用</a></li>
+    <li><a href="/ai-yuryo/">AIの有料プランは元が取れる？計算ツール</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
+const USE=[["毎日",30],["週に数回",12],["週1回",4],["月1回",1],["ほぼ使っていない",0]];
+const PRE=["動画配信","音楽配信","クラウドの保存容量","AIの有料プラン","スマホの有料オプション","ゲーム","ニュース・雑誌","ショッピングの会員","アプリの有料版","ジム・習いごと"];
+const KEY="subsc";
+let items=[];
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(s))items=s.filter(x=>x&&typeof x==="object").slice(0,50).map(x=>({n:String(x.n||"").slice(0,40),a:String(x.a??""),c:x.c==="y"?"y":"m",u:Number.isInteger(x.u)&&x.u>=0&&x.u<USE.length?x.u:2,s:!!x.s}))}catch(e){}
+if(!items.length)items=[{n:"",a:"",c:"m",u:2,s:false}];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}};
+PRE.forEach(p=>{const b=document.createElement("button");b.type="button";b.textContent="＋"+p;b.addEventListener("click",()=>{const e=items.findIndex(x=>!x.n&&!x.a);if(e>=0)items[e].n=p;else items.push({n:p,a:"",c:"m",u:2,s:false});build();const r=$("rows").children[e>=0?e:items.length-1];r&&r.querySelector(".a").focus()});$("chips").appendChild(b)});
+function build(){
+  const box=$("rows");box.innerHTML="";
+  items.forEach((it,i)=>{
+    const r=document.createElement("div");r.className="row";
+    r.innerHTML=`<div class="nm"><label for="n${i}">名前</label><input id="n${i}" class="n" maxlength="40" placeholder="例）動画配信A"></div>
+<div><label for="a${i}">金額（円）</label><input id="a${i}" class="a" type="number" inputmode="numeric" min="0" step="1" placeholder="990"></div>
+<div><label for="c${i}">払い方</label><select id="c${i}" class="c"><option value="m">月払い</option><option value="y">年払い</option></select></div>
+<button type="button" class="del" aria-label="この行を消す">×</button>
+<div class="use"><label for="u${i}">使う頻度</label><select id="u${i}" class="u">${USE.map((x,k)=>`<option value="${k}">${x[0]}</option>`).join("")}</select></div>
+<label class="stop"><input type="checkbox" class="s">やめるか考え中</label>`;
+    r.querySelector(".n").value=it.n;r.querySelector(".a").value=it.a;r.querySelector(".c").value=it.c;r.querySelector(".u").value=it.u;r.querySelector(".s").checked=it.s;
+    r.querySelector(".n").addEventListener("input",e=>{it.n=e.target.value;calc()});
+    r.querySelector(".a").addEventListener("input",e=>{it.a=e.target.value;calc()});
+    r.querySelector(".c").addEventListener("change",e=>{it.c=e.target.value;calc()});
+    r.querySelector(".u").addEventListener("change",e=>{it.u=+e.target.value;calc()});
+    r.querySelector(".s").addEventListener("change",e=>{it.s=e.target.checked;calc()});
+    r.querySelector(".del").addEventListener("click",()=>{items.splice(i,1);if(!items.length)items.push({n:"",a:"",c:"m",u:2,s:false});build()});
+    box.appendChild(r)});
+  calc();
+}
+function calc(){
+  save();
+  const rows=items.map((it,i)=>{const a=parseFloat(it.a);const ok=isFinite(a)&&a>=0;const m=ok?(it.c==="y"?a/12:a):0;return{...it,i,ok,m,y:m*12,per:USE[it.u][1]?m/USE[it.u][1]:null,name:it.n.trim()||"（名前なし）"}}).filter(x=>x.ok&&x.a!=="");
+  const tm=rows.reduce((s,x)=>s+x.m,0),ty=tm*12;
+  $("year").innerHTML=Math.round(ty).toLocaleString("ja-JP")+"<small> 円</small>";$("myear").textContent=yen(ty);
+  $("month").textContent=yen(tm);$("cnt").textContent=rows.length+"件";
+  const st=rows.filter(x=>x.s),sy=st.reduce((s,x)=>s+x.y,0);
+  if(st.length){$("save").hidden=false;$("save").innerHTML="「やめるか考え中」の"+st.length+"件をやめると、年間 <b></b> 浮きます。";$("save").querySelector("b").textContent=yen(sy)}else $("save").hidden=true;
+  const L=$("list");L.innerHTML="";
+  if(!rows.length)L.innerHTML='<p class="note" style="margin:0">左に入れると、ここに並びます。</p>';
+  const mx=Math.max(...rows.map(x=>x.y),1);
+  rows.slice().sort((a,b)=>b.y-a.y).forEach(x=>{
+    const d=document.createElement("div");d.className="it"+(x.s?" off":"");
+    d.innerHTML='<div class="t"><span class="nm"></span><span class="v"></span></div><i><u></u></i><small></small>';
+    d.querySelector(".nm").textContent=x.name;
+    if(x.u===4){const f=document.createElement("span");f.className="flag";f.textContent="ほぼ使っていない";d.querySelector(".nm").appendChild(f)}
+    d.querySelector(".v").textContent="年 "+yen(x.y);d.querySelector("u").style.width=(x.y/mx*100)+"%";
+    d.querySelector("small").textContent="月あたり "+yen(x.m)+"・"+(x.per!=null?"1回あたり 約"+yen(x.per)+"（"+USE[x.u][0]+"）":"使う回数が0なので、1回あたりは出せません");
+    L.appendChild(d)});
+  const txt="サブスクを数えてみたら、年間で"+yen(ty)+"（"+rows.length+"件）でした。\n#サブスク年間いくら";
+  $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/subsc/");
+  const lines=rows.length?rows.map(x=>x.name+"："+(x.c==="y"?"年"+yen(+x.a):yen(+x.a))+"："+USE[x.u][0]).join("\n"):"（項目名：金額：使う頻度 を1行ずつ）";
+  $("ai").textContent="以下は私が払っているサブスクの一覧です。\n"+lines+"\n\n次の順で整理してください。\n1. 月額と年額の表（年払いのものは月あたりに直して）\n2. 使う頻度が低いものの一覧\n3. 役割が重なっているサービス\n4. 見直す前に私が確認すべきことのチェックリスト\n金額の計算は、途中の式も示してください。";
+}
+$("add").addEventListener("click",()=>{items.push({n:"",a:"",c:"m",u:2,s:false});build();$("rows").lastElementChild.querySelector(".n").focus()});
+$("ex").addEventListener("click",()=>{items=[{n:"動画配信A",a:"990",c:"m",u:2,s:false},{n:"音楽配信",a:"1080",c:"m",u:0,s:false},{n:"クラウドの保存容量",a:"3000",c:"y",u:0,s:false},{n:"動画配信B",a:"1500",c:"m",u:4,s:true}];build()});
+$("clr").addEventListener("click",()=>{if(items.some(x=>x.n||x.a)&&!confirm("入れた内容を全部消しますか？"))return;items=[{n:"",a:"",c:"m",u:2,s:false}];build()});
+$("cp").addEventListener("click",async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("ai").textContent);b.textContent="コピーしました"}catch(e){b.textContent="コピーできませんでした"}setTimeout(()=>b.textContent="コピーする",2000)});
+build();
+}
+</script>
+</body>
+</html>
