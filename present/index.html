@@ -80,6 +80,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 .foot{display:flex;flex-wrap:wrap;gap:8px 20px}
 .mbar{display:none}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:15px;text-align:right}body{padding-bottom:64px}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -105,6 +138,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
       <a class="share" id="sx" target="_blank" rel="noopener">結果をXでシェア</a>
     </div>
   </div>
+  <div id="gdet"></div>
 </div></section>
 <a class="mbar" href="#out"><span>診断結果を見る</span><b id="mb">–</b></a>
 
@@ -138,7 +172,49 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+const MSG={
+ bday:["お誕生日おめでとう！","すてきな1年になりますように。"],
+ xmas:["メリークリスマス！","今年もありがとう。あたたかい冬をすごしてね。"],
+ anniv:["いつもありがとう。","これからもよろしくね。"],
+ thanks:["先日は本当にありがとうございました。","ささやかですが、感謝の気持ちです。"],
+ celebr:["ご就職（ご結婚など）おめでとうございます！","新しい毎日が、すてきなものになりますように。"],
+ light:["ちょっとしたものですが、よかったら使ってください。","いつもありがとう。"]
+};
+const POLITE={lover:0,parent:1,kin:0,friend:0,work:2,senior:2};
+function giftDetail(R){
+  const D=DX,S2=S;
+  const all=G.map((g,i)=>({g,s:score(g),i})).filter(x=>x.s>-50).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,8);
+  const s1=D.sec("d-rank","ほかの候補もふくめた順位（上位8つ）","上の3つ以外にも、条件に合う方向があります。",D.table(["順位","方向性","例"],all.map((x,k)=>[String(k+1),x.g.n,x.g.eg.slice(0,2).join("／")]),{on:0}));
+  const m=MSG[S2.scene]||MSG.light,pol=POLITE[S2.rel]||0;
+  const card=pol>=2?m.join("\n"):m.join("\n").replace(/ございました/g,"ございました").replace(/ございます/g,"ございます");
+  const s2=D.sec("d-msg","メッセージカードの文例","そのまま使うより、2人だけのエピソードを1つ足すと気持ちが伝わります。",D.tpls([["短い文例",card+"\n（ここに思い出やエピソードを1行）"],[pol>=2?"ていねいな文例":"少していねいな文例",(pol>=2?"いつも大変お世話になっております。\n":"")+m[0]+"\n"+m[1]+"\nこれからもどうぞよろしくお願いいたします。"]]));
+  const s3=D.sec("d-plan","渡すまでの段取り","日にちから逆算した、やることの目安です。",D.cards([{k:"2〜3週間前",t:"方向性を決める",p:"この診断の結果と、AIへの相談で候補を3つにしぼる。"},{k:"1〜2週間前",t:"注文・購入する",p:"配送日・ラッピングの有無・返品の条件をお店のページで確かめる。"},{k:"前日まで",t:"メッセージを書く",p:"上の文例をもとに、ひとことエピソードを足して書く。"},{k:"当日",t:"渡す",p:"「いつもありがとう」など、短いひとことを添えて。"}],2));
+  const chk=["相手のアレルギーや苦手なものに当てはまらないか確かめた","届く日・渡す日に間に合うか確かめた","値段のシールや納品書が入っていないか確かめた"];
+  if(S2.rel==="work"||S2.rel==="senior")chk.push("職場の決まりや、のし（表書き）が必要かを確かめた");
+  if(R.some(r=>r.g.keep===0))chk.push("食べもの・飲みものは、賞味期限に余裕があるか確かめた");
+  const s4=D.sec("d-chk","選ぶ前・渡す前のチェック",null,D.chk(chk));
+  const tp=[["候補を比べてもらう","次の3つの方向でプレゼントを迷っています。\n"+R.map(r=>"・"+r.g.n).join("\n")+"\n相手は"+lab("rel",S2.rel)+"（"+lab("age",S2.age)+"）、場面は"+lab("scene",S2.scene)+"、予算は"+lab("bud",S2.bud)+"です。\nそれぞれのよい点・気をつけたい点を表にして、相手について私が確かめておくとよいことを3つ挙げてください。商品名や値段は私がお店で確かめます。"],["メッセージを一緒に考える",lab("rel",S2.rel)+"に、"+lab("scene",S2.scene)+"のプレゼントにそえるメッセージを考えています。\n思い出：（ここに1つ書く）\n3行くらいで、"+(pol>=2?"ていねいな":"気持ちが伝わる自然な")+"文を3パターン作ってください。"],["渡すときのひとこと","プレゼントを渡すときに言う、短いひとことを5つ考えてください。相手は"+lab("rel",S2.rel)+"で、"+(pol>=2?"かしこまりすぎない、ていねいな":"照れくさくない、自然な")+"言い方がいいです。"]];
+  const s5=D.sec("d-tpl","AIに頼める文面（3つ）",null,D.tpls(tp));
+  return D.wrap("くわしい結果","選んだ条件をもとに、ほかの候補をふくめた順位・メッセージカードの文例・渡すまでの段取り・チェックリスト・AIに頼める文面をまとめました。",[["d-rank","ほかの候補",s1],["d-msg","メッセージ文例",s2],["d-plan","段取り",s3],["d-chk","チェック",s4],["d-tpl","AIの文面",s5]],"方向性は選んだ答えからのルールで出した目安です。最後は相手の顔を思い浮かべて、自分で選んでください。");
+}
+
+
 const $=id=>document.getElementById(id);
 const KEY="present";
 const Q=[
@@ -229,7 +305,7 @@ function buildForm(){
 function render(){
   const R=G.map((g,i)=>({g,s:score(g),i})).filter(x=>x.s>-50).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,3);
   const ol=$("res");ol.innerHTML="";
-  if(!R.length){$("t1").textContent="–";$("why").textContent="条件に合う方向性が見つかりませんでした。予算を変えてみてください。";$("mb").textContent="–";return}
+  if(!R.length){$("t1").textContent="–";$("why").textContent="条件に合う方向性が見つかりませんでした。予算を変えてみてください。";$("mb").textContent="–";$("gdet").innerHTML="";return}
   $("t1").textContent=R[0].g.n;$("mb").textContent=R[0].g.n;
   const likes=S.like.filter(x=>x!=="unk");
   const hit=R[0].g.l.filter(l=>likes.includes(l)).map(l=>lab("like",l));
@@ -252,6 +328,7 @@ function render(){
   const likeTxt=likes.length?likes.map(l=>lab("like",l)).join("・"):"よくわからない";
   const tpl="［"+lab("rel",S.rel)+"］で［"+lab("age",S.age)+"］の人へ、［"+lab("scene",S.scene)+"］のプレゼントを考えています。\n予算は［"+lab("bud",S.bud)+"］です。相手の好きなことは［"+likeTxt+"］です。\n形に残るものかどうかは［"+lab("form",S.form)+"］がいいです。\n方向性は「"+R.map(r=>r.g.n).join("」「")+"」あたりで考えています。\n\n候補を5つ、それぞれ選んだ理由・気をつけたいこと・だいたいの値段帯を表にしてください。\n食べもの・飲みものなら、日持ちやアレルギーで気をつけることも書いてください。\n最後に、添える一言メッセージの例を2つください。";
   $("tpl").textContent=tpl;
+  $("gdet").innerHTML=giftDetail(R);
   const txt="プレゼント候補診断をやってみたら、いちばん合いそうなのは「"+R[0].g.n+"」でした。 #プレゼント候補診断";
   $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/present/");
 }

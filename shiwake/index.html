@@ -97,6 +97,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 .mbar{display:none}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:16px}body{padding-bottom:64px}}
 @media(max-width:380px){.sel{grid-template-columns:minmax(0,1fr)}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -132,6 +165,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
       <a class="share" id="sx" target="_blank" rel="noopener" hidden>結果をXでシェア</a>
     </div>
   </div>
+  <div id="wdet"></div>
 </div></section>
 <a class="mbar" href="#out"><span>仕分けの結果を見る</span><b id="mb">0件</b></a>
 
@@ -167,7 +201,47 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+const KT={
+ w:{pre:"元のメモ・要点を箇条書きにしておく",how:"「誰向け」「長さ」「変えないところ（日付・数字）」を書く",fin:"数字と名前を元のメモと見比べる"},
+ i:{pre:"テーマと条件（予算・期間・人数）を決めておく",how:"「10個」「すぐできる順」など、数と並べ方を指定する",fin:"実際にできるかを自分で選ぶ"},
+ s:{pre:"何を知りたいかを1文で書いておく",how:"「出どころと時期も書いて」「わからないことはわからないと書いて」と添える",fin:"大事なところは公式の情報で確かめる"},
+ c:{pre:"列の中身と、ほしい結果を書いておく",how:"「セル番地を入れた例」「確かめ方」も頼む",fin:"小さな例を手で計算して合っているか見る"},
+ j:{pre:"選択肢と、大事にしたいことを書き出しておく",how:"「よい点・気になる点を表に」「おすすめは書かなくていい」と添える",fin:"決めた理由を自分の言葉で言えるか確かめる"},
+ p:{pre:"話す相手と目的をはっきりさせておく",how:"「伝えたいことを3つに」「聞かれそうな質問を5つ」と頼む",fin:"本番の言葉は自分で選ぶ"}
+};
+function wDetail(R,order){
+  const D=DX,TAG=["","AIに任せる","下書きだけAI","自分でやる"],FQ={d:"毎日",w:"毎週",m:"毎月",r:"たまに"};
+  const act=order.filter(r=>r.j[0]<3);
+  const s1=D.sec("d-order","取り組む順番","任せやすく、回数の多い作業から順に並べました。1週間に1つずつ試すのがおすすめです。",act.length?D.table(["順番","作業","区分","頻度"],act.map((r,k)=>[(k+1)+"週目",r.name,TAG[r.j[0]],FQ[r.t.f]])):D.cards([{t:"いまはAIに任せる作業がありません",p:"「自分でやる」作業も、準備や練習の相手としてAIを使えます。下の種類別のコツを見てみてください。"}],1));
+  const kinds=[...new Set(R.map(r=>r.t.k))];
+  const s2=D.sec("d-kind","作業の種類別のコツ","入れた作業に出てきた種類だけを並べています。",D.cards(kinds.map(k=>({t:Q.k.o.find(o=>o[0]===k)[1],li:["頼む前："+KT[k].pre,"頼むとき："+KT[k].how,"仕上げ："+KT[k].fin]})),2));
+  const safe=["名前は「〇〇さん」、会社名は「A社」に置きかえてから貼る","会社や学校のルールで、使ってよいAIが決まっていないか確かめる","AIの答えをそのまま送らず、自分で読み直してから使う"];
+  if(R.some(r=>r.t.p==="x"))safe.push("「置きかえ不可」の作業は中身を入れず、ひな形や考え方だけを聞く");
+  if(R.some(r=>r.t.e==="b"))safe.push("影響が大きい作業は、金額・期限・条件を元の資料と1つずつ照らし合わせる");
+  const s3=D.sec("d-safe","任せるときの安全ルール",null,D.chk(safe));
+  const s4=D.sec("d-log","1か月後のふり返り表","紙やメモアプリに写して、試した作業ごとに書いてみてください。",D.table(["作業","試した回数","手間が減った？","困ったこと","続ける？"],act.slice(0,5).map(r=>[r.name,"","","",""])));
+  const tp=[["自分の作業をまとめて相談する","私が仕事や生活でくり返している作業を仕分けました。\n"+R.map(r=>"・"+r.name+"（"+FQ[r.t.f]+"・"+TAG[r.j[0]]+"）").join("\n")+"\n「AIに任せる」「下書きだけAI」の作業について、1つずつ最初に試す頼み方と、確かめるポイントを表にしてください。"],["作業手順を書き出してもらう","「"+(act[0]?act[0].name:"（作業名）")+"」をいつもどうやっているか、手順を書きます。\n（ここに手順を書く）\nこの中で、AIに下書きを頼める部分と、人がやるべき部分を分けてください。"],["名前を置きかえた文章で頼む","次の文章は、人の名前や会社名を「〇〇さん」「A社」に置きかえてあります。［やりたいこと］をしてください。置きかえた部分は、そのままの表記で残してください。\n（置きかえた文章を貼る）"]];
+  const s5=D.sec("d-tpl","AIに頼める文面（3つ）",null,D.tpls(tp));
+  return D.wrap("くわしい結果","入れた"+R.length+"件の作業をもとに、取り組む順番・種類別のコツ・安全ルール・ふり返り表・AIに頼める文面をまとめました。",[["d-order","取り組む順番",s1],["d-kind","種類別のコツ",s2],["d-safe","安全ルール",s3],["d-log","ふり返り表",s4],["d-tpl","AIの文面",s5]],"仕分けは選んだ答えから機械的に分けた目安です。職場や学校のルールがある場合は、そちらに従ってください。");
+}
+
+
 const $=id=>document.getElementById(id);
 const KEY="shiwake",MAX=8;
 const Q={
@@ -267,6 +341,7 @@ function render(){
   const f=$("first");
   const cand=order.find(r=>r.j[0]===1)||order.find(r=>r.j[0]===2);
   if(cand){f.hidden=false;f.innerHTML="<strong></strong><span></span>";f.querySelector("strong").textContent="まず試すなら：「"+cand.name+"」";f.querySelector("span").textContent=cand.j[0]===1?"任せやすくて回数も多い作業です。下の頼み方の例から始めてみてください。":"下書きをAIに作ってもらい、確認するところだけ自分で見る形から始めてみてください。"}else f.hidden=true;
+  $("wdet").innerHTML=R.length?wDetail(R,order):"";
   const sx=$("sx");
   if(R.length){sx.hidden=false;const txt="AIに任せる作業を仕分けてみたら、任せる"+c[1]+"・下書きだけ"+c[2]+"・自分でやる"+c[3]+"でした。 #AI仕分け";sx.href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/shiwake/")}else sx.hidden=true;
 }

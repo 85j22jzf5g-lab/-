@@ -110,6 +110,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 .mbar{display:none}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:20px;font-family:Archivo,"Noto Sans JP",sans-serif}body{padding-bottom:64px}}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.row .nm{grid-column:1/3}.row .del{grid-column:3;grid-row:1}.row .r2{grid-column:1/4}.grid2{grid-template-columns:minmax(0,1fr)}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -179,6 +212,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 
   <h2 style="margin-top:32px">毎日の範囲</h2>
   <div class="days" id="days"><p class="note">教材を入れると、ここに1日ずつの範囲が出ます。</p></div>
+  <div id="kdet"></div>
 </div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
@@ -209,7 +243,44 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+function kDetail(mats,days,cap,wd,we){
+  const D=DX;
+  // 周ごとの終わる日
+  const done=mats.map(m=>[]);
+  days.forEach(x=>(x.parts||[]).forEach(([j,s,e])=>{const m=mats[j];for(let k=1;k<=m.r;k++){if(!done[j][k-1]&&e>=m.amt*k)done[j][k-1]=x.d}}));
+  const rows=mats.map((m,j)=>{const w=days.filter(x=>x.parts&&x.parts.length).length;const per=Math.round(m.total/Math.max(1,Math.ceil(days.length/7))*10)/10;return [m.name,m.amt+m.u+"×"+m.r+"周",per+m.u+"くらい",done[j].map((d,k)=>(k+1)+"周目 "+md(d)).join("／")||"—"]});
+  const s1=D.sec("d-pace","教材ごとのペースと、周が終わる日","いまの計画どおりに進んだ場合の目安です。",D.table(["教材","全体","1週間の量","周が終わる日"],rows));
+  const ex=Math.max(wd,we);
+  const split=ex>=30?[["最初の"+Math.max(5,Math.round(ex*0.15))+"分","前の日にやったところを見直す"],["次の"+Math.round(ex*0.65)+"分くらい","その日の新しい範囲"],["最後の"+Math.max(5,Math.round(ex*0.2))+"分","まちがえたところに印をつけ、明日見直す所を決める"]]:[["最初の数分","前の日のところを軽く見直す"],["残り","その日の新しい範囲"],["終わりに1分","まちがえたところに印をつける"]];
+  const s2=D.sec("d-day","1日の時間の使い方（例）","1日"+ex+"分の場合の分け方の一例です。自分に合わせて変えてください。",D.cards(split.map(([k,p])=>({k,p})),3));
+  const main=days.filter(x=>x.type==="main"&&x.cap>0);
+  const left7=Math.max(1,Math.min(6,main.length-1));
+  const miss=Math.round((wd||we)/left7);
+  const s3=D.sec("d-late","遅れたときの立て直し方",null,D.cards([{t:"1日できなかったら",p:"その日の分を、その週の予備日に回すのがいちばん簡単です。予備日がない場合は、残りの日に少しずつ（1日あたり約"+miss+"分）足すと取り戻せる計算です。"},{t:"何日も遅れたら",li:["このページで始める日を今日に変えて、計画を作り直す","周回数を減らすか、教材の範囲をしぼる","目標日の前の総復習の日数を、少し減らす"]},{t:"先に進みすぎたら",p:"余った時間は、まちがえたところの見直しに使いましょう。新しい範囲を先に進めすぎると、復習が追いつかなくなりがちです。"},{t:"やる気が出ない日",p:"「最初の5分だけやる」と決めて始めると、続けやすくなります。0分の日をつくらないことを目標にしましょう。"}],2));
+  const s4=D.sec("d-week","毎週のふり返りチェック",null,D.chk(["今週の予定の範囲が終わったか確かめた","まちがえたところに印をつけて、予備日に見直した","来週の範囲を、手帳やカレンダーに書いた","遅れが2日分以上あれば、計画を作り直した","1日の時間が予定どおりとれたかメモした"]));
+  const nm=mats[0]?mats[0].name:"教材";
+  const tp=[["今日の範囲から確認問題を作る","今日は「"+nm+"」の（範囲）を勉強しました。内容は次のとおりです。\n（ここに要点を書くか、ノートの写真の内容を書く）\n理解を確かめる問題を5問作ってください。答えと短い解説は、私が答えたあとに出してください。"],["暗記用のカードを作る","次の内容を、表に「問い」と「答え」の2列で、暗記カード用にまとめてください。1枚に1つのことだけ書いてください。\n（ここに覚えたい内容を書く）"],["わからないところを聞く","（教材名）の（範囲）で、次のところがわかりません。\n（わからないところを書く）\nどこでつまずいているかを確かめる質問を1つしてから、順を追って説明してください。"],["1週間のふり返り","今週の勉強の記録です。\n・予定していた範囲：（　）\n・できた範囲：（　）\n・まちがえが多かったところ：（　）\n来週の進め方で、変えたほうがいいことを3つ提案してください。"]];
+  const s5=D.sec("d-tpl","勉強中にAIに頼める文面（4つ）","教材の文章をそのまま大量に貼るのは避け、要点を自分の言葉で書いてから頼みましょう。",D.tpls(tp));
+  return D.wrap("くわしい結果","作った計画をもとに、教材ごとのペースと周が終わる日・1日の時間の使い方・遅れたときの立て直し方・毎週のふり返り・AIに頼める文面をまとめました。",[["d-pace","ペース",s1],["d-day","1日の使い方",s2],["d-late","立て直し方",s3],["d-week","ふり返り",s4],["d-tpl","AIの文面",s5]],"計画は入力した数字だけで機械的に割り振った目安です。調子に合わせて、いつでも作り直してください。");
+}
+
+
 const $=id=>document.getElementById(id);
 const DOW=["日","月","火","水","木","金","土"];
 const UNITS=["ページ","問","章","単語","レッスン","講","回"];
@@ -305,6 +376,7 @@ function calc(){
   if(!mats.length||!cap){
     L.innerHTML='<p class="note" style="margin:0">左に教材を入れると、ここに出ます。</p>';
     tbl.hidden=true;$("tnote").hidden=false;D.innerHTML='<p class="note">教材を入れると、ここに1日ずつの範囲が出ます。</p>';
+    $("kdet").innerHTML="";
     share(studyDays,days.length,allCap);ai(mats,days,wd,we,studyDays);return}
 
   // 時間が足りるか
@@ -363,6 +435,7 @@ function calc(){
       li.appendChild(document.createTextNode(t));ul.appendChild(li)});
     D.appendChild(dt)});
 
+  $("kdet").innerHTML=kDetail(mats,days,cap,wd,we);
   share(studyDays,days.length,allCap);ai(mats,days,wd,we,studyDays);
 }
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

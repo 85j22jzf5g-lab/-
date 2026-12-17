@@ -86,6 +86,39 @@ h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
 footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
 .foot{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -131,6 +164,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
       </div>
     </div>
   </div>
+  <div id="rdet"></div>
 </div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
@@ -164,7 +198,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+const UPRI=["url","num","date","rule","name","src","strong","time"];
+const UWHERE={url:"そのURLを実際に開く",num:"元の資料・公式サイト・公的な統計",date:"公式サイトのお知らせ・募集要項",rule:"その制度を担当する役所・省庁の公式ページ",name:"その会社・団体の公式サイト",src:"調査・研究の発表元（名前と発表日）",strong:"例外や条件がないか、公式の説明で",time:"公式サイトの更新日・最新のお知らせ"};
+function uDetail(t,H,cnt,ym){
+  const D=DX;
+  const rows=[];let n=1;
+  if(ym.length)rows.push([String(n++),ym.join("・")+"の話","—","AIの答えだけで決めず、公式の情報か専門家で確かめる"]);
+  UPRI.forEach(k=>{if(cnt[k]){const c=CAT.find(x=>x.k===k);rows.push([String(n++),c.t,cnt[k]+"か所",UWHERE[k]])}});
+  const s1=D.sec("d-order","確かめる順番","まちがっていたときに困るものから順に並べました。",rows.length?D.table(["順番","種類","数","確かめ先"],rows):D.cards([{t:"形から見つかる確かめどころはありません",p:"それでも、中身の正しさは別です。大事な話なら、公式の情報で一度確かめましょう。"}],1));
+  const items=[...new Set(H.filter(h=>!["strong","time"].includes(h.k)).map(h=>h.s))].slice(0,10);
+  const s2=D.sec("d-log","確かめ記録表","紙やメモに写して使えます。「確かめた先」と「結果」を埋めていきましょう。",items.length?D.table(["確かめること","確かめた先","結果（合っていた／ちがった／不明）"],items.map(s=>[s,"",""])):D.cards([{t:"記録する項目はありません",p:"数字・日付・名前などが見つかると、ここに表が出ます。"}],1));
+  const s3=D.sec("d-fix","ちがっていたときの直し方",null,D.cards([{t:"まちがいが1〜2か所なら",p:"自分で直して使います。直したところは、元の情報の出どころもメモしておくと安心です。"},{t:"まちがいが多いなら",p:"同じ会話で正しい情報を伝えて、全体を書き直してもらいます（下の文面3）。それでも合わなければ、その答えは使わないのが安全です。"},{t:"確かめられなかったら",p:"「不明」のまま使わず、その部分を消すか、「要確認」と書いて残します。"},{t:"次から防ぐには",p:"頼むときに「出どころと時期も書いて」「わからないことはわからないと書いて」と添えると、確かめやすい答えになります。"}],2));
+  const tp=[["出どころを出してもらう","さっきの答えで、事実として書いたところ（数字・日付・名前・制度）について、それぞれの情報の出どころと、いつ時点の情報かを表にしてください。出どころがはっきりしないものは「不明」と書いてください。"],["反対の見方も聞く","さっきの答えについて、反対の意見や、当てはまらない例外を3つ挙げてください。それぞれ、どんな条件だと当てはまらないかも書いてください。"],["正しい情報で書き直してもらう","さっきの答えのうち、次のところがちがっていました。\n・（ちがっていたところ）→（正しい情報。出どころ：　）\nこの情報をもとに、答え全体を書き直してください。直したところがわかるようにしてください。"],["要点だけのメモにする","さっきの答えを、確かめが済んだところだけ使って、5行の要点メモにしてください。確かめていないところは入れないでください。"]];
+  const s4=D.sec("d-tpl","AIに聞き直す文面（4つ）",null,D.tpls(tp));
+  return D.wrap("くわしい結果","見つかった"+H.length+"か所をもとに、確かめる順番・確かめ記録表・ちがっていたときの直し方・聞き直す文面をまとめました。",[["d-order","確かめる順番",s1],["d-log","記録表",s2],["d-fix","直し方",s3],["d-tpl","聞き直す文面",s4]],"見つけ方は言葉の形だけで判断しています。色がつかなかったところが正しいとは限りません。");
+}
+
+
 const $=id=>document.getElementById(id);
 const D="[0-9０-９]";
 const UNIT="円|ドル|ユーロ|[%％]|パーセント|割|倍|人|名|件|個|回|歳|才|時間|分|秒|日間|日|週間|か月|ヶ月|カ月|年間|年|km|キロ|m|kg|g|mg|ml|GB|MB|位|社|店舗|語|ページ|食|本|台|冊|点";
@@ -202,7 +268,7 @@ function scan(t){
 function render(){
   const t=$("p").value;
   $("cnt").textContent=t.length.toLocaleString("ja-JP")+"文字";
-  if(!t.trim()){$("sc").textContent="–";$("of").textContent="";$("vd").textContent="AIの答えを貼って「チェックする」を押してください";$("lg").innerHTML="";$("ym").hidden=true;$("more").hidden=true;return}
+  if(!t.trim()){$("sc").textContent="–";$("of").textContent="";$("vd").textContent="AIの答えを貼って「チェックする」を押してください";$("lg").innerHTML="";$("ym").hidden=true;$("more").hidden=true;$("rdet").innerHTML="";return}
   const H=scan(t);
   const cnt={};H.forEach(h=>cnt[h.k]=(cnt[h.k]||0)+1);
   $("sc").textContent=H.length;$("of").textContent="か所 確かめたいところ";
@@ -240,6 +306,7 @@ function render(){
   $("tpl").textContent=tpl;
   const txt="AIの答えを貼ってみたら、確かめたいところが"+H.length+"か所見つかった。 #AIの裏取り";
   $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/uradori/");
+  $("rdet").innerHTML=uDetail(t,H,cnt,ym);
   $("more").hidden=false;
 }
 let tm;
