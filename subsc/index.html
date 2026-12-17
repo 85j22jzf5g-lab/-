@@ -91,6 +91,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 .mbar{display:none}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:20px;font-family:Archivo,"Noto Sans JP",sans-serif}body{padding-bottom:64px}}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.row .nm{grid-column:1/3}.row .del{grid-column:3;grid-row:1}.row .use{grid-column:1/3}.row .stop{grid-column:1/4}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -130,6 +163,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
       <p class="note" style="margin:8px 0 0">シェアされるのは年間の合計と件数だけで、サービスの名前は入りません。</p>
     </div>
   </div>
+  <div id="sdet"></div>
 </div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
@@ -160,7 +194,45 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+function sDetail(rows,tm){
+  const D=DX,y=n=>Math.round(n).toLocaleString("ja-JP")+"円";
+  if(!rows.length)return "";
+  const s1=D.sec("d-long","長い目で見た合計","いまの内容のまま続けた場合の、単純な合計です。",D.table(["期間","合計"],[["1か月",y(tm)],["1年",y(tm*12)],["3年",y(tm*36)],["5年",y(tm*60)],["10年",y(tm*120)]],{num:[1],on:1}));
+  const per=rows.map(x=>[x.name,USE[x.u][0],x.per!=null?y(x.per):"出せない（ほぼ使っていない）",y(x.y)]).sort((a,b)=>{const p=s=>s.startsWith("出せない")?1e12:parseFloat(s.replace(/[^0-9.]/g,""));return p(b[2])-p(a[2])});
+  const s2=D.sec("d-per","1回あたりの金額が高い順","1回あたりが高いものほど、使い方のわりにお金がかかっています。",D.table(["名前","使う頻度","1回あたり","年額"],per,{num:[2,3]}));
+  const cand=[];
+  rows.forEach(x=>{
+    if(x.u===4)cand.push({k:"まず見直す",t:x.name,p:"ほぼ使っていません。やめた場合、年"+y(x.y)+"が浮きます。"});
+    else if(x.s)cand.push({k:"考え中",t:x.name,p:"やめるか考え中にしています。やめた場合、年"+y(x.y)+"が浮きます。"});
+    else if(x.u===3&&x.per!=null&&x.per>=500)cand.push({k:"使い方を見直す",t:x.name,p:"月1回で、1回あたり約"+y(x.per)+"。使う月だけ契約できないか、公式で確かめてみましょう。"});
+    else if(x.c==="m"&&x.u<=1)cand.push({k:"よく使っている",t:x.name,p:"よく使っています。年払いのプランがあるか、公式で確かめてみてもいいかもしれません。"});
+  });
+  const s3=D.sec("d-cand","見直しのヒント","入力した使う頻度と金額から、機械的に分けています。決めるのはあなたです。",cand.length?D.cards(cand,2):D.cards([{t:"大きな見直し候補はありません",p:"いまの使い方なら、どれもよく使えているようです。"}],1));
+  const n=rows.length;
+  const s4=D.sec("d-chk","やめる前のチェックリスト",null,D.chk(["次の更新日（請求日）がいつかを確かめた","途中で解約したとき、残りの期間がどうなるかを公式で確かめた","保存しているデータ（写真・プレイリスト・保存した記事など）を移した","家族と共有していないか確かめた","ほかのサービスのセット割に入っていないか確かめた","解約した日と、解約完了のメールを保存した"]));
+  const s5=D.sec("d-cal","見直しの習慣",null,D.week(["いま入れた"+n+"件の次の請求日を、カレンダーに書きこむ","請求日の3日前に、通知が来るように設定する","カードや明細を見て、入れ忘れがないか確かめる","「ほぼ使っていない」ものを1つ選び、1週間だけ使わずにいられるか試す","家族や同居人と、同じサービスに重ねて入っていないか話す","やめると決めたものを、更新日の前に解約する","3か月後に、このページでもう一度数え直す日を決める"]));
+  const tp=[["役割が重なっていないか見てもらう","以下は私のサブスクの一覧です。\n"+rows.map(x=>x.name+"："+USE[x.u][0]).join("\n")+"\n役割（動画・音楽・保存・学びなど）でグループ分けして、同じ役割のものが重なっていないか教えてください。金額は私が計算するので、使い方の重なりだけを見てください。"],["やめるか迷っているものを整理する","「（サービス名）」をやめるか迷っています。使う頻度は（　）、好きなところは（　）、気になるところは（　）です。\n続ける場合・やめる場合のよい点と気になる点を表にしてください。最後に、決める前に確かめるべきことを3つ挙げてください。どちらかをすすめないでください。"],["解約の手順をメモにする","「（サービス名）」を解約したいです。一般的に確かめておくべきこと（更新日・データの保存・解約後の扱い）をチェックリストにしてください。手順の細かい部分はサービスごとにちがうので、公式のヘルプで確かめる前提で書いてください。"]];
+  const s6=D.sec("d-tpl","AIに頼める文面（3つ）","名前や金額を書きかえて使えます。カード番号やログイン情報は入れないでください。",D.tpls(tp));
+  return D.wrap("くわしい結果","入力した"+n+"件をもとに、長い目で見た合計・1回あたりの金額・見直しのヒント・やめる前のチェックリスト・見直しの習慣・AIに頼める文面をまとめました。",[["d-long","長い目で見た合計",s1],["d-per","1回あたり",s2],["d-cand","見直しのヒント",s3],["d-chk","やめる前のチェック",s4],["d-cal","見直しの習慣",s5],["d-tpl","AIの文面",s6]],"計算は入力した金額だけをもとにした目安です。料金やプランは変わることがあります。");
+}
+
+
 const $=id=>document.getElementById(id);
 const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
 const USE=[["毎日",30],["週に数回",12],["週1回",4],["月1回",1],["ほぼ使っていない",0]];
@@ -210,6 +282,7 @@ function calc(){
     d.querySelector(".v").textContent="年 "+yen(x.y);d.querySelector("u").style.width=(x.y/mx*100)+"%";
     d.querySelector("small").textContent="月あたり "+yen(x.m)+"・"+(x.per!=null?"1回あたり 約"+yen(x.per)+"（"+USE[x.u][0]+"）":"使う回数が0なので、1回あたりは出せません");
     L.appendChild(d)});
+  $("sdet").innerHTML=sDetail(rows,tm);
   const txt="サブスクを数えてみたら、年間で"+yen(ty)+"（"+rows.length+"件）でした。\n#サブスク年間いくら";
   $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/subsc/");
   const lines=rows.length?rows.map(x=>x.name+"："+(x.c==="y"?"年"+yen(+x.a):yen(+x.a))+"："+USE[x.u][0]).join("\n"):"（項目名：金額：使う頻度 を1行ずつ）";
