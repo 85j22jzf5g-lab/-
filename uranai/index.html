@@ -90,6 +90,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.c .in{transition:none}}
 .umenu{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.umenu a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px;text-decoration:none}.umenu a:hover{border-color:currentColor}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -127,6 +160,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
       <div class="blog"><strong>くわしいやり方はブログで</strong><br><a id="rb" href="#"></a></div>
     </div>
   </div>
+  <div id="udet"></div>
 </div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
@@ -153,7 +187,42 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+const MOOD={
+"追い風の日":{read:"流れに乗りやすい日。迷っていたことに手をつけると、思ったより進みそうです。",th:["気になる人に自分から声をかけると、話がはずみそう。","後回しにしていた作業を片づけるチャンス。","気持ちよく使える日。ただし必要なものだけに。","頼まれごとに応えると、感謝が返ってきそう。"],time:["朝：今日いちばん大事なことを1つ決める","昼：気になっていた作業に手をつける","夜：進んだことをメモして、自分をほめる"],care:"調子に乗って予定を詰めこみすぎないように。"},
+"ととのえる日":{read:"身の回りや気持ちを整えると、運がめぐりやすい日。小さな片づけや見直しが向いています。",th:["相手の話をじっくり聞くと、安心感が伝わりそう。","やることを整理すると、進みが良くなる日。","支出を見直すのに向いた日。使っていないサブスクを確かめてみて。","返していない連絡を1つ返すと、すっきりしそう。"],time:["朝：机の上を5分だけ片づける","昼：やることリストを見直して3つに絞る","夜：明日の準備を1つだけしておく"],care:"完ぺきに整えようとしすぎないで。少しでも十分です。"},
+"のんびりの日":{read:"自分のペースを大事にしたい日。がんばるより、ゆるめることで調子が戻りそうです。",th:["無理に予定を合わせず、自然体で過ごすと心地よさそう。","いつもの作業をていねいにこなすと、評価につながりそう。","家にあるもので楽しむと、満足度が高そう。","ひとりの時間を大切にすると、人にもやさしくなれそう。"],time:["朝：あたたかい飲みものをゆっくり飲む","昼：休けいをいつもより5分長めにとる","夜：早めに布団に入る"],care:"のんびりしすぎて、大事な締め切りを忘れないように。"},
+"つながる日":{read:"人との関わりから、うれしいことが生まれやすい日。ひとこと伝えるのがポイントです。",th:["感謝や「うれしい」を言葉にすると、距離が縮まりそう。","相談すると、早く解決しそう。","人へのプレゼントや、ちょっとしたおごりが喜ばれそう。無理のない範囲で。","久しぶりの人に連絡すると、いい返事がありそう。"],time:["朝：家族や同僚にいつもよりはっきりあいさつする","昼：だれかに1つ質問してみる","夜：お礼のメッセージを1つ送る"],care:"人に合わせすぎて疲れたら、ひとりの時間もとって。"},
+"挑戦の日":{read:"いつもとちがうことを試すと、新しい発見がありそうな日。小さな挑戦で十分です。",th:["いつもと少しちがう話題をふると、新しい一面が見えそう。","新しいやり方を1つ試すと、効率が上がりそう。","新しいものを試すなら、少額から。","初めての人と話すと、いい刺激がありそう。"],time:["朝：いつもとちがう道を通る","昼：新しいやり方を1つ試す","夜：試してみてどうだったか、1行メモする"],care:"勢いで大きな決断をしないように。挑戦は小さく。"},
+"ひらめきの日":{read:"アイデアが浮かびやすい日。思いついたことはすぐメモしておきましょう。",th:["相手を楽しませるアイデアが浮かびそう。","企画やアイデア出しにぴったりの日。","ほしいものは、思いついてもすぐ買わずにメモへ。","雑談の中にヒントがありそう。"],time:["朝：頭に浮かんだことを3つメモする","昼：メモの中から1つ、AIと一緒にふくらませる","夜：明日試すことを1つ決める"],care:"アイデアが多すぎて手が止まったら、1つだけに絞って。"}
+};
+function urDetail(ci){
+  const D=DX,[e,n,m,msg,act,pr,pid,pname,col]=C[ci],M=MOOD[m];
+  if(!M)return "";
+  const s1=D.sec("d-read","「"+n+"」のカードをくわしく",null,D.cards([{k:m,t:"今日の流れ",p:[M.read,msg]},{t:"気をつけたいこと",p:M.care}]));
+  const s2=D.sec("d-theme","テーマ別のひとこと",null,D.cards([["恋愛・気になる人",M.th[0]],["仕事・勉強",M.th[1]],["お金の使い方",M.th[2]],["人間関係",M.th[3]]].map(([t,p])=>({t,p})),2));
+  const s3=D.sec("d-time","時間帯ごとのおすすめ",null,D.week(M.time).replace(/日目/g,"").replace(/<b>1<\/b>/,"<b>朝</b>").replace(/<b>2<\/b>/,"<b>昼</b>").replace(/<b>3<\/b>/,"<b>夜</b>"));
+  const tp=[["今日のカードの頼み方",pr],["今日の過ごし方を一緒に考える","今日のひとこと占いは「"+n+"」のカード、「"+m+"」でした。小さな行動は「"+act+"」です。\n占いは楽しみとして、今日の予定に合わせた過ごし方を3つ提案してください。まず私の今日の予定を質問してください。"],["夜のふり返り","今日の出来事を書きます。よかったことを1つ見つけて、明日につなげる小さな工夫を1つ提案してください。\n（ここに今日のことを書く）"]];
+  const s4=D.sec("d-tpl","AIに頼める文面（3つ）",null,D.tpls(tp));
+  return D.wrap("くわしい読み方","今日のカードの流れ・テーマ別のひとこと・時間帯ごとのおすすめ・AIに頼める文面です。",[["d-read","カード詳細",s1],["d-theme","テーマ別",s2],["d-time","時間帯",s3],["d-tpl","AIの文面",s4]],"占いは楽しみの一つです。お金・健康・契約など大事なことは、占いの結果で決めないでください。");
+}
+
+
 const $=id=>document.getElementById(id);
 // [絵, 名前, 今日の調子, ひとこと, 小さな行動, AIに頼むこと, 記事ID, 記事名, 色名, 色]
 const C=[
@@ -209,6 +278,7 @@ function pick(p,anim){
 function show(ci,mine){
   const [e,n,m,msg,act,pr,pid,pname,col,hex]=C[ci];
   $("res").hidden=false;
+  $("udet").innerHTML=urDetail(ci);
   $("rk").textContent=mine?"今日のあなたのカードは":"このカードは";
   $("re").textContent=e;$("rn").textContent=n;$("rm").textContent=m;$("rmsg").textContent=msg;
   $("ract").textContent=act;$("rcol").textContent=col;$("rsw").style.background=hex;

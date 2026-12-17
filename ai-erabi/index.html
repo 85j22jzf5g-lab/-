@@ -98,6 +98,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 @media(max-width:760px){.hero,.top{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}.q::before{grid-row:auto;font-size:18px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-weight:400;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -156,7 +189,52 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+const ROLE={chatgpt:"幅広い相談や、画像づくりもまとめて頼みたいとき",gemini:"GmailやGoogleドキュメントまわりの作業",claude:"長い文章・資料を読ませる、文章を自然に直す",copilot:"WordやExcelなどOfficeの中での作業",perplexity:"出典つきで調べて、あとで自分で確かめたいとき"};
+const TIP=[
+ ["文章を書く下書きを作ってもらい、最後は自分の言葉で直すと、自分らしい文章になります。","調べものは、答えの根拠をかならず元のページで確かめましょう。","画像は、何に使うか（SNS・資料など）と雰囲気を一緒に伝えると、思った形に近づきます。","最初の1週間は、毎日1つちがう使い方を試すと、得意なことが早くわかります。"],
+ ["メールや資料の要約から始めると、効果を感じやすいです。","Officeの作業は、「どの関数を使えばいいか」から聞くと始めやすいです。","まずはスマホのアプリかブラウザで、毎日1回話しかけることから始めましょう。","まずはスマホのアプリかブラウザで、毎日1回話しかけることから始めましょう。"],
+ ["長い資料は、「結論・理由・気になる点」の3つに分けてまとめてもらうと読みやすくなります。","資料を読ませるときは、名前や社外秘の情報を消してから貼りましょう。",""],
+ ["出典が付いても、その出典が正しいとは限りません。日付と発信元を確かめましょう。","大事な数字は、公式サイトや公的な資料で確かめるクセをつけましょう。","答えをもらったら「どこが不確かですか？」と聞き返すと、確かめるところがわかります。"],
+ ["","",""],["","",""],["","",""]
+];
+function erabiDetail(r,s){
+  const D=DX,a=AI[r[0]],b=AI[r[1]],mx=Math.max(1,...K.map(k=>s[k]));
+  const tips=[];A.forEach((j,i)=>{const t=TIP[i]&&TIP[i][j];if(t&&!tips.includes(t))tips.push(t)});
+  const s1=D.sec("d-use","あなたの答えから見た、使い方のポイント",null,D.cards([{t:a.n+"を、こう使うと始めやすい",li:tips.length?tips:["まずは毎日1回、身近な困りごとを話しかけてみましょう。"]},{t:"2つ使い分けるなら",li:[a.n+"：" + ROLE[r[0]],b.n+"：" + ROLE[r[1]],"同じ質問を両方に聞いて比べると、それぞれのクセがわかります。"]}]));
+  const q=[
+    ["文章を直す","次の文章を、意味を変えずに読みやすく直してください。直したところと理由を箇条書きで教えてください。\n（ここに文章を貼る）"],
+    ["長い文章を要約する","次の文章を、①結論 ②理由 ③気になる点・確かめたほうがいい点、の3つに分けて短くまとめてください。\n（ここに文章を貼る。名前や社外秘の情報は消しておく）"],
+    ["調べものを頼む","（調べたいこと）について教えてください。\n答えの根拠になる情報の出どころと、いつ時点の情報かも書いてください。はっきりしないことは「不確か」と書いてください。"],
+    ["アイデアを出す","（テーマ）のアイデアを10個出してください。すぐできるもの・少し準備がいるもの・大きめのもの、に分けて並べてください。"],
+    ["表・計算を手伝ってもらう","Excel（またはスプレッドシート）で、（やりたいこと）をしたいです。使う関数と、セルの番地を入れた例を書いてください。初心者向けに手順も番号つきで説明してください。"],
+    ["メールの下書き","次の内容で、ていねいだけど堅すぎないメールの下書きを作ってください。\n相手：（取引先・先生・知人など）\n伝えたいこと：（箇条書きで）\n※名前や連絡先は入れずに、あとで自分で書き足します。"],
+    ["予定・計画を立てる","（やりたいこと）を（期限）までに終わらせたいです。1日に使える時間は（　）分です。週ごとの計画を表にして、遅れたときの立て直し方も書いてください。"],
+    ["わからないことを学ぶ","（知りたいこと）を、中学生にもわかるように説明してください。たとえ話を1つ入れて、最後に理解を確かめる質問を3つ出してください。"]
+  ];
+  const s2=D.sec("d-tpl","すぐ使える頼み方8つ","どのAIでも使えます。（　）の部分を自分の内容に書きかえてください。",D.tpls(q));
+  const s3=D.sec("d-all","5つのAIとの相性",null,D.table(["AI","相性","向いている使い方"],r.map(k=>[AI[k].n,Math.round(s[k]/mx*100)+"%",ROLE[k]]),{on:0,num:[1]}));
+  const s4=D.sec("d-safe","使う前のチェックリスト",null,D.chk(["名前・住所・電話番号・パスワードを入力しない","会社や学校の外に出せない情報は貼らない（ルールがあれば従う）","数字・日付・制度の話は、公式の情報で確かめる","お金・健康・法律のことは、AIの答えだけで決めない","できあがった文章は、自分で読み直してから使う"]));
+  const s5=D.sec("d-week",a.n+"に慣れる7日間",null,D.week(["アカウントを作り、「自己紹介して」と話しかけてみる","最近読んだ文章を要約してもらう（頼み方2）","今日の予定や献立など、身近な相談をしてみる","自分が書いた文章を直してもらう（頼み方1）","気になることを調べて、根拠を自分で確かめる（頼み方3）","同じ質問を"+b.n+"にもして、答えを比べる","1週間で便利だったことを3つ書き出し、続ける使い方を決める"]));
+  return D.wrap("くわしい結果",a.n+"を中心に、あなたの答えに合わせた使い方・すぐ使える頼み方・5つのAIとの相性・安全チェック・7日間の慣れ方をまとめました。",[["d-use","使い方",s1],["d-tpl","頼み方8つ",s2],["d-all","5つの相性",s3],["d-safe","チェック",s4],["d-week","7日間",s5]],"各AIの機能や料金は変わることがあります。使い始める前に、公式サイトで最新の情報を確かめてください。");
+}
+
+
 const AI={
  chatgpt:{n:"ChatGPT",m:"OpenAI",d:"利用者がいちばん多い定番で、文章・相談・画像づくりまで幅広くこなせます。迷ったらまずこれ、と言いやすいAIです。",p:"今日の夕飯の献立を3案出して。冷蔵庫には鶏むね肉、キャベツ、卵があります。調理時間の短い順に並べて、それぞれの買い足しが必要な材料も書いてください。",url:"https://chatgpt.com/"},
  gemini:{n:"Gemini",m:"Google",d:"GmailやGoogleドキュメントなど、Googleのサービスと相性がいいAIです。画像づくり（Nano Banana）もアプリから試せます。",p:"次のメールの要点を3行でまとめて、返信の下書きを丁寧な言い方で作って。\n（ここにメールの本文を貼る。名前や連絡先は消しておく）",url:"https://gemini.google.com/"},
@@ -210,6 +288,7 @@ function result(){
     <li><a href="https://ozaken.blog/?p=130">AIを使うときに気をつけたい5つのこと</a></li>
     <li><a href="/ai-yuryo/">有料プランにするか迷ったら：元が取れる回数の計算</a></li>
   </ul></div>`;
+  $("resin").querySelector(".blog").insertAdjacentHTML("beforebegin",erabiDetail(r,s));
   $("res").hidden=false;
   $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("pr").textContent);$("cmsg").textContent="コピーしました"}catch(e){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents($("pr"));sel.removeAllRanges();sel.addRange(rg);$("cmsg").textContent="コピーできなかったので、文章を選んだ状態にしました"}};
   $("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});

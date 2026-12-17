@@ -89,6 +89,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 @media(max-width:420px){.sc button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .foot{display:flex;flex-wrap:wrap;gap:8px 20px}.foot a{color:inherit}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -126,7 +159,59 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+const TEN_DX={
+stay:{look:"大きな不満は少ない一方で、「このままでいいのかな」という小さな迷いがありそうです。迷いの正体をはっきりさせると、動くべきか残るべきかが見えてきます。",mayoi:["周りの転職の話を聞いて、焦っている","不満ではないけれど、成長している実感がうすい","評価や給料のことを、きちんと話したことがない"],chk:["いちばん気になっていることを1つ書いた","それは今の会社で変えられることか考えた","上司や人事に相談したことがある","伸ばしたいスキルを1つ決めた","1年後にどうなっていたいかを一言で書いた"],wk:["気になっていることを全部書き出す（5分）","その中から、いちばん大きいものを1つ選ぶ","上司に相談するときの文面を作る（下の文面2）","伸ばしたいスキルを1つ決め、学び方を調べる","相談の時間をお願いする","学び始める（15分でOK）","1週間をふり返り、気持ちの変化をメモ"]},
+inside:{look:"会社や職場は気に入っているので、「会社を変える」より「仕事を変える」ほうが近道かもしれません。社内で動けると、人間関係や待遇をそのまま保てるのが強みです。",mayoi:["異動したいと言うと、評価が下がりそうで不安","どの部署なら合うのか、まだはっきりしない","今の仕事を中途半端にしたくない"],chk:["社内公募・異動の制度があるか確かめた","興味のある部署を1〜2つにしぼった","その部署の人に話を聞いた","今の仕事で引き継げるように整理した","上司に希望を伝えるタイミングを考えた"],wk:["興味のある部署・役割を書き出す","社内の制度（公募・面談）を確かめる","その部署の仕事内容をAIと整理する（下の文面4）","その部署の人に話を聞くお願いをする","必要そうなスキルを1つ決めて学び始める","上司に希望を伝える文面を作る（下の文面2）","1週間をふり返り、次の一歩を決める"]},
+same:{look:"仕事の中身には満足しているので、経験をそのまま生かせる「同じ職種での転職」がいちばんリスクの小さい選び方です。何が合わないのかを言葉にしておくと、次の会社選びで同じ失敗をしにくくなります。",mayoi:["今より良い会社が本当にあるのかわからない","転職活動をする時間がとれない","辞めると言い出しにくい"],chk:["会社のどこが合わないのかを具体的に書いた","ゆずれない条件を3つまでにしぼった","実績を数字つきで書き出した","求人を10件以上見て、相場の感覚をつかんだ","今の会社で解決できない理由を確かめた"],wk:["合わないと感じる場面を5つ書き出す","ゆずれない条件を3つにしぼる","実績の棚卸しをする（下の文面3）","求人を10件眺めて、条件をメモする","気になる求人を2つ比べる（下の文面4）","退職理由の前向きな伝え方を考える（下の文面5）","1週間をふり返り、動くか様子を見るか決める"]},
+change:{look:"仕事の中身も会社も変えたい気持ちが強そうです。未経験の仕事に移るときは、「何から離れたいか」だけでなく「何に向かいたいか」をはっきりさせるのが大切です。",mayoi:["やりたいことがまだはっきりしない","未経験で採用されるか不安","収入が下がるのが心配"],chk:["離れたいことと、向かいたいことを分けて書いた","興味のある職種を2〜3つにしぼった","その職種で求められるスキルを調べた","今の経験で生かせることを書き出した","収入や生活の変化を、自分の数字で確かめた"],wk:["離れたいこと・向かいたいことを分けて書く","業界向き不向き診断で、興味の方向を見る","気になる職種を3つ選び、AIと仕事内容を整理する（下の文面4）","求人を見て、求められるスキルを書き出す","今の経験で生かせることを整理する（下の文面3）","足りないスキルを1つ選んで学び始める","1週間をふり返り、次に話を聞く相手を決める"]},
+rest:{look:"いまは「どうするか」を決めるより、休むことが先です。疲れているときは、物事を悪いほうに考えやすくなります。元気が戻ってから考えても、決して遅くありません。",mayoi:["休むと周りに迷惑がかかりそう","辞めたいのか、疲れているだけなのかわからない","誰に相談したらいいかわからない"],chk:["今週、仕事の連絡を見ない時間をつくった","眠る時間を確保した","信頼できる人に話した","つらさが続くなら、相談先を調べた","大きな決断を先にのばした"],wk:["仕事の通知を切る時間を決める","好きなことを15分だけする","信頼できる人に、いまの気持ちを話す","気持ちを書き出して整理する（下の文面1）","相談できる窓口を1つ調べておく","ゆっくり休む日をつくる","1週間をふり返り、元気度をメモする"]}
+};
+const LV=(v,a,b,c)=>v>=70?a:v>=40?b:c;
+function tenDetail(k,s){
+  const D=DX,t=TY[k],d=TEN_DX[k];
+  const s1=D.sec("d-look","「"+t.n+"」をくわしく",null,D.cards([
+    {t:"いまの状況の読み方",p:d.look},
+    {t:"このタイプによくある迷い",li:d.mayoi}
+  ]));
+  const s2=D.sec("d-score","スコアの読み方",null,D.cards([
+    {k:"仕事の中身の満足 "+s.job,p:LV(s.job,"仕事そのものは合っています。職種を変えずに考えられます。","合う部分と合わない部分がありそうです。どの作業が好きかを書き出してみましょう。","仕事の中身にもの足りなさがありそうです。やってみたい作業を考えてみましょう。")},
+    {k:"会社・環境の満足 "+s.env,p:LV(s.env,"職場や待遇は合っているようです。","気になる点がいくつかありそうです。変えられることか、変えられないことかを分けてみましょう。","職場や待遇への不満が大きそうです。何がいちばんつらいかを言葉にしておきましょう。")},
+    {k:"疲れ度 "+s.tire,p:LV(s.tire,"かなり疲れがたまっています。大きな決断は、休んでからにしましょう。","少し疲れがたまっています。休む時間を意識してとりましょう。","疲れは今のところ大きくなさそうです。")},
+    {k:"変化への気持ち "+s.go,p:LV(s.go,"動く気持ちが高まっています。準備をしてから動くと安心です。","動くかどうか迷っている段階です。情報集めから始めると楽です。","今は大きく変えたい気持ちは強くありません。無理に動かなくて大丈夫です。")}
+  ],2));
+  const s3=D.sec("d-chk","動く前のチェックリスト","全部できていなくても大丈夫です。できたものから進めましょう。",D.chk(d.chk));
+  const cmp=D.table(["比べること","残る場合","動く場合"],[["仕事の中身","（いまの仕事で続けたいこと）","（新しくやりたいこと）"],["人間関係","",""],["給料・待遇","",""],["働く時間・休み","",""],["身につくスキル","",""],["不安なこと","",""]]);
+  const s4=D.sec("d-cmp","「残る」と「動く」を比べる表","紙やメモに写して、空欄を自分の言葉で埋めてみてください。下の文面1でAIと一緒に埋めることもできます。",cmp);
+  const tp=[
+    ["気持ちを整理する","私はいま仕事のことで迷っています。転職タイプ診断では「"+t.n+"」でした（仕事の中身の満足"+s.job+"、会社・環境の満足"+s.env+"、疲れ度"+s.tire+"、変化への気持ち"+s.go+"）。\nまず私に質問を1つずつして、気持ちを整理するのを手伝ってください。最後に、「残る場合」と「動く場合」それぞれのよい点・気になる点を表にまとめてください。結論は私が決めるので、どちらかをすすめないでください。"],
+    ["上司に相談するときの文面","上司に、働き方について相談する時間をお願いしたいです。相談したいことは「（ここに1つ書く）」です。\n角が立たず、前向きに伝わるお願いの文面と、面談で話す順番（3つ）を作ってください。"],
+    ["経験とスキルの棚卸し","私の仕事の経験を整理したいです。\n仕事内容：（ここに書く）\n期間：（ここに書く）\nうまくいったこと：（ここに書く）\nこれをもとに、他の会社でも通じるスキルを5つと、それを裏づける具体例を箇条書きにしてください。誇張はしないでください。"],
+    ["仕事・求人を比べる","次の2つの仕事（または求人）を比べたいです。\nA：（職種・条件を書く）\nB：（職種・条件を書く）\n私が大事にしたいのは「（3つ書く）」です。この3つの観点で表にして、それぞれについて面接や面談で確かめるべき質問を挙げてください。"],
+    ["退職理由を前向きに伝える","転職の面接で、退職理由を前向きに伝えたいです。本当の理由は「（ここに書く）」です。\n相手を悪く言わず、うそもつかずに、次の仕事でやりたいことにつながる言い方を3パターン作ってください。"]
+  ];
+  if(k==="rest")tp.splice(1,4,["休み方の計画を立てる","とても疲れているので、無理のない休み方を考えたいです。平日は（　）時ごろに帰宅し、休みは週（　）日です。\n仕事の連絡を見ない時間のつくり方と、15分でできる気分転換を5つ、やさしい言葉で提案してください。"],["相談するときに話すことをまとめる","信頼できる人や相談窓口に、いまの状況を話したいです。うまく話せるように、①いつから ②どんなことがつらいか ③困っていること、の3つをメモにまとめるのを手伝ってください。私に1つずつ質問してください。"]);
+  const s5=D.sec("d-tpl","AIに頼める文面（"+tp.length+"つ）","コピーしてAIに貼りつけて使えます。会社名や同僚の名前は入れないでください。",D.tpls(tp));
+  const s6=D.sec("d-week","7日間の行動メニュー",null,D.week(d.wk));
+  return D.wrap("くわしい結果","「"+t.n+"」のあなたに向けた、状況の読み方・スコアの見方・チェックリスト・比べる表・AIに頼める文面・7日間の行動メニューです。",[["d-look","タイプ詳細",s1],["d-score","スコアの読み方",s2],["d-chk","チェックリスト",s3],["d-cmp","比べる表",s4],["d-tpl","AIの文面",s5],["d-week","7日間",s6]],"転職するかどうかを決めるのはあなた自身です。この結果は考えるきっかけとして使ってください。");
+}
+
+
 const G=[
  {k:"job",t:"仕事の中身について",q:[["今の仕事の内容そのものは、おもしろいと感じる",1],["今の仕事で身につくスキルは、この先も役に立ちそうだ",1],["同じ仕事なら、別の会社でも続けたいと思う",1],["仕事の内容を考えると「本当はほかのことがしたい」と思う",-1]]},
  {k:"env",t:"会社・職場について",q:[["職場の人間関係には、おおむね満足している",1],["給料や待遇は、仕事の量に見合っている",1],["会社の方針や将来に、大きな不安はない",1],["働く時間や休みの取りやすさに、不満がある",-1]]},
@@ -200,6 +285,7 @@ function result(){
   ${t.ad?`<div class="ad">広告枠（試作のため空き）<br>${t.ad}</div>`:""}
   <div class="go"><button class="btn ghost" id="copy">結果をコピー</button><span class="hint" id="cmsg"></span></div>
   <p class="note">この診断は、このサイトが独自に作った簡易的なものです。転職するべきかどうかを決めるものではありません。点数は答えから計算した目安です。強い疲れや、眠れない・食欲がないといった状態が続くときは、診断より先に、医療機関や公的な相談窓口に相談してください。</p>`;
+  $("resin").querySelector(".go").insertAdjacentHTML("beforebegin",tenDetail(k,s));
   $("res").hidden=false;
   $("copy").onclick=async()=>{const txt=`転職タイプ診断の結果：${t.n}（${t.s}）`;try{await navigator.clipboard.writeText(txt);$("cmsg").textContent="コピーしました"}catch(e){$("cmsg").textContent="コピーできませんでした"}};
   $("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});

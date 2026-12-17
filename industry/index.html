@@ -92,6 +92,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .foot{display:flex;flex-wrap:wrap;gap:8px 20px}.foot a{color:inherit}
 body{margin:0}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -132,7 +165,62 @@ body{margin:0}
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+const IND_DX={
+R:{day:"現場や作業場で、手順を確認しながら道具や機械を動かし、できあがったものを自分の目で確かめる。トラブルが起きたら原因を探して直す。",env:["成果が目に見える","現場に出る時間がある","道具や設備がしっかりしている","手順を教えてくれる先輩がいる"],grow:[["段取り力","作業を始める前に、手順を3つに分けてメモする"],["説明する力","自分の作業を、知らない人にわかる言葉で1分で話す"],["安全・品質の意識","「なぜこの手順なのか」を1つ調べる"]],miss:"一日中パソコンの前で資料を作る仕事が中心だと、物足りなさを感じやすいかもしれません。",pr:"「作業の手順を見直して、ミスを減らした」のように、手を動かして改善した経験を、前と後の変化がわかる形で伝えると強みが伝わりやすくなります。",ask:["現場に出る時間と、事務作業の時間の割合は？","入社してから一人で任されるまで、どんな流れで覚えていきますか？","最近、現場で改善されたことの例はありますか？"]},
+I:{day:"情報やデータを集めて、仮説を立てて確かめる。結果をまとめて、根拠つきで周りに説明する。",env:["じっくり考える時間がある","根拠を大事にする文化","学び続けられる環境","専門を深められる"],grow:[["仮説を立てる力","ニュースを1つ読み、「なぜ？」を3つ書き出す"],["伝える力","調べた結果を、結論→理由→根拠の順で3行にまとめる"],["道具を使う力","表計算やAIで、データの集計を1つ試す"]],miss:"スピード重視で、考えるより先に動くことが求められる職場だと、もどかしさを感じやすいかもしれません。",pr:"「なぜそうなるのかを調べて、こう工夫した」という流れで、自分で考えて答えを出した経験を伝えると強みが伝わりやすくなります。",ask:["仕事の中で、調べたり分析したりする時間はどのくらいありますか？","専門知識を身につけるための研修や支援はありますか？","若手が提案した改善が採用された例はありますか？"]},
+A:{day:"テーマや目的を聞いて、アイデアを出し、形にする。意見をもらって直し、完成させる。",env:["自分の工夫を入れられる","作ったものが人の目にふれる","アイデアを歓迎する雰囲気","服装や働き方の自由度がある"],grow:[["企画力","気になる広告や作品を1つ選び、「なぜ目を引くのか」を書く"],["作品を見せる力","これまで作ったものを3つ選び、説明を1行ずつつける"],["締め切りを守る力","小さな作品を1つ、期限を決めて完成させる"]],miss:"決まった手順をくり返すだけの仕事が中心だと、やる気が続きにくいかもしれません。",pr:"作ったもの・工夫した点・見た人の反応、の3つをセットで伝えると、表現力が具体的に伝わります。",ask:["若手がアイデアを出せる場面はありますか？","企画が形になるまでの流れを教えてください","どんな作品やスキルが評価されますか？"]},
+S:{day:"人の話を聞いて、困りごとを整理し、教えたり支えたりする。相手の変化や「ありがとう」が手ごたえになる。",env:["人と関わる時間が多い","チームで助けあう雰囲気","相手の成長や反応が見える","相談しやすい上司や先輩"],grow:[["聞く力","相手の話を、自分の言葉で言い直して確かめる練習をする"],["教える力","得意なことを、知らない人向けに5ステップで説明する"],["自分を守る力","がんばりすぎないための「断り方」の言い回しを1つ用意する"]],miss:"ひとりで黙々と作業し、人と話す機会がほとんどない職場だと、やりがいを感じにくいかもしれません。",pr:"「相手の話を聞いて、こう工夫したら、こう変わった」という、人への関わり方と相手の変化を伝えると強みが伝わりやすくなります。",ask:["お客さんや利用者の方と関わる時間はどのくらいですか？","チームで助けあう場面の例を教えてください","忙しい時期の働き方や、休みのとり方は？"]},
+E:{day:"目標を立てて、人に会って提案し、交渉して結果を出す。チームをまとめて、数字や成果で進み具合を確かめる。",env:["成果が評価に反映される","任される範囲が広い","スピード感がある","人と会う機会が多い"],grow:[["提案する力","身近なものを1つ選び、友達にすすめる30秒トークを作る"],["数字で話す力","自分の経験を、数字（回数・人数・期間）を入れて言い直す"],["聞く力","説得の前に、相手の困りごとを3つ聞き出す練習をする"]],miss:"自分で決められることが少なく、変化の少ない仕事が中心だと、物足りなさを感じやすいかもしれません。",pr:"目標・自分がとった行動・結果、を数字も入れて伝えると、行動力と結果へのこだわりが伝わります。",ask:["若手が任される仕事の範囲はどのくらいですか？","成果はどのように評価されますか？","目標を達成している人に共通することは？"]},
+C:{day:"決まった手順やルールにそって、書類やデータを正確に処理する。ミスがないか確かめ、仕組みを整える。",env:["ルールや手順が明確","計画どおりに進めやすい","正確さが評価される","落ち着いて作業できる"],grow:[["正確さを保つ工夫","自分用のチェックリストを1つ作って使ってみる"],["効率化の力","表計算の関数や、AIを使った定型作業の時短を1つ試す"],["相談する力","わからないことを、何がわからないかを整理して聞く練習をする"]],miss:"毎日やることが変わり、その場の判断ばかり求められる職場だと、落ち着かなく感じやすいかもしれません。",pr:"「ミスを防ぐためにこんな工夫をして、こう改善した」という、正確さと仕組みづくりの経験を伝えると信頼感が伝わります。",ask:["1日の仕事の流れと、繁忙期について教えてください","業務の手順やマニュアルはどのように整っていますか？","業務の効率化で最近取り組んでいることはありますか？"]}
+};
+function indDetail(rk,s,mode){
+  const D=DX,[a,b,c]=rk,ta=T[a],tb=T[b],da=IND_DX[a],db=IND_DX[b];
+  const job=mode==="job";
+  const inds=[...ta.ind.slice(0,4),...tb.ind.slice(0,2)];
+  const s1=D.sec("d-type","「"+ta.n+"」をくわしく","いちばん強かったタイプの、仕事の中での姿です。",D.cards([
+    {t:"仕事の1日のイメージ（例）",p:da.day},
+    {t:"合いやすい職場の特徴",li:da.env},
+    {t:"気をつけたいミスマッチ",p:da.miss},
+    {t:"2番目の「"+tb.n+"」が加わると",p:"「"+ta.k+"」に「"+tb.k+"」の強みが加わったタイプ。"+tb.d.split("。")[0]+"。この2つが両方生きる仕事を探すと、長く続けやすくなります。"}
+  ]));
+  const s2=D.sec("d-grow","伸ばしたい力と、今日からできる練習",null,D.cards([...da.grow,...db.grow.slice(0,1)].map(([t,p])=>({t,p})),2));
+  const s3=D.sec("d-pr",job?"自己PR・面接での伝え方":"職務経歴書・面接での伝え方",null,D.cards([
+    {t:"伝え方のコツ",p:da.pr},
+    {t:"型（このまま埋めて使えます）",ol:["私の強みは「"+ta.s[0]+"」です。","（そう言える経験を1つ。いつ・どこで・何をしたか）","（その結果、どう変わったか。数字があれば入れる）","この強みを、"+inds[0]+"などの仕事で「"+ta.job[0]+"」として生かしたいです。"]}
+  ]));
+  const s4=D.sec("d-ask",job?"説明会・OB/OG訪問で聞きたい質問":"面談・カジュアル面談で聞きたい質問","答えを聞いて、上の「合いやすい職場の特徴」に当てはまるか確かめましょう。",D.chk([...da.ask,...db.ask.slice(0,2)]));
+  const tp=[
+    ["業界研究をAIと進める","私は職業興味の診断で「"+ta.n+"（"+ta.k+"）」と「"+tb.n+"（"+tb.k+"）」が強いと出ました。\n候補の業界：" + inds.join("、")+"\nこの中から3つを選んで、①どんなビジネスか ②代表的な職種と仕事内容 ③向いている人の特徴 を表にしてください。わからない点や変わりやすい情報は「要確認」と書いてください。"],
+    ["2つの業界を比べる","「"+inds[0]+"」と「"+inds[1]+"」を、仕事の進め方・人と関わる量・身につくスキル・働き方の傾向、の4つで比べてください。私は「"+ta.k+"」が得意です。最後に、それぞれについて"+(job?"説明会":"面談")+"で確かめるべき質問を3つずつ挙げてください。"],
+    [job?"自己PRの下書き":"職務経歴書の強み欄の下書き","私の強みは「"+ta.s[0]+"」と「"+ta.s[1]+"」です。\n経験：（ここに、強みが出た経験を2〜3行で書く）\nこの内容で、"+(job?"400字の自己PR":"職務経歴書の「活かせる経験・スキル」欄（200字）")+"の下書きを作ってください。誇張せず、具体的な行動と結果がわかる文にしてください。"],
+    ["面接の練習相手になってもらう","あなたは"+inds[0]+"の会社の面接官です。私に質問を1つずつしてください。私が答えたら、よかった点と、もっと伝わる言い方を短く教えてから次の質問へ進んでください。全部で5問です。私の強みは「"+ta.s[0]+"」です。"],
+    ["逆質問を考える","「"+inds[0]+"」の会社の面接で最後にする逆質問を5つ考えてください。私は「"+da.env[0]+"」「"+da.env[1]+"」職場で働きたいと思っています。それが確かめられる質問にしてください。"]
+  ];
+  const s5=D.sec("d-tpl","AIに頼める文面（5つ）","コピーしてAIに貼りつけて使えます。個人名や会社の内部情報は入れないでください。",D.tpls(tp));
+  const wk=job?["気になる業界を3つ選び、AIで業界研究の表を作る（上の文面1）","3つのうち2つを比べる（文面2）","各業界の会社を2社ずつ、公式サイトの採用ページで読む","強みの経験を1つ書き出し、自己PRの下書きを作る（文面3）","説明会やインターンの予定を1つ探して申しこむ","聞きたい質問を5つ用意する（文面5）","1週間をふり返り、「合いそう」「ちがいそう」を一言ずつメモ"]
+                :["今の仕事で「楽しい」「つらい」作業を5つずつ書く","気になる業界を3つ選び、AIで業界研究の表を作る（上の文面1）","求人サイトで、気になる業界の求人を10件眺めて職種名をメモ","強みの経験を1つ書き出し、職務経歴書の下書きを作る（文面3）","業界を変えるか、職種を変えるかを書き出して整理する","聞きたい質問を5つ用意する（文面5）","1週間をふり返り、次にやることを1つ決める（相談先を探すなど）"];
+  const s6=D.sec("d-week","7日間の行動メニュー",null,D.week(wk));
+  const s7=D.sec("d-all","6タイプの一覧と、あなたのスコア",null,D.table(["タイプ","得意なこと","業界の例","スコア"],rk.map(k=>[T[k].n,T[k].k,T[k].ind.slice(0,3).join("、"),s[k]+" / 15"]),{on:0,num:[3]}));
+  return D.wrap("くわしい結果",ta.n+"タイプのあなたに向けた、仕事のイメージ・伸ばしたい力・伝え方・質問リスト・AIに頼める文面・7日間の行動メニューです。",[["d-type","タイプ詳細",s1],["d-grow","伸ばしたい力",s2],["d-pr","伝え方",s3],["d-ask","質問リスト",s4],["d-tpl","AIの文面",s5],["d-week","7日間",s6],["d-all","6タイプ一覧",s7]],"内容は一般的な傾向をもとにした例です。実際の仕事内容や働き方は、会社によって大きくちがいます。必ず公式の情報や、働いている人の話で確かめてください。");
+}
+
+
 const T={
 R:{n:"現実型",k:"つくる・動かす",d:"手や体を動かして、目に見える形にするのが得意なタイプ。道具や機械、ものづくりの現場で力を発揮しやすい。",s:["手先・体を使った作業","しくみを理解して直す力","現場での段取り"],ind:["メーカー（製造）","自動車・機械","建設・住宅","電力・ガス・インフラ","食品メーカー","物流"],job:["技術職","施工管理","生産管理","整備・メンテナンス"]},
 I:{n:"研究型",k:"しらべる・考える",d:"「なぜ？」を追いかけて、筋道立てて答えを出すのが得意なタイプ。データや知識を使う仕事と相性がいい。",s:["調べて分析する力","ひとりで深く考える集中力","根拠を大事にする姿勢"],ind:["IT・ソフトウェア","製薬・化学","研究開発（メーカー）","調査・シンクタンク","医療機器","データ分析"],job:["エンジニア","研究職","データアナリスト","品質保証"]},
@@ -224,6 +312,7 @@ function result(){
   <div class="ad">広告枠（試作のため空き）<br>${mode==="job"?"就活サイト・逆求人サービスなど":"転職サイト・転職エージェントなど"}</div>
   <div class="go"><button class="btn ghost" id="copy">結果をコピー</button><span class="hint" id="cmsg"></span></div>
   <p class="note">この診断は、アメリカの心理学者ホランドが考えた「職業興味の6タイプ」の考え方をもとに、このサイトで独自に作った簡易版です。正式な検査（VPI職業興味検査など）ではありません。業界や職種は一例で、向き・不向きを決めるものではありません。実際の仕事内容は、説明会や求人情報、働いている人の話で確かめてください。</p>`;
+  $("resin").querySelector(".ad").insertAdjacentHTML("beforebegin",indDetail(rk,s,mode));
   $("res").hidden=false;
   $("copy").onclick=async()=>{const t=`業界向き不向き診断の結果：${a}${b}${c}（いちばん強いのは${ta.n}）\n向いていそうな業界：${both.join("、")}`;
     try{await navigator.clipboard.writeText(t);$("cmsg").textContent="コピーしました"}catch(e){$("cmsg").textContent="コピーできませんでした"}};

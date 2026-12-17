@@ -113,6 +113,39 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
 .pair .opp{margin-top:0}
 @media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -164,6 +197,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
       </div>
     </div>
   </div>
+  <div id="ddet"></div>
   <div class="next"><strong>ほかの診断もどうぞ</strong><ul>
     <li><a href="/ai-type/">AIの使い方16タイプ診断</a></li>
     <li><a href="/uranai/">今日のひとこと占い</a></li>
@@ -190,7 +224,53 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 <footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
 
 <script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
 {
+
+const DAX=[
+ [{d:"動きながら考えるタイプ。じっとしているより、まず体を動かすと調子が上がります。",work:"打ち合わせや外回りなど、動きのある仕事でエンジンがかかります。",home:"思い立ったらすぐ出かけたり、模様がえを始めたり。",tired:"動けない日が続くと元気がなくなりがち。短い散歩でも気分が変わります。",with:"おだやかな人には、ペースを少し落として話を聞くと、ぐっと信頼されます。"},
+  {d:"落ち着いて、自分のリズムを守るタイプ。あわてずに考えると、いい答えが出ます。",work:"ていねいさや落ち着きが必要な仕事で、安心感を与えられます。",home:"好きな飲みものや音楽で、ゆったり過ごすのが得意。",tired:"予定を詰めこみすぎると疲れがたまります。何もしない時間も予定に入れて。",with:"活発な人には「あとで返事するね」と伝えておくと、ペースの差が気になりません。"}],
+ [{d:"人と一緒にいると力が出るタイプ。話しながら考えがまとまります。",work:"チームで進める仕事や、人と関わる場面で強みが出ます。",home:"友だちや家族と、わいわい過ごすのが元気のもと。",tired:"ひとりの時間が長いと、さびしさから元気がなくなりがち。短い連絡でもつながりを。",with:"ひとり好きな人には、誘うときに「来られたらでいいよ」と一言そえると喜ばれます。"},
+  {d:"ひとりの時間で充電するタイプ。自分のペースで深く考えるのが得意です。",work:"集中して取り組む仕事や、じっくり考える作業で力を発揮します。",home:"本・動画・趣味など、ひとりの時間を大切に。",tired:"人と会う予定が続くと疲れやすいかも。予定のあとに回復の時間を。",with:"みんなと派の人には、「誘ってくれてうれしい」と気持ちだけでも伝えると関係が続きます。"}],
+ [{d:"ひらめきと勢いで動くタイプ。やってみてから考えるのが得意です。",work:"アイデア出しや、新しいことを始める場面で輝きます。",home:"その日の気分で予定を決めるのが楽しい。",tired:"やりかけが増えると、気持ちが重くなりがち。終わったことに印をつけると軽くなります。",with:"計画派の人と動くときは、決める期限だけ合わせると、おたがい楽になります。"},
+  {d:"先を見通して準備するタイプ。段取りがきまると安心して動けます。",work:"計画を立てて進める仕事や、ミスが許されない場面で頼りにされます。",home:"予定を立てて、ちゃんと楽しむのが好き。",tired:"予定どおりにいかないとモヤモヤしがち。予備の時間をあらかじめ入れておきましょう。",with:"直感派の人には、計画の「ここは自由」という部分を残しておくと、一緒に楽しめます。"}]
+];
+const DPR=[
+ ["動きながら考えをまとめる","今からやることを、思いつくままに話します。話し終わったら、やることリストにまとめて、最初にやる1つを決めてください。\n（ここに話すように書く）","落ち着いて考えを整理する","いま気になっていることを書きます。急がなくていいので、①事実 ②気持ち ③次にできること、に分けて整理してください。\n（ここに書く）"],
+ ["集まりを楽しく企画する","〇人で集まります。予算は1人〇〇円、場所は〇〇あたりです。ちがう雰囲気のプランを3つ、それぞれの持ち物と注意点つきで出してください。","ひとり時間を充実させる","今度の休みに、ひとりで2〜3時間楽しめることを、家の中・近所・少し遠く、に分けて3つずつ出してください。予算は〇〇円までです。"],
+ ["ひらめきを形にする","こんなことを思いつきました：〇〇。これを形にするための最初の一歩を3つと、つまずきそうな点を教えてください。","計画を立てて安心する","〇〇までに〇〇を終わらせたいです。週ごとの計画を表にして、予定どおりにいかないときの予備日も入れてください。"]
+];
+function dbDetail(i,bits,counts){
+  const D=DX,[id,e,name]=A[i];
+  const side=k=>AX[k][bits[k]];
+  const sc=k=>counts?Math.round(counts[k][bits[k]]/3*100):null;
+  const s1=D.sec("d-ax","3つの特ちょうをくわしく","答えから出た、あなたの3つの向きです。",D.cards(DAX.map((ax,k)=>{const x=ax[bits[k]];return {k:AX[k][0]+" ⇔ "+AX[k][1]+(sc(k)!=null?"（"+side(k)+" "+sc(k)+"%）":""),t:"「"+side(k)+"」派",p:x.d,li:["仕事・勉強："+x.work,"家での過ごし方："+x.home]}}),3));
+  const s2=D.sec("d-care","疲れやすい場面と、元気の戻し方",null,D.cards(DAX.map((ax,k)=>({t:"「"+side(k)+"」派の場合",p:ax[bits[k]].tired})),3));
+  const s3=D.sec("d-with","ちがうタイプの人とうまくいくコツ",null,D.cards(DAX.map((ax,k)=>({t:"「"+AX[k][1-bits[k]]+"」派の人と",p:ax[bits[k]].with})),3));
+  const rel=j=>{const b=bitsOf(j),df=b.map((v,k)=>v!==bits[k]?k:-1).filter(k=>k>=0);if(!df.length)return "同じタイプ。感覚がそっくりで、話が早い相手です。";if(df.length===3)return "正反対。自分にない視点をくれる、刺激になる相手です。";return "ちがうのは「"+df.map(k=>AX[k][b[k]]).join("」「")+"」のところ。"+(df.length===1?"考えが近く、付き合いやすい相手です。":"ちがいを楽しめると、いいコンビになります。")};
+  const s4=D.sec("d-pair","8タイプとの相性",null,D.table(["動物","あなたとの関係"],A.map((x,j)=>[x[1]+" "+x[2],rel(j)]),{on:i}));
+  const tp=DAX.map((ax,k)=>{const p=DPR[k];return bits[k]===0?[p[0],p[1]]:[p[2],p[3]]});
+  tp.push(["苦手な場面を手伝ってもらう","私は「"+side(0)+"・"+side(1)+"・"+side(2)+"」なタイプです。最近、「"+AX[2][1-bits[2]]+"」が求められる場面で困ることがあります。\n困っている場面：（ここに書く）\nこのタイプでも無理なくできる工夫を3つ提案してください。"]);
+  const s5=D.sec("d-tpl","タイプに合わせた、AIへの頼み方（4つ）","〇〇のところを自分のことに変えて使ってください。",D.tpls(tp));
+  const wk=[bits[0]===0?"10分だけ外を歩いて、気分を切りかえる":"好きな飲みものを用意して、10分ゆっくりする",bits[1]===0?"しばらく連絡していない人に、短いメッセージを送る":"ひとりで楽しめることを1つやってみる",bits[2]===0?"思いついたことを3つメモして、1つだけ試す":"来週の予定をざっくり書き出し、予備の時間を入れる","上の頼み方を1つ選んで、AIに相談してみる","いつもと反対のやり方（"+AX[0][1-bits[0]]+"・"+AX[1][1-bits[1]]+"など）を1つだけ試す","相性表で気になった動物の人を思い浮かべ、接し方を1つ変えてみる","1週間で気分がよかったことを3つ書き出す"];
+  const s6=D.sec("d-week","7日間のちょっとした習慣",null,D.week(wk));
+  return D.wrap("くわしい結果",name+"タイプの3つの特ちょう・疲れたときの戻し方・ちがうタイプとのコツ・8タイプとの相性・AIへの頼み方・7日間の習慣です。",[["d-ax","3つの特ちょう",s1],["d-care","元気の戻し方",s2],["d-with","付き合い方",s3],["d-pair","8タイプ相性",s4],["d-tpl","AIの頼み方",s5],["d-week","7日間",s6]],"性格を決めつけるものではありません。楽しみとして、自分をふり返るきっかけに使ってください。");
+}
+
+
 const $=id=>document.getElementById(id);
 const AX=[["活発","おだやか"],["みんなと","ひとりで"],["直感","計画"]];
 // [id, 絵, 名前, ひとこと, 得意3つ, 気をつけたいこと, 休日, AIの使い方, 頼み方, 記事ID, 記事名]
@@ -245,6 +325,7 @@ function link(box,label,i,note){
 function show(i,counts,mine){
   cur=i;const [id,e,name,catch_,good,care,hol,ai,pr,pid,pname]=A[i],bits=bitsOf(i);
   $("res").hidden=false;
+  $("ddet").innerHTML=dbDetail(i,bits,counts);
   $("rk").textContent=mine?"あなたを動物に例えると":"このタイプは";
   $("remo").textContent=e;$("rname").textContent=name+"タイプ";$("rcatch").textContent=catch_;
   $("raxes").innerHTML="";
