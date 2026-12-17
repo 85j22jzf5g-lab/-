@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>勉強計画メーカー｜目標日と教材の量から、毎日やる範囲と復習日つきの計画表を作る</title>
+<meta name="description" content="試験日や目標日、平日・休日の勉強時間、教材のページ数や問題数を入れるだけで、毎日やる範囲・週ごとの計画表・予備日と総復習の期間がその場でわかる無料ツール。何周するかも選べます。入力はどこにも送りません。">
+<link rel="canonical" href="https://tools.ozaken.blog/keikaku/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="勉強計画メーカー">
+<meta property="og:description" content="目標日と教材の量を入れるだけで、毎日やる範囲と復習日つきの計画表がわかる無料ツール。">
+<meta property="og:url" content="https://tools.ozaken.blog/keikaku/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/keikaku.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/keikaku.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"毎日やる範囲はどうやって決めていますか？","acceptedAnswer":{"@type":"Answer","text":"教材の量×周回数を、勉強に使える時間の合計で割り、その日に使える時間に合わせて割り振っています。平日60分・休日120分なら、休日は平日の2倍の範囲になります。"}},
+{"@type":"Question","name":"予備日と総復習の期間は何に使いますか？","acceptedAnswer":{"@type":"Answer","text":"予備日は、遅れた分を取り戻したり、その週の内容を見直したりする日です。総復習の期間には新しい範囲を入れず、間違えたところや苦手なところをくり返す時間にしています。"}},
+{"@type":"Question","name":"入力した内容はどこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。計算はこの画面の中だけで行い、続きから使えるよう、このブラウザの中にだけ覚えています。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--ok:light-dark(#0a7a45,#3ecf8e);--warn:light-dark(#9a6200,#f0b54a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:40em}
+.app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.lbl{font-weight:900;font-size:17px;margin:22px 0 8px}
+.lbl:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.f label,.row label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin:0 0 4px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.dows{display:flex;flex-wrap:wrap;gap:6px}
+.dows label{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer;user-select:none}
+.dows input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.dows label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dows label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.rows{display:grid;gap:10px}
+.row{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr) 40px;gap:8px;align-items:end}
+.row .r2{grid-column:1/5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.del{font:inherit;font-size:20px;line-height:1;min-height:44px;width:40px;border:0;border-radius:10px;background:transparent;color:var(--sub);cursor:pointer}
+.del:hover{background:var(--line);color:var(--ink)}
+.btn{font:inherit;font-weight:900;font-size:15px;min-height:46px;padding:8px 22px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.x{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.small{font-size:13px;color:var(--sub);margin:10px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.k{font-weight:700;color:var(--sub);margin:0;font-size:14px}
+.big{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(44px,8vw,72px);line-height:1;margin:6px 0 2px}
+.big small{font-size:18px;font-family:"Noto Sans JP",sans-serif}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{border-top:3px solid var(--ink);padding-top:6px;font-size:12px;color:var(--sub)}
+.facts strong{display:block;font-family:Archivo,"Noto Sans JP",sans-serif;font-size:20px;color:var(--ink)}
+.msg{border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0;background:var(--bg);border-left:6px solid var(--ok)}
+.msg.w{border-left-color:var(--warn)}
+.msg.ng{border-left-color:var(--red);background:var(--soft)}
+.msg b{font-family:Archivo,"Noto Sans JP",sans-serif}
+.list{display:grid;gap:8px;margin-top:10px}
+.it{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.it .t{font-weight:700}
+.it .q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.it .q span{font-size:12px;color:var(--sub)}
+.it .q b{display:block;font-family:Archivo,"Noto Sans JP",sans-serif;font-size:18px;color:var(--ink)}
+.today{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+.today strong{display:block;margin-bottom:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--sub)}
+.tbl td.w{white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin:2px 4px 0 0;background:var(--line)}
+.tag.r{background:var(--red);color:#fff}
+.scroll{overflow-x:auto}
+.days details{border-bottom:1px solid var(--line);padding:10px 0}
+.days summary{font-weight:700;cursor:pointer}
+.days ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.days li{background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.days li b{margin-right:6px}
+.days li.off{color:var(--sub)}
+.days li.yo{border-left:5px solid var(--warn)}
+.days li.rv{border-left:5px solid var(--red)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:8px 0 0;max-height:260px;overflow:auto}
+.formula{background:var(--card);border-radius:12px;padding:14px 16px;font-weight:700}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+.mbar{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:20px;font-family:Archivo,"Noto Sans JP",sans-serif}body{padding-bottom:64px}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.row .nm{grid-column:1/3}.row .del{grid-column:3;grid-row:1}.row .r2{grid-column:1/4}.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>勉強計画メーカー</h1>
+  <p class="lead">目標日と、平日・休日に勉強できる時間、教材の量を入れると、毎日やる範囲と週ごとの計画表がその場でわかります。週に1日の予備日と、最後の総復習の期間も入れておけます。</p>
+
+  <div class="app">
+    <div>
+      <p class="lbl">いつまでに</p>
+      <div class="grid2">
+        <div class="f"><label for="start">始める日</label><input id="start" type="date"></div>
+        <div class="f"><label for="end">試験日・目標日（この日は含みません）</label><input id="end" type="date"></div>
+      </div>
+
+      <p class="lbl">1日に勉強できる時間</p>
+      <div class="grid2">
+        <div class="f"><label for="wd">平日（分）</label><input id="wd" type="number" inputmode="numeric" min="0" max="1440" step="5"></div>
+        <div class="f"><label for="we">土日（分）</label><input id="we" type="number" inputmode="numeric" min="0" max="1440" step="5"></div>
+      </div>
+
+      <p class="lbl">勉強する曜日</p>
+      <div class="dows" id="dows"></div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="f"><label for="yobi">予備日（遅れの取り戻し・見直し）</label><select id="yobi"></select></div>
+        <div class="f"><label for="rev">最後の総復習</label><select id="rev"><option value="0">入れない</option><option value="3">最後の3日</option><option value="7">最後の7日</option><option value="10">最後の10日</option><option value="14">最後の14日</option><option value="21">最後の21日</option><option value="30">最後の30日</option></select></div>
+      </div>
+
+      <p class="lbl">教材</p>
+      <div class="rows" id="rows"></div>
+      <div class="acts">
+        <button type="button" class="btn" id="add">＋ 教材をふやす</button>
+        <button type="button" class="btn" id="ex">例を入れてみる</button>
+        <button type="button" class="btn" id="clr">全部消す</button>
+      </div>
+      <p class="small">「1つにかかる時間」は分からなければ空欄でかまいません。入れると、時間が足りるかどうかも計算します。入力した内容はこの画面の中だけで計算し、どこにも送っていません。</p>
+    </div>
+
+    <a class="mbar" href="#out"><span>平日1日の目安を見る</span><b id="mdays">0日</b></a>
+    <div class="out" id="out" aria-live="polite">
+      <p class="k">勉強する日</p>
+      <div class="big" id="big">0<small> 日</small></div>
+      <div class="facts">
+        <div><strong id="left">0日</strong>目標日まで</div>
+        <div><strong id="hours">0時間</strong>使える時間の合計</div>
+        <div><strong id="yobin">0日</strong>予備日</div>
+        <div><strong id="revs">なし</strong>総復習の開始</div>
+      </div>
+      <div class="msg" id="msg" hidden></div>
+      <p class="k">1日にやる量の目安</p>
+      <div class="list" id="list"><p class="note" style="margin:0">左に教材を入れると、ここに出ます。</p></div>
+      <div class="today" id="today" hidden></div>
+      <div class="acts">
+        <a class="btn x" id="sx" href="#" target="_blank" rel="noopener">Xでシェアする</a>
+      </div>
+      <p class="note" style="margin:8px 0 0">シェアされるのは日数と時間だけで、教材の名前は入りません。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>週ごとの計画表</h2>
+  <p class="note" id="tnote">教材を入れると、ここに週ごとの範囲が出ます。</p>
+  <div class="scroll"><table class="tbl" id="tbl" hidden></table></div>
+
+  <h2 style="margin-top:32px">毎日の範囲</h2>
+  <div class="days" id="days"><p class="note">教材を入れると、ここに1日ずつの範囲が出ます。</p></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>AIに計画を相談する</h2>
+  <p>作った計画を、AIに貼れる形にしました。コピーしてChatGPT・Gemini・Claudeなどに貼ると、1日ごとの進め方や、復習のしかたを一緒に考えられます。</p>
+  <pre id="ai"></pre>
+  <div class="acts"><button type="button" class="btn" id="cp">コピーする</button></div>
+  <p class="note">試験の範囲や日程は、試験を行う団体の公式サイトで確かめてください。AIの答えも、そのまま信じずに自分の状況に合わせて直して使ってください。</p>
+
+  <h2 style="margin-top:32px">計算のしかた</h2>
+  <p class="formula">全体の量 ＝ 教材の量 × 周回数<br>その日にやる量 ＝ 全体の量 × その日の勉強時間 ÷ 使える時間の合計</p>
+  <p>予備日と総復習の日には新しい範囲を入れず、残りの日に割り振ります。教材が複数あるときは、毎日どの教材も少しずつ進む形にしています。たとえば300ページのテキストを、平日60分・土日120分で8週間（予備日は日曜、総復習なし）なら、平日は1日約5ページ、土曜は約11ページです。</p>
+
+  <h2 style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>祝日や予定がある日はどうなりますか？</summary><p>祝日は平日として計算しています。予定がある日は、その曜日を外すか、予備日で取り戻す前提で使ってください。予定が大きく変わったら、始める日を今日にして作り直すと、残りの範囲で計算し直せます。</p></details>
+    <details><summary>途中で遅れたら？</summary><p>まずは予備日で取り戻します。それでも追いつかないときは、「始める日」を今日に、教材の量を残りの分に直して作り直してください。</p></details>
+    <details><summary>何周すればいいかも決めてくれますか？</summary><p>このツールは入れた量と時間を割り振るだけで、何周すべきかをすすめるものではありません。迷ったら、1周目は全体をつかむ、2周目は間違えたところを中心に、のように分けて考えるのがおすすめです。</p></details>
+  </div>
+
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=127">AIに勉強計画を立ててもらう方法｜伝える5つの情報と、そのまま使える頼み方</a></li>
+    <li><a href="https://ozaken.blog/?p=851">社会人の勉強時間をAIと作る方法｜通勤・昼休みのスキマ時間で組む</a></li>
+    <li><a href="https://ozaken.blog/?p=795">資格の勉強でAIに確認問題を作ってもらう方法</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const DOW=["日","月","火","水","木","金","土"];
+const UNITS=["ページ","問","章","単語","レッスン","講","回"];
+const KEY="keikaku";
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3],12);return isNaN(d)?null:d};
+const md=d=>(d.getMonth()+1)+"/"+d.getDate()+"("+DOW[d.getDay()]+")";
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate(),12)};
+const blankMat=()=>({n:"",a:"",u:"ページ",r:1,t:""});
+const def=()=>({start:iso(today()),end:iso(addD(today(),56)),wd:"60",we:"120",dw:[1,1,1,1,1,1,1],yobi:0,rev:7,mats:[blankMat()]});
+let S=def();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object"){
+  const d=def();
+  S={start:parse(s.start)?s.start:d.start,end:parse(s.end)?s.end:d.end,wd:String(s.wd??d.wd).slice(0,5),we:String(s.we??d.we).slice(0,5),
+     dw:Array.isArray(s.dw)&&s.dw.length===7?s.dw.map(x=>x?1:0):d.dw,
+     yobi:Number.isInteger(s.yobi)&&s.yobi>=-1&&s.yobi<7?s.yobi:d.yobi,
+     rev:[0,3,7,10,14,21,30].includes(s.rev)?s.rev:d.rev,
+     mats:Array.isArray(s.mats)&&s.mats.length?s.mats.slice(0,10).filter(x=>x&&typeof x==="object").map(x=>({n:String(x.n||"").slice(0,40),a:String(x.a??"").slice(0,6),u:UNITS.includes(x.u)?x.u:"ページ",r:[1,2,3,4,5].includes(x.r)?x.r:1,t:String(x.t??"").slice(0,5)})):d.mats};
+  if(!S.mats.length)S.mats=[blankMat()];
+  if(parse(S.start)<today())S.start=iso(today());
+}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// 曜日
+DOW.forEach((w,i)=>{const l=document.createElement("label");l.innerHTML='<input type="checkbox">'+w;const c=l.querySelector("input");c.checked=!!S.dw[i];c.setAttribute("aria-label",w+"曜日に勉強する");c.addEventListener("change",()=>{S.dw[i]=c.checked?1:0;calc()});$("dows").appendChild(l)});
+$("yobi").innerHTML='<option value="-1">入れない</option>'+DOW.map((w,i)=>`<option value="${i}">毎週${w}曜日</option>`).join("");
+["start","end","wd","we"].forEach(k=>{$(k).value=S[k];$(k).addEventListener("input",()=>{S[k]=$(k).value;calc()})});
+$("yobi").value=S.yobi;$("yobi").addEventListener("change",()=>{S.yobi=+$("yobi").value;calc()});
+$("rev").value=S.rev;$("rev").addEventListener("change",()=>{S.rev=+$("rev").value;calc()});
+
+function build(){
+  const box=$("rows");box.innerHTML="";
+  S.mats.forEach((m,i)=>{
+    const r=document.createElement("div");r.className="row";
+    r.innerHTML=`<div class="nm"><label for="n${i}">教材の名前</label><input id="n${i}" class="n" maxlength="40" placeholder="例）テキスト"></div>
+<div><label for="a${i}">量</label><input id="a${i}" class="a" type="number" inputmode="numeric" min="1" max="99999" step="1" placeholder="300"></div>
+<div><label for="u${i}">単位</label><select id="u${i}" class="u">${UNITS.map(u=>`<option>${u}</option>`).join("")}</select></div>
+<button type="button" class="del" aria-label="この教材を消す">×</button>
+<div class="r2"><div><label for="r${i}">何周する？</label><select id="r${i}" class="r">${[1,2,3,4,5].map(k=>`<option value="${k}">${k}周</option>`).join("")}</select></div>
+<div><label for="t${i}">1つにかかる時間（分・任意）</label><input id="t${i}" class="t" type="number" inputmode="decimal" min="0" max="600" step="0.5" placeholder="例）3"></div></div>`;
+    r.querySelector(".n").value=m.n;r.querySelector(".a").value=m.a;r.querySelector(".u").value=m.u;r.querySelector(".r").value=m.r;r.querySelector(".t").value=m.t;
+    r.querySelector(".n").addEventListener("input",e=>{m.n=e.target.value;calc()});
+    r.querySelector(".a").addEventListener("input",e=>{m.a=e.target.value;calc()});
+    r.querySelector(".u").addEventListener("change",e=>{m.u=e.target.value;calc()});
+    r.querySelector(".r").addEventListener("change",e=>{m.r=+e.target.value;calc()});
+    r.querySelector(".t").addEventListener("input",e=>{m.t=e.target.value;calc()});
+    r.querySelector(".del").addEventListener("click",()=>{S.mats.splice(i,1);if(!S.mats.length)S.mats.push(blankMat());build()});
+    box.appendChild(r)});
+  calc();
+}
+
+const num=(v,lo,hi)=>{const x=parseFloat(v);return isFinite(x)?Math.min(hi,Math.max(lo,x)):0};
+function rng(m,s,e){ // s..e (1始まり、両端含む)
+  const a=m.amt,out=[];let p=s;
+  while(p<=e){const rd=Math.ceil(p/a),loc=(p-1)%a+1,endLoc=Math.min(a,loc+(e-p));
+    out.push((m.r>1?rd+"周目 ":"")+(loc===endLoc?loc+m.u:loc+"〜"+endLoc+m.u));
+    p+=endLoc-loc+1}
+  return out.join("・");
+}
+function unitLabel(m,n){return (n>=10?Math.round(n):Math.round(n*10)/10)+m.u}
+
+function calc(){
+  save();
+  const st=parse(S.start),en=parse(S.end);
+  const wd=num(S.wd,0,1440),we=num(S.we,0,1440);
+  const mats=S.mats.map(m=>({name:m.n.trim()||"（名前なし）",amt:Math.floor(num(m.a,0,99999)),u:m.u,r:m.r,t:num(m.t,0,600)})).filter(m=>m.amt>0).map(m=>({...m,total:m.amt*m.r}));
+  const msg=$("msg");msg.hidden=true;msg.className="msg";
+  let days=[];
+  if(st&&en&&en>st){
+    const n=Math.round((en-st)/864e5);
+    for(let i=0;i<n&&i<730;i++){const d=addD(st,i),w=d.getDay();days.push({d,w,cap:0,type:S.dw[w]?(w===S.yobi?"yobi":"main"):"off"})}
+    // 総復習：最後のrev日（勉強する曜日のみ）
+    let rv=Math.min(S.rev,Math.floor(days.length/4));
+    for(let i=days.length-1,k=0;i>=0&&k<rv;i--,k++){if(days[i].type!=="off")days[i].type="rev"}
+    days.forEach(x=>{if(x.type==="main")x.cap=(x.w===0||x.w===6)?we:wd});
+  }
+  const studyDays=days.filter(x=>x.type!=="off").length;
+  const mainDays=days.filter(x=>x.type==="main"&&x.cap>0);
+  const cap=mainDays.reduce((s,x)=>s+x.cap,0);
+  const allCap=days.filter(x=>x.type!=="off").reduce((s,x)=>s+((x.w===0||x.w===6)?we:wd),0);
+  $("big").innerHTML=studyDays+"<small> 日</small>";$("mdays").textContent=studyDays+"日";
+  $("left").textContent=(days.length)+"日";
+  $("hours").textContent=(Math.round(allCap/6)/10)+"時間";
+  $("yobin").textContent=days.filter(x=>x.type==="yobi").length+"日";
+  const fr=days.find(x=>x.type==="rev");$("revs").textContent=fr?md(fr.d)+"〜":"なし";
+
+  const L=$("list");L.innerHTML="";const T=$("today");T.hidden=true;
+  const tbl=$("tbl"),D=$("days");
+  if(!st||!en||en<=st){msg.hidden=false;msg.className="msg ng";msg.textContent="目標日は、始める日より後の日付にしてください。"}
+  else if(!cap){msg.hidden=false;msg.className="msg ng";msg.textContent="新しい範囲を進める日がありません。勉強する曜日・時間・目標日を見直してください。"}
+  if(!mats.length||!cap){
+    L.innerHTML='<p class="note" style="margin:0">左に教材を入れると、ここに出ます。</p>';
+    tbl.hidden=true;$("tnote").hidden=false;D.innerHTML='<p class="note">教材を入れると、ここに1日ずつの範囲が出ます。</p>';
+    share(studyDays,days.length,allCap);ai(mats,days,wd,we,studyDays);return}
+
+  // 時間が足りるか
+  const tm=mats.filter(m=>m.t>0);
+  if(tm.length){
+    const need=tm.reduce((s,m)=>s+m.total*m.t,0);
+    const ratio=need/cap;
+    msg.hidden=false;
+    const base="必要な時間は約<b>"+(Math.round(need/6)/10)+"時間</b>、新しい範囲に使える時間は約<b>"+(Math.round(cap/6)/10)+"時間</b>です。";
+    const part=tm.length<mats.length?"（時間を入れた教材だけで計算）":"";
+    if(ratio<=.85){msg.className="msg";msg.innerHTML=base+"時間内に収まる見込みです。"+part}
+    else if(ratio<=1){msg.className="msg w";msg.innerHTML=base+"ぎりぎりです。予備日を遅れの取り戻しに使う前提で進めましょう。"+part}
+    else{const add=Math.ceil((need-cap)/mainDays.length);msg.className="msg ng";msg.innerHTML=base+"このままだと足りません。1日あたり約<b>"+add+"分</b>ふやすか、周回数や範囲を減らす、目標日を後ろにするなどを考えてみてください。"+part}
+  }
+
+  // 1日の目安
+  mats.forEach(m=>{const d=document.createElement("div");d.className="it";
+    d.innerHTML='<div class="t"></div><div class="q"><span>平日1日<b class="a"></b></span><span>土日1日<b class="b"></b></span></div>';
+    d.querySelector(".t").textContent=m.name+"（"+m.amt+m.u+"×"+m.r+"周）";
+    d.querySelector(".a").textContent=S.dw.some((v,i)=>v&&i>0&&i<6)&&wd?"約"+unitLabel(m,m.total*wd/cap):"—";
+    d.querySelector(".b").textContent=(S.dw[0]||S.dw[6])&&we?"約"+unitLabel(m,m.total*we/cap):"—";
+    L.appendChild(d)});
+
+  // 割り振り
+  let cum=0;const prev=mats.map(()=>0);
+  days.forEach(x=>{x.parts=[];if(x.type!=="main"||!x.cap)return;cum+=x.cap;
+    mats.forEach((m,j)=>{const e=cum>=cap?m.total:Math.min(m.total,Math.round(m.total*cum/cap));if(e>prev[j]){x.parts.push([j,prev[j]+1,e])}prev[j]=Math.max(prev[j],e)})});
+
+  // 今日（始める日）
+  const f=days.find(x=>x.parts&&x.parts.length);
+  if(f){T.hidden=false;T.innerHTML="<strong></strong><span></span>";T.querySelector("strong").textContent="最初の日（"+md(f.d)+"）にやること";T.querySelector("span").textContent=f.parts.map(([j,s,e])=>mats[j].name+"："+rng(mats[j],s,e)).join("／")}
+
+  // 週ごとの表
+  const weeks=[];for(let i=0;i<days.length;i+=7)weeks.push(days.slice(i,i+7));
+  let h="<thead><tr><th>週</th>"+mats.map(m=>"<th></th>").join("")+"<th>メモ</th></tr></thead><tbody>";
+  weeks.forEach((wk,i)=>{h+="<tr><td class='w'>"+(i+1)+"週目<br><span class='note'>"+md(wk[0].d)+"〜"+md(wk[wk.length-1].d)+"</span></td>";
+    mats.forEach((m,j)=>{let s=null,e=null;wk.forEach(x=>(x.parts||[]).forEach(([k,a,b])=>{if(k===j){if(s===null)s=a;e=b}}));h+="<td>"+(s===null?"—":esc(rng(m,s,e)))+"</td>"});
+    const y=wk.filter(x=>x.type==="yobi").length,r=wk.filter(x=>x.type==="rev").length,o=wk.filter(x=>x.type==="off").length;
+    h+="<td>"+(y?"<span class='tag'>予備日"+y+"</span>":"")+(r?"<span class='tag r'>総復習"+r+"日</span>":"")+(o?"<span class='tag'>休み"+o+"</span>":"")+"</td></tr>"});
+  tbl.innerHTML=h+"</tbody>";
+  tbl.querySelectorAll("thead th").forEach((th,i)=>{if(i>0&&i<=mats.length)th.textContent=mats[i-1].name});
+  tbl.hidden=false;$("tnote").hidden=true;
+
+  // 毎日
+  D.innerHTML="";
+  weeks.forEach((wk,i)=>{const dt=document.createElement("details");if(i===0)dt.open=true;
+    dt.innerHTML="<summary></summary><ul></ul>";dt.querySelector("summary").textContent=(i+1)+"週目（"+md(wk[0].d)+"〜"+md(wk[wk.length-1].d)+"）";
+    const ul=dt.querySelector("ul");
+    wk.forEach(x=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent=md(x.d);li.appendChild(b);
+      let t="";
+      if(x.type==="off"){li.className="off";t="休み"}
+      else if(x.type==="yobi"){li.className="yo";t="予備日：遅れた分の取り戻し、その週に間違えたところの見直し"}
+      else if(x.type==="rev"){li.className="rv";t="総復習：新しい範囲は入れず、間違えたところ・苦手なところをくり返す"}
+      else if(!x.parts.length){t=x.cap?"（この日の分は前の日にまとめて入っています）":"勉強時間0分の日"}
+      else t=x.cap+"分："+x.parts.map(([j,s,e])=>mats[j].name+" "+rng(mats[j],s,e)).join("／");
+      li.appendChild(document.createTextNode(t));ul.appendChild(li)});
+    D.appendChild(dt)});
+
+  share(studyDays,days.length,allCap);ai(mats,days,wd,we,studyDays);
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function share(sd,left,allCap){
+  const txt="目標日まであと"+left+"日。勉強する日は"+sd+"日、使える時間は約"+(Math.round(allCap/6)/10)+"時間でした。毎日の範囲まで出してみた。\n#勉強計画メーカー";
+  $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/keikaku/");
+}
+function ai(mats,days,wd,we,sd){
+  const st=parse(S.start),en=parse(S.end);
+  const lines=mats.length?mats.map(m=>"・"+m.name+"："+m.amt+m.u+"を"+m.r+"周"+(m.t?"（1"+m.u+"あたり約"+m.t+"分）":"")).join("\n"):"・（教材名：量と単位：何周）";
+  const fr=days.find(x=>x.type==="rev");
+  $("ai").textContent="次の条件で勉強の計画を立てています。\n・期間："+(st?md(st):"?")+"〜"+(en?md(addD(en,-1)):"?")+"（勉強する日は"+sd+"日）\n・1日の勉強時間：平日"+wd+"分、土日"+we+"分\n・勉強する曜日："+DOW.filter((w,i)=>S.dw[i]).join("・")+"\n・予備日："+(S.yobi<0?"なし":"毎週"+DOW[S.yobi]+"曜日")+"\n・総復習："+(fr?md(fr.d)+"から":"なし")+"\n・教材：\n"+lines+"\n\n次のことを手伝ってください。\n1. この計画で無理がありそうなところ\n2. 1日の中での進め方（新しい範囲と復習の時間の分け方）\n3. 予備日と総復習の期間にやることの具体例\n4. 遅れたときの立て直し方\n試験の範囲や日程は私が公式の情報で確かめます。";
+}
+$("add").addEventListener("click",()=>{if(S.mats.length>=10)return;S.mats.push(blankMat());build();$("rows").lastElementChild.querySelector(".n").focus()});
+$("ex").addEventListener("click",()=>{S.mats=[{n:"テキスト",a:"300",u:"ページ",r:1,t:"4"},{n:"問題集",a:"400",u:"問",r:2,t:"2"}];build()});
+$("clr").addEventListener("click",()=>{if(S.mats.some(x=>x.n||x.a)&&!confirm("入れた教材を全部消しますか？"))return;S.mats=[blankMat()];build()});
+$("cp").addEventListener("click",async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("ai").textContent);b.textContent="コピーしました"}catch(e){b.textContent="コピーできませんでした"}setTimeout(()=>b.textContent="コピーする",2000)});
+build();
+}
+</script>
+</body>
+</html>
