@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>プレゼント候補診断｜相手・予算・好みから、贈りものの方向性がわかる無料ツール</title>
+<meta name="description" content="相手との関係・年代・場面・予算・好みを選ぶだけで、プレゼントの方向性の候補を3つ出す無料診断。品物の例と気をつけたいこと、AIに候補を絞ってもらう頼み方つき。誕生日・クリスマス・お礼・お祝いに。">
+<link rel="canonical" href="https://tools.ozaken.blog/present/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="プレゼント候補診断｜相手・予算・好みから方向性がわかる">
+<meta property="og:description" content="相手・場面・予算・好みを選ぶだけで、プレゼントの方向性が3つわかります。品物の例・気をつけたいこと・AIへの頼み方つき。">
+<meta property="og:url" content="https://tools.ozaken.blog/present/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/present.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/present.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"相手の好みがよくわからないときは、何を贈ればいいですか？","acceptedAnswer":{"@type":"Answer","text":"食べものや入浴剤のような使えばなくなる「消えもの」や、相手が自分で選べるカタログギフト・eギフトが選びやすい方向です。食べものはアレルギーや苦手なもの、日持ちを確かめてください。"}},
+{"@type":"Question","name":"この診断は、どうやって候補を決めていますか？","acceptedAnswer":{"@type":"Answer","text":"選んだ関係・年代・場面・予算・好み・「形に残るものか」をもとに、決まったルールで17の方向性に点数をつけ、上位3つを出しています。目安として使い、品物と値段は自分で確かめてください。"}},
+{"@type":"Question","name":"AIにプレゼントを相談するときのコツは？","acceptedAnswer":{"@type":"Answer","text":"相手との関係・年代・場面・予算・好きなことを伝えて、候補を理由と注意点つきの表で出してもらうと比べやすくなります。AIが挙げた商品名や値段は変わっていることがあるので、お店のページで確かめてから選んでください。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--warn:light-dark(#fff6d6,#2e2608)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:42em}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:900;font-size:16px;margin:0 0 8px;padding:0}
+legend small{font-weight:700;color:var(--sub);font-size:12px;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.small{font-size:13px;color:var(--sub);margin:10px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.kick{font-size:13px;font-weight:700;color:var(--sub);margin:0}
+.top1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(26px,4vw,36px);line-height:1.25;margin:4px 0 6px}
+.why{margin:0;font-size:15px}
+ol.res{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;counter-reset:r}
+.res>li{background:var(--bg);border-radius:12px;padding:14px;counter-increment:r}
+.res .h{display:flex;gap:10px;align-items:baseline}
+.res .h::before{content:counter(r);font-family:Archivo,sans-serif;font-weight:900;color:var(--red);font-size:22px;line-height:1}
+.res strong{font-size:17px}
+.res p{margin:6px 0 0;font-size:14px}
+.res .eg{color:var(--sub)}
+.res .ck{font-size:13px;margin:6px 0 0;background:var(--warn);border-radius:8px;padding:6px 10px}
+.warn{background:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+[hidden]{display:none!important}
+h3{font-size:16px;margin:20px 0 8px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:0}
+.btn{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.share{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;margin-top:16px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.pts{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:p}
+.pts li{background:var(--card);border-radius:12px;padding:12px 16px;counter-increment:p}
+.pts li::before{content:counter(p);font-family:Archivo,sans-serif;font-weight:900;color:var(--red);margin-right:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+.mbar{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:15px;text-align:right}body{padding-bottom:64px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>プレゼント候補診断</h1>
+  <p class="lead">相手との関係・年代・場面・予算・好みを選ぶだけで、プレゼントの方向性を3つ出します。品物の例と気をつけたいこと、AIにもっと絞ってもらうときの頼み方つき。</p>
+
+  <div class="app">
+    <div id="form"></div>
+
+    <div class="out" id="out" aria-live="polite">
+      <p class="kick">いちばん合いそうなのは</p>
+      <p class="top1" id="t1">–</p>
+      <p class="why" id="why"></p>
+      <ol class="res" id="res"></ol>
+      <div class="warn" id="wn" hidden></div>
+      <h3>AIにもっと絞ってもらうなら</h3>
+      <pre id="tpl"></pre>
+      <button type="button" class="btn" id="cp">コピーする</button>
+      <p class="small">AIが挙げた商品名や値段は変わっていることがあります。お店のページで確かめてから選んでください。</p>
+      <a class="share" id="sx" target="_blank" rel="noopener">結果をXでシェア</a>
+    </div>
+  </div>
+</div></section>
+<a class="mbar" href="#out"><span>診断結果を見る</span><b id="mb">–</b></a>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>プレゼント選びで迷ったときのポイント</h2>
+  <ol class="pts">
+    <li><strong>先に予算を決める。</strong>金額が決まると候補がぐっと絞れます。相手がお返しに困らない金額かも考えておきます。</li>
+    <li><strong>好みがわからないなら「消えもの」か「選べるもの」。</strong>お菓子・飲みもの・入浴剤や、カタログギフト・eギフトは外しにくい方向です。</li>
+    <li><strong>身につけるものは、好みとサイズがわかっているときに。</strong>色や形の好みが分かれやすいので、よく知っている相手向きです。</li>
+    <li><strong>食べもの・飲みものは、アレルギーと日持ちを確かめる。</strong>お酒は、相手が飲むかどうかも確かめます。</li>
+    <li><strong>一言メッセージを添える。</strong>短くても、品物を選んだ理由が伝わるとうれしいものです。</li>
+  </ol>
+  <p class="note">この診断は、選んだ答えから決まったルールで方向性に点数をつけているだけで、目安です。品物の値段や在庫、贈るときのマナーは、お店や身近な人にも確かめてください。</p>
+
+  <h2 style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>相手の好みがよくわからないときは、何を贈ればいいですか？</summary><p>食べものや入浴剤のような使えばなくなる「消えもの」や、相手が自分で選べるカタログギフト・eギフトが選びやすい方向です。食べものはアレルギーや苦手なもの、日持ちを確かめてください。</p></details>
+    <details><summary>この診断は、どうやって候補を決めていますか？</summary><p>選んだ関係・年代・場面・予算・好み・「形に残るものか」をもとに、決まったルールで17の方向性に点数をつけ、上位3つを出しています。</p></details>
+    <details><summary>AIにプレゼントを相談するときのコツは？</summary><p>相手との関係・年代・場面・予算・好きなことを伝えて、候補を理由と注意点つきの表で出してもらうと比べやすくなります。上の「AIにもっと絞ってもらうなら」の文は、選んだ内容が入った状態で出るので、そのまま使えます。</p></details>
+    <details><summary>選んだ内容は、どこかに送られますか？</summary><p>送られません。診断はこの画面の中だけで行います。選んだ内容は次に開いたときのために、使っているブラウザの中にだけ保存されます。</p></details>
+  </div>
+
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=551">プレゼント選びをAIに相談する方法｜年齢・好み・予算から候補を絞り込む頼み方</a></li>
+    <li><a href="https://ozaken.blog/?p=549">お礼状・季節の挨拶文をAIで下書きする方法</a></li>
+    <li><a href="/prompt-check/">頼み方を見直すなら：プロンプトのチェック</a></li>
+    <li><a href="/uradori/">AIの答えを確かめるなら：AIの回答の裏取りチェック</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY="present";
+const Q=[
+  {k:"rel",t:"相手との関係",o:[["lover","恋人・パートナー"],["parent","親・祖父母"],["kin","きょうだい・子ども"],["friend","友達"],["work","職場の人"],["senior","先生・お世話になった人"]]},
+  {k:"age",t:"相手の年代",o:[["10","10代"],["20","20代"],["30","30代"],["40","40代"],["50","50代"],["60","60代以上"]]},
+  {k:"scene",t:"場面",o:[["bday","誕生日"],["xmas","クリスマス"],["anniv","記念日"],["thanks","お礼"],["celebr","お祝い（就職・結婚など）"],["light","ちょっとした手みやげ"]]},
+  {k:"bud",t:"予算",o:[["0","〜1,000円"],["1","〜3,000円"],["2","〜5,000円"],["3","〜1万円"],["4","〜3万円"],["5","それ以上"]]},
+  {k:"like",t:"相手が好きなこと",multi:1,o:[["eat","食べること"],["drink","コーヒー・お茶"],["sake","お酒"],["fashion","おしゃれ"],["home","家で過ごす"],["out","出かける"],["cook","料理"],["book","本・学び"],["gadget","ゲーム・ガジェット"],["relax","美容・リラックス"],["sport","体を動かす"],["plant","植物・花"],["unk","わからない"]]},
+  {k:"form",t:"形に残るものがいい？",o:[["keep","残るもの"],["gone","使えばなくなるもの"],["any","どちらでも"]]},
+  {k:"know",t:"相手の好みを",o:[["well","よく知っている"],["some","なんとなく"],["little","あまり知らない"]]}
+];
+// d: name, eg[], tags(likes), keep(1 keep / 0 consumable / .5), b:[min,max] budget idx, ck: caution
+const G=[
+  {n:"ちょっといいお菓子・スイーツ",eg:["個包装の焼き菓子の詰め合わせ","季節限定のチョコレート","老舗の和菓子"],l:["eat"],keep:0,b:[0,3],ck:"アレルギーや苦手なもの、日持ちを確かめる。職場なら個包装だと分けやすい。"},
+  {n:"コーヒー・お茶のセット",eg:["ドリップバッグの飲み比べ","ティーバッグの詰め合わせ","マグカップとのセット"],l:["drink"],keep:0,b:[0,3],ck:"カフェインを控えている人には、ノンカフェインのものを。"},
+  {n:"お酒とおつまみ",eg:["地元のお酒の小びん","クラフトビールの飲み比べ","お酒に合うおつまみのセット"],l:["sake","eat"],keep:0,b:[1,4],ck:"相手がお酒を飲むか、先に確かめる。",adult:1},
+  {n:"ちょっといい食材・調味料",eg:["こだわりの調味料セット","ご飯のおともの詰め合わせ","オリーブオイルの小びん"],l:["cook","eat"],keep:0,b:[1,3],ck:"日持ちと、ふだん料理をするかを確かめる。"},
+  {n:"体験のギフト",eg:["食事券","体験を選べるカタログ","日帰り温泉や施設のチケット"],l:["out","eat","relax"],keep:0,b:[2,5],ck:"有効期限と、相手が行ける場所・日程かを確かめる。"},
+  {n:"カタログギフト",eg:["グルメ中心のカタログ","雑貨も選べるカタログ","名入れのできるもの"],l:["unk"],keep:.5,b:[2,5],ck:"届く形（冊子・カード）と有効期限を確かめる。"},
+  {n:"選べるeギフト・ギフトカード",eg:["カフェのeギフト","コンビニで使えるeギフト","本やネット通販のギフトカード"],l:["unk","drink","book"],keep:0,b:[0,3],ck:"目上の人には、金券だと気軽すぎると感じる人もいる。使える店と期限を確かめる。"},
+  {n:"入浴剤・ハンドクリームなどのリラックスもの",eg:["香りのいい入浴剤のセット","ハンドクリーム","アイマスクやルームウェアの小物"],l:["relax","home"],keep:0,b:[0,3],ck:"香りの好みが分かれる。迷ったら香りの弱いものを。"},
+  {n:"花・植物",eg:["小さめのブーケ","手入れの楽な観葉植物","ドライフラワーやハーバリウム"],l:["plant"],keep:.5,b:[1,4],ck:"持ち帰りやすい大きさか、置く場所があるかを考える。"},
+  {n:"身につける小物",eg:["ハンカチ・タオルハンカチ","マフラーや手袋","アクセサリー・腕時計"],l:["fashion"],keep:1,b:[1,5],ck:"色や形の好みが分かれやすい。サイズがあるものは特に、好みを知っているときに。",know:1},
+  {n:"家で使う日用品",eg:["上質なタオル","ブランケット","ペアのグラスや食器"],l:["home"],keep:1,b:[1,4],ck:"すでに持っていそうなものと、置き場所を考える。"},
+  {n:"キッチン道具",eg:["使いやすい包丁やまな板","おしゃれな保存容器","ホットサンドメーカー"],l:["cook"],keep:1,b:[1,4],ck:"すでに持っていないか、それとなく確かめる。"},
+  {n:"本・文房具",eg:["好きなジャンルの本","書き心地のいいペン","手帳やノート"],l:["book"],keep:1,b:[0,3],ck:"本は好みが分かれるので、迷ったら図書カードやギフトカードに。"},
+  {n:"ガジェット・便利グッズ",eg:["ワイヤレスイヤホン","モバイルバッテリー","スマホスタンド"],l:["gadget"],keep:1,b:[1,5],ck:"相手のスマホやパソコンに合うか（端子・対応機種）を確かめる。"},
+  {n:"スポーツ・アウトドア用品",eg:["タオルやボトル","ウェアの小物","アウトドア用のマグやグッズ"],l:["sport","out"],keep:1,b:[1,4],ck:"続けている運動や、使っている道具を先に知っておく。"},
+  {n:"ゲーム・遊べるもの",eg:["みんなで遊べるボードゲーム","パズル","ゲームのギフトカード"],l:["gadget","home"],keep:1,b:[1,3],ck:"持っているゲーム機や、遊ぶ人数を確かめる。"},
+  {n:"思い出に残るもの",eg:["写真をまとめたフォトブック","手書きの手紙やカード","名入れのアイテム"],l:["home"],keep:1,b:[0,4],ck:"写真や名前を使うときは、本人が嫌がらないかも考える。",close:1}
+];
+const DEF={rel:"friend",age:"20",scene:"bday",bud:"1",like:["eat"],form:"any",know:"some"};
+let S=Object.assign({},DEF,{like:DEF.like.slice()});
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object"){for(const q of Q){if(q.multi){if(Array.isArray(s[q.k]))S[q.k]=s[q.k].filter(v=>q.o.some(o=>o[0]===v)).slice(0,5)}else if(q.o.some(o=>o[0]===s[q.k]))S[q.k]=s[q.k]}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const lab=(k,v)=>Q.find(q=>q.k===k).o.find(o=>o[0]===v)[1];
+
+function score(g){
+  const b=+S.bud,like=S.like.length?S.like:["unk"];
+  if(b<g.b[0]||b>g.b[1])return -99;
+  if(g.adult&&S.age==="10")return -99;
+  if(g.adult&&!S.like.includes("sake"))return -99;
+  let s=1;
+  for(const l of like)if(g.l.includes(l))s+=3;
+  if(S.form==="keep")s+=g.keep===1?2:g.keep===.5?1:-1;
+  if(S.form==="gone")s+=g.keep===0?2:g.keep===.5?0:-2;
+  const r=S.rel,sc=S.scene,kn=S.know;
+  if(kn==="little"){if(g.keep===0||g.n.includes("カタログ")||g.n.includes("eギフト"))s+=1.5;if(g.know||g.adult)s-=2;}
+  if(kn==="well"&&g.know)s+=1.5;
+  if(g.close){if(r==="lover"||r==="parent"||r==="kin")s+=1.5;else s-=2;if(sc==="anniv")s+=2;}
+  if(r==="lover"){if(g.l.includes("fashion"))s+=1;if(sc==="anniv"||sc==="xmas")s+=g.keep===1?1:0;}
+  if(r==="work"||r==="senior"){if(g.keep===0)s+=1;if(g.know||g.l.includes("gadget"))s-=1.5;}
+  if(r==="senior"&&g.n.includes("eギフト"))s-=1;
+  if(sc==="light"){if(g.keep===0&&g.b[0]<=1)s+=1.5;else s-=1;}
+  if(sc==="celebr"){if(g.n.includes("カタログ")||g.n.includes("日用品")||g.n.includes("花"))s+=1.5;}
+  if(sc==="thanks"&&g.keep===0)s+=1;
+  if(S.age==="10"&&(g.n.includes("ガジェット")||g.n.includes("eギフト")||g.n.includes("文房具")||g.n.includes("ゲーム")))s+=.5;
+  if(S.age==="60"&&(g.n.includes("食材")||g.n.includes("お菓子")||g.n.includes("花")||g.n.includes("体験")))s+=.5;
+  return s;
+}
+
+function buildForm(){
+  const F=$("form");F.innerHTML="";
+  for(const q of Q){
+    const fs=document.createElement("fieldset");
+    const lg=document.createElement("legend");lg.textContent=q.t;
+    if(q.multi){const sm=document.createElement("small");sm.textContent="いくつでも";lg.appendChild(sm)}
+    fs.appendChild(lg);
+    const ch=document.createElement("div");ch.className="chips";
+    for(const [v,t] of q.o){
+      const b=document.createElement("button");b.type="button";b.textContent=t;
+      const on=()=>q.multi?S[q.k].includes(v):S[q.k]===v;
+      b.setAttribute("aria-pressed",on());
+      b.addEventListener("click",()=>{
+        if(q.multi){
+          if(v==="unk")S.like=on()?[]:["unk"];
+          else{S.like=S.like.filter(x=>x!=="unk");S.like=on()?S.like.filter(x=>x!==v):S.like.concat(v)}
+        }else S[q.k]=v;
+        save();ch.querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",q.multi?S[q.k].includes(q.o[i][0]):S[q.k]===q.o[i][0]));render();
+      });
+      ch.appendChild(b);
+    }
+    fs.appendChild(ch);F.appendChild(fs);
+  }
+  const p=document.createElement("p");p.className="small";p.textContent="選んだ内容はこの画面の中だけで診断していて、どこにも送りません（次に開いたときのために、このブラウザの中にだけ保存します）。";F.appendChild(p);
+}
+
+function render(){
+  const R=G.map((g,i)=>({g,s:score(g),i})).filter(x=>x.s>-50).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,3);
+  const ol=$("res");ol.innerHTML="";
+  if(!R.length){$("t1").textContent="–";$("why").textContent="条件に合う方向性が見つかりませんでした。予算を変えてみてください。";$("mb").textContent="–";return}
+  $("t1").textContent=R[0].g.n;$("mb").textContent=R[0].g.n;
+  const likes=S.like.filter(x=>x!=="unk");
+  const hit=R[0].g.l.filter(l=>likes.includes(l)).map(l=>lab("like",l));
+  let why=lab("rel",S.rel)+"への"+lab("scene",S.scene).replace(/（.*）/,"")+"、予算"+lab("bud",S.bud)+"で";
+  why+=hit.length?"、「"+hit.join("」「")+"」が好きな相手に合いそうな方向です。":(S.know==="little"||!likes.length?"、好みがわからなくても外しにくい方向です。":"選びやすい方向です。");
+  $("why").textContent=why;
+  for(const r of R){
+    const li=document.createElement("li");
+    li.innerHTML='<div class="h"><strong></strong></div><p class="eg"></p><p class="ck"></p>';
+    li.querySelector("strong").textContent=r.g.n;
+    li.querySelector(".eg").textContent="例："+r.g.eg.join("／");
+    li.querySelector(".ck").textContent="気をつけたいこと："+r.g.ck;
+    ol.appendChild(li);
+  }
+  const w=[];
+  if((S.rel==="work"||S.rel==="senior")&&+S.bud>=3)w.push("職場の人やお世話になった人には、高すぎると相手がお返しに困ることもあります。周りの慣習も確かめておくと安心です。");
+  if(S.age==="10")w.push("相手が10代のときは、お酒の候補は出していません。");
+  if(S.rel==="senior"&&S.scene==="thanks")w.push("品物と一緒に、短いお礼の手紙を添えると気持ちが伝わりやすくなります。");
+  $("wn").hidden=!w.length;$("wn").textContent=w.join(" ");
+  const likeTxt=likes.length?likes.map(l=>lab("like",l)).join("・"):"よくわからない";
+  const tpl="［"+lab("rel",S.rel)+"］で［"+lab("age",S.age)+"］の人へ、［"+lab("scene",S.scene)+"］のプレゼントを考えています。\n予算は［"+lab("bud",S.bud)+"］です。相手の好きなことは［"+likeTxt+"］です。\n形に残るものかどうかは［"+lab("form",S.form)+"］がいいです。\n方向性は「"+R.map(r=>r.g.n).join("」「")+"」あたりで考えています。\n\n候補を5つ、それぞれ選んだ理由・気をつけたいこと・だいたいの値段帯を表にしてください。\n食べもの・飲みものなら、日持ちやアレルギーで気をつけることも書いてください。\n最後に、添える一言メッセージの例を2つください。";
+  $("tpl").textContent=tpl;
+  const txt="プレゼント候補診断をやってみたら、いちばん合いそうなのは「"+R[0].g.n+"」でした。 #プレゼント候補診断";
+  $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://tools.ozaken.blog/present/");
+}
+$("cp").addEventListener("click",async()=>{const t=$("tpl").textContent;try{await navigator.clipboard.writeText(t);$("cp").textContent="コピーしました"}catch(e){const r=document.createRange();r.selectNodeContents($("tpl"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cp").textContent="選択しました。コピーしてください"}setTimeout(()=>$("cp").textContent="コピーする",2000)});
+buildForm();render();
+}
+</script>
+</body>
+</html>
