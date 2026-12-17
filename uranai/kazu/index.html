@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数秘術 無料診断｜生年月日で運命数（ライフパスナンバー）と今年のテーマがわかる</title>
+<meta name="description" content="生年月日を入れるだけの無料数秘術。運命数（ライフパスナンバー1〜9・11・22・33）の性格・強み・恋愛・仕事・お金との付き合い方と、今年・今月のテーマ（パーソナルイヤー）、計算のしかたまで。">
+<link rel="canonical" href="https://tools.ozaken.blog/uranai/kazu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="数秘術 無料診断｜運命数と今年のテーマ">
+<meta property="og:description" content="生年月日だけで、運命数（1〜9・11・22・33）の性格・恋愛・仕事と、今年・今月のテーマがわかります。">
+<meta property="og:url" content="https://tools.ozaken.blog/uranai/kazu/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/kazu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/kazu.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"運命数（ライフパスナンバー）はどうやって計算しますか？","acceptedAnswer":{"@type":"Answer","text":"生年月日の数字を1けたずつすべて足し、1けたになるまで足し続けます。例：1998年7月14日なら1+9+9+8+7+1+4=39、3+9=12、1+2=3で運命数は3です。途中で11・22・33になった場合は、そこで止める（マスターナンバー）流派が多く、このページもその方法で計算しています。"}},
+{"@type":"Question","name":"パーソナルイヤーナンバーとは？","acceptedAnswer":{"@type":"Answer","text":"その年のテーマを表す数字で、今年の西暦と自分の誕生月日を足して1けたにして出します。1〜9の9年周期でめぐるとされ、1は始まり、9は締めくくりの年と読みます。"}},
+{"@type":"Question","name":"計算方法がサイトによってちがうのはなぜ？","acceptedAnswer":{"@type":"Answer","text":"数秘術には流派があり、年・月・日を別々に1けたにしてから足す方法や、マスターナンバーを使わない方法などがあります。そのため結果が変わることがあります。このページでは、すべての数字を1けたずつ足す方法を使っています。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+.crumb{font-size:13px;color:var(--sub);margin:0 0 8px}
+.crumb a{font-weight:700}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:42em}
+.inp{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
+.inp label{font-size:13px;font-weight:700;color:var(--sub);display:block}
+.inp select{font:inherit;font-size:16px;min-height:46px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:2px}
+select:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.go{font:inherit;font-weight:900;font-size:16px;min-height:48px;padding:8px 26px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.err{color:var(--red);font-weight:700;font-size:14px;margin:8px 0 0}
+#res{margin-top:24px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border-radius:18px;padding:20px}
+.num{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(64px,12vw,104px);line-height:1;color:var(--red);min-width:1.2em;text-align:center}
+.hero h2{font-size:clamp(20px,3vw,26px);margin:0 0 4px;line-height:1.35}
+.hero p{margin:4px 0 0}
+.calc{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.box{background:var(--card);border-radius:14px;padding:14px 16px}
+.box h3{font-size:15px;margin:0 0 6px}
+.box ul{margin:0;padding-left:1.2em;font-size:14px}
+.box p{margin:0;font-size:14px}
+.year{border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin-top:14px}
+.year h3{margin:0 0 6px;font-size:17px}
+.year p{margin:4px 0 0;font-size:14px}
+.cycle{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:10px}
+.cycle span{text-align:center;font-size:12px;border-radius:8px;padding:6px 2px;background:var(--card);line-height:1.3}
+.cycle span b{display:block;font-family:Archivo,sans-serif;font-size:16px}
+.cycle span.on{background:var(--red);color:#fff}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:8px 0 0}
+.sbtn{font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.share{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;margin-top:14px}
+h2.sec{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 10px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.list details{background:var(--card);border-radius:12px;padding:12px 16px}
+.list summary{cursor:pointer;font-weight:900}
+.list dl{margin:8px 0 0;font-size:14px}
+.list dt{font-weight:900;margin-top:8px}
+.list dd{margin:2px 0 0}
+.how ol{padding-left:1.3em}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.note{font-size:13px;color:var(--sub)}
+.more{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.more ul{margin:6px 0 0;padding-left:1.2em}
+.more a{font-weight:700}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:760px){.grid,.list{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);text-align:center}.cycle span{font-size:10px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <p class="crumb"><a href="/uranai/">占い</a> ／ 数秘術</p>
+  <h1>数秘術で、運命数と今年のテーマを見る</h1>
+  <p class="lead">生年月日を選んで「占う」を押すだけ。運命数（ライフパスナンバー）の性格・恋愛・仕事・お金との付き合い方と、今年・今月のテーマがわかります。</p>
+  <div class="inp">
+    <div><label for="y">生まれた年</label><select id="y"></select></div>
+    <div><label for="m">月</label><select id="m"></select></div>
+    <div><label for="d">日</label><select id="d"></select></div>
+    <button class="go" id="go" type="button">占う</button>
+  </div>
+  <p class="err" id="err" hidden></p>
+  <div id="res" hidden aria-live="polite"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2 class="sec">運命数12タイプの意味</h2>
+  <p class="note" style="margin:0">1〜9と、マスターナンバー（11・22・33）の意味です。押すと開きます。</p>
+  <div class="list" id="list"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow how">
+  <h2 class="sec">計算のしかた</h2>
+  <ol>
+    <li><strong>運命数</strong>：生年月日の数字をすべて1けたずつ足し、1けたになるまで足し続けます。途中で11・22・33になったら、そこで止めます。<br><span class="note">例：1998年7月14日 → 1+9+9+8+7+1+4=39 → 3+9=12 → 1+2=<b>3</b></span></li>
+    <li><strong>今年のテーマ（パーソナルイヤー）</strong>：今年の西暦＋誕生月＋誕生日の数字を足して1けたにします。1〜9の9年でひとまわりします。</li>
+    <li><strong>今月のテーマ（パーソナルマンス）</strong>：パーソナルイヤーの数字＋今月の数字を足して1けたにします。</li>
+  </ol>
+  <p class="note">数秘術には流派があり、計算方法によって結果が変わることがあります。</p>
+  <h2 class="sec" style="margin-top:28px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>11・22・33（マスターナンバー）が出たら？</summary><p>特別な数字とされ、それぞれ2・4・6の性質もあわせ持つと読みます。結果には両方の説明を出しています。</p></details>
+    <details><summary>計算方法がサイトによってちがうのはなぜ？</summary><p>年・月・日を別々に1けたにしてから足す方法や、マスターナンバーを使わない方法などがあるためです。このページは、すべての数字を1けたずつ足す方法です。</p></details>
+    <details><summary>結果はどう使えばいい？</summary><p>自分の傾向をふり返るきっかけとして楽しんでください。進路・お金・健康・契約など大事なことは、占いの結果で決めないでください。</p></details>
+  </div>
+  <div class="more"><strong>ほかの占い</strong><ul>
+    <li><a href="/uranai/seiza/">12星座占い：今日・今週・今月の運勢ランキング</a></li>
+    <li><a href="/uranai/tarot/">無料タロット占い（1枚引き・3枚引き・Yes/No・2択）</a></li>
+    <li><a href="/uranai/">今日のひとこと占い</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// 番号: [ひとこと, 性格, 強み[], 気をつけたい, 恋愛, 仕事・勉強, お金との付き合い方, AIの使い方]
+const N={
+1:["道を切りひらくリーダー","自分で決めて、自分で始めたい人。新しいことに一番に手をあげる行動力があります。",["決断が早い","ゼロから始められる","目標に一直線"],"人に頼るのが苦手で、ひとりで抱えこみやすいところ。","自分から気持ちを伝えるタイプ。相手のペースも聞いてあげると、もっと心地いい関係に。","新しい企画や立ち上げで力を発揮。リーダー役が向いています。","思い立ったら即決しやすいので、大きな買いものは一晩おいてから。","やりたいことの「最初の3ステップ」をAIに出してもらうと、すぐ動けます。"],
+2:["人と人をつなぐ調整役","相手の気持ちをよく感じとる、やさしい人。だれかと一緒にいると力が出ます。",["聞き上手","気配りができる","チームをまとめる"],"人に合わせすぎて、自分の気持ちを後回しにしがちなところ。","相手を思いやる、あたたかい恋。自分の希望も言葉にして大丈夫。","サポート役や調整役で信頼されます。人と組む仕事が向いています。","人づきあいの出費が増えやすいので、月の上限を決めておくと安心。","言いにくいことを、やわらかい言い方に整えてもらうのに使えます。"],
+3:["場を明るくする表現者","楽しいことが好きで、話や表現で人をわくわくさせる人。",["明るい","アイデアが豊富","表現力がある"],"気分にむらがあり、飽きっぽく見られやすいところ。","一緒にいて楽しい恋が理想。会話をたくさん楽しんで。","企画・発信・接客など、表現する仕事で輝きます。","楽しいことにお金を使いやすいタイプ。「楽しみ枠」を先に決めておくと上手に使えます。","アイデア出しの相手にAIを使うと、ひらめきがどんどん広がります。"],
+4:["こつこつ積み上げる職人","まじめで、決めたことを着実に続ける人。安定と信頼を大切にします。",["計画的","続ける力がある","約束を守る"],"変化が苦手で、型にはまりすぎてしまうところ。","ゆっくり信頼を育てる恋。記念日や約束を大切にします。","正確さが必要な仕事や、長く続けるしくみづくりが得意です。","家計簿や予算管理が向いているタイプ。たまにはご褒美も忘れずに。","手順書・チェックリスト・計画表づくりをAIに手伝ってもらうと、さらに強みが生きます。"],
+5:["変化を楽しむ自由人","好奇心が強く、新しい場所や経験が大好きな人。",["行動範囲が広い","適応力がある","話題が豊富"],"落ち着きがなく、途中で投げ出しやすいところ。","刺激のある恋にひかれやすいタイプ。おたがいの自由を大切に。","変化の多い仕事、外に出る仕事、いろいろな人と会う仕事が向いています。","気分で使いすぎやすいので、自動で先にとりわける工夫がおすすめ。","旅行や新しい挑戦の下調べ・計画づくりをAIにまかせると身軽に動けます。"],
+6:["愛情深い世話役","家族や仲間を大切にする、責任感の強い人。",["面倒見がいい","やさしい","美しいものが好き"],"お世話をしすぎて、自分が疲れてしまうところ。","尽くす愛情タイプ。受けとることも上手になると、もっと楽に。","教える・育てる・ととのえる仕事で信頼されます。","人のためにお金を使いがち。自分のための予算も確保して。","献立や家のことの段取りをAIにまかせて、自分の時間をつくりましょう。"],
+7:["深く考える探究者","ひとりの時間を大切にし、ものごとを深く考える人。",["分析力がある","集中力が高い","本質を見ぬく"],"考えすぎて、気持ちを外に出しにくいところ。","時間をかけて心をひらくタイプ。信頼できる人とじっくり。","研究・分析・専門的な仕事で力を発揮します。","調べてから買う慎重派。比べすぎて決められないときは期限を決めて。","気になるテーマをAIと深掘りしたり、調べたことを整理してもらうのが向いています。"],
+8:["結果を出す実行者","目標を大きく持ち、現実にかたちにしていくパワフルな人。",["実行力がある","責任感が強い","まとめる力"],"がんばりすぎて、まわりにも厳しくなりやすいところ。","頼りがいのある恋人タイプ。弱さを見せることも大切に。","マネジメントや、成果が数字で見える仕事が向いています。","お金への意識が高いタイプ。大きな決断の前は、必ず専門家や公的な情報で確かめて。","目標を数字と期限に分けて、進み具合を表にしてもらうと便利です。"],
+9:["みんなを包む理解者","広い心で人を受けいれる、思いやりのある人。",["視野が広い","人の痛みがわかる","ゆずれる"],"人のことを優先しすぎて、自分の夢を後回しにするところ。","おおらかで、相手を受けとめる恋。自分の気持ちも大切に。","人の役に立つ仕事や、さまざまな人と関わる仕事で輝きます。","人のために使う場面が多いタイプ。無理のない範囲で。","自分の考えや気持ちを、AIに聞いてもらいながら言葉にしてみると整理できます。"],
+11:["直感にすぐれたひらめき型（マスターナンバー）","感受性が強く、直感やひらめきで人に気づきを与える人。2の調和の性質もあわせ持ちます。",["直感が鋭い","人の心に寄りそえる","アイデアが独特"],"感じすぎて疲れやすいところ。ひとりで休む時間を大切に。","心のつながりを大事にする恋。言葉にして伝えると安心します。","人に影響を与える仕事、表現や相談にのる仕事が向いています。","気分で決めやすいので、大きな出費は人に相談してから。","ひらめいたことをAIに話して、形にするまでを手伝ってもらいましょう。"],
+22:["大きな夢をかたちにする建築家（マスターナンバー）","大きな理想を、現実に積み上げていく力を持つ人。4の堅実さもあわせ持ちます。",["スケールが大きい","計画と実行の両方ができる","粘り強い"],"背負いすぎて、プレッシャーを感じやすいところ。","安定した関係を長く育てるタイプ。相手と目標を共有すると強い絆に。","大きなプロジェクトや、しくみをつくる仕事で力を発揮します。","長い目で計画するのが得意。その分、今の楽しみも忘れずに。","大きな目標を、年→月→週のステップに分けてもらうと進めやすくなります。"],
+33:["無償の愛を持つ癒やし手（マスターナンバー）","人を思いやる気持ちがとても強く、まわりを明るく癒やす人。6の愛情深さもあわせ持ちます。",["包容力がある","ユニークな発想","人を元気にする"],"人のために動きすぎて、自分を見失いやすいところ。","深い愛情を注ぐタイプ。自分も大事にされる関係を選んで。","人を支える・癒やす・楽しませる仕事が向いています。","人のために使いすぎないよう、自分の予算をはっきりさせておくと安心。","自分のためにできることを、AIに一緒に考えてもらうのもおすすめです。"]
+};
+// パーソナルイヤー
+const PY={1:["始まりの年","新しいことを始めるのにぴったり。小さくてもいいので一歩目を。"],2:["育てる年","人との協力や、じっくり待つことが実を結ぶ年。あせらずに。"],3:["楽しむ年","表現・交流・遊びがテーマ。楽しいことに素直になって。"],4:["土台づくりの年","こつこつ整える年。生活リズムやしくみづくりに向いています。"],5:["変化の年","新しい場所・人・経験が増える年。身軽に動いてみて。"],6:["愛と責任の年","家族や身近な人との関係が深まる年。自分のこともいたわって。"],7:["ふり返りの年","学び直しや、ひとりで考える時間が大切な年。"],8:["実りの年","がんばってきたことが形になりやすい年。目標を具体的に。"],9:["締めくくりの年","ひと区切りの年。手放すもの・整理するものを決めて、次に備えて。"]};
+const PM={1:"新しいことに手をつける",2:"人の話をよく聞く",3:"好きなことを発信する",4:"身の回りを整える",5:"いつもとちがうことを試す",6:"身近な人に感謝を伝える",7:"ひとりの時間をつくる",8:"目標を数字にしてみる",9:"いらないものを手放す"};
+const red=(n,master)=>{while(n>9){if(master&&(n===11||n===22||n===33))return n;n=String(n).split("").reduce((a,c)=>a+ +c,0)}return n};
+const digits=s=>s.split("").reduce((a,c)=>a+ +c,0);
+const jst=()=>{const d=new Date();return new Date(d.getTime()+(9*60+d.getTimezoneOffset())*60000)};
+function lifePath(y,m,d){const s=String(y)+m+d;let n=digits(s);const steps=[s.split("").join("+")+"="+n];while(n>9&&!(n===11||n===22||n===33)){const k=digits(String(n));steps.push(String(n).split("").join("+")+"="+k);n=k}return [n,steps]}
+const now=jst();const CY=now.getFullYear(),CM=now.getMonth()+1;
+const Y=$("y"),M=$("m"),D=$("d");
+const opt=(s,v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;s.appendChild(o)};
+opt(Y,"","選ぶ");for(let y=CY;y>=1930;y--)opt(Y,y,y+"年");
+opt(M,"","選ぶ");for(let m=1;m<=12;m++)opt(M,m,m+"月");
+opt(D,"","選ぶ");for(let d=1;d<=31;d++)opt(D,d,d+"日");
+try{const s=JSON.parse(localStorage.getItem("kazu")||"null");if(s&&s.y&&s.m&&s.d){Y.value=s.y;M.value=s.m;D.value=s.d}}catch(e){}
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function run(){
+  const y=+Y.value,m=+M.value,d=+D.value;const er=$("err");
+  if(!y||!m||!d){er.textContent="年・月・日をすべて選んでください。";er.hidden=false;return}
+  const dt=new Date(y,m-1,d);if(dt.getMonth()!==m-1){er.textContent="その日付はありません。もう一度確かめてください。";er.hidden=false;return}
+  er.hidden=true;try{localStorage.setItem("kazu",JSON.stringify({y,m,d}))}catch(e){}
+  const [lp,steps]=lifePath(y,m,d);const n=N[lp];
+  const py=red(digits(String(CY))+digits(String(m))+digits(String(d)),false);
+  const pm=red(py+CM,false);
+  const R=$("res");R.innerHTML="";R.hidden=false;
+  const hero=h("div","hero");hero.appendChild(h("div","num",lp));const hb=h("div");
+  hb.appendChild(h("p","calc","あなたの運命数（ライフパスナンバー）"));hb.appendChild(h("h2",null,n[0]));hb.appendChild(h("p",null,n[1]));
+  hb.appendChild(h("p","calc","計算："+steps.join(" → ")));hero.appendChild(hb);R.appendChild(hero);
+  const g=h("div","grid");
+  const bx=(t,c)=>{const b=h("div","box");b.appendChild(h("h3",null,t));if(Array.isArray(c)){const u=h("ul");c.forEach(x=>u.appendChild(h("li",null,x)));b.appendChild(u)}else b.appendChild(h("p",null,c));g.appendChild(b)};
+  bx("強み",n[2]);bx("気をつけたいこと",n[3]);bx("恋愛",n[4]);bx("仕事・勉強",n[5]);bx("お金との付き合い方",n[6]);bx("AIの使い方のヒント",n[7]);
+  if(lp>9){const base={11:2,22:4,33:6}[lp];bx(base+"の性質も持っています",N[base][1])}
+  R.appendChild(g);
+  const yr=h("div","year");yr.appendChild(h("h3",null,CY+"年のテーマ：パーソナルイヤー"+py+"「"+PY[py][0]+"」"));yr.appendChild(h("p",null,PY[py][1]));
+  yr.appendChild(h("p",null,CM+"月のテーマ：パーソナルマンス"+pm+"　→ 今月は「"+PM[pm]+"」を意識してみて。"));
+  const cy=h("div","cycle");for(let i=1;i<=9;i++){const s=h("span",i===py?"on":null);s.appendChild(h("b",null,i));s.appendChild(document.createTextNode(["","始まり","育てる","楽しむ","土台","変化","愛情","内省","実り","区切り"][i]));cy.appendChild(s)}yr.appendChild(cy);
+  yr.appendChild(h("p","calc","9年でひとまわりします。来年は「"+PY[py%9+1][0]+"」です。"));R.appendChild(yr);
+  const tpl="数秘術で、私の運命数は"+lp+"（"+n[0]+"）、今年のパーソナルイヤーは"+py+"（"+PY[py][0]+"）でした。\n占いは楽しみとして、この1年を気持ちよく過ごすための小さな目標を3つ、一緒に考えてください。まず、いま私が力を入れたいことを1つ質問してください。";
+  const pb=h("div","box");pb.style.marginTop="14px";pb.appendChild(h("h3",null,"AIに相談するなら（コピーして使えます）"));const pre=h("pre",null,tpl);pb.appendChild(pre);
+  const cb=h("button","sbtn","コピーする");cb.type="button";cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(tpl);cb.textContent="コピーしました"}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent="選択しました。コピーしてください"}setTimeout(()=>cb.textContent="コピーする",2500)});pb.appendChild(cb);R.appendChild(pb);
+  const sx=h("a","share","Xでシェア");sx.target="_blank";sx.rel="noopener";sx.href="https://x.com/intent/post?text="+encodeURIComponent("数秘術の運命数は「"+lp+"："+n[0]+"」、今年は「"+PY[py][0]+"」でした。 #数秘術")+"&url="+encodeURIComponent("https://tools.ozaken.blog/uranai/kazu/");R.appendChild(sx);
+  R.appendChild(h("p","note","※数秘術の考え方をもとに、このサイトで書いたオリジナルの読みものです。楽しみとしてどうぞ。進路・お金・健康・契約など大事なことは占いで決めないでください。生年月日はこの端末の中だけに保存され、送信されません。"));
+  R.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("go").addEventListener("click",run);
+const L=$("list");[1,2,3,4,5,6,7,8,9,11,22,33].forEach(k=>{const n=N[k];const de=h("details");const su=h("summary",null,k+"："+n[0]);de.appendChild(su);const dl=h("dl");[["性格",n[1]],["強み",n[2].join("・")],["恋愛",n[4]],["仕事・勉強",n[5]],["お金との付き合い方",n[6]]].forEach(([a,b])=>{dl.appendChild(h("dt",null,a));dl.appendChild(h("dd",null,b))});de.appendChild(dl);L.appendChild(de)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12星座占い｜今日・明日・今週・今月の運勢ランキング（恋愛・仕事・金運・人間関係）</title>
+<meta name="description" content="誕生日を入れるだけでわかる無料の12星座占い。今日・明日・今週・今月の運勢ランキングと、恋愛・仕事・金運・人間関係の星の数、ラッキーカラー・アイテム・小さな行動、12星座それぞれの性格と相性つき。">
+<link rel="canonical" href="https://tools.ozaken.blog/uranai/seiza/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12星座占い｜今日・明日・今週・今月の運勢ランキング">
+<meta property="og:description" content="誕生日を入れるだけ。12星座の運勢ランキングと、恋愛・仕事・金運・人間関係、ラッキーカラー、星座ごとの性格と相性。">
+<meta property="og:url" content="https://tools.ozaken.blog/uranai/seiza/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/seiza.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/seiza.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"自分の星座はどうやって決まりますか？","acceptedAnswer":{"@type":"Answer","text":"生まれた日に太陽がどの星座の位置にあったかで決まります（太陽星座）。おひつじ座は3月21日〜4月19日ごろのように、だいたいの期間が決まっています。境目の日に生まれた人は、年によって星座が1日ずれることがあります。"}},
+{"@type":"Question","name":"ランキングはどうやって決めていますか？","acceptedAnswer":{"@type":"Answer","text":"日付（今週・今月の場合はその週・月）をもとに、このサイトのルールで自動的に順位と文章を組み合わせています。同じ日なら、だれが見ても同じ結果になります。楽しみの一つとして読んでください。"}},
+{"@type":"Question","name":"相性のいい星座は？","acceptedAnswer":{"@type":"Answer","text":"西洋占星術では、12星座を火・地・風・水の4つのグループ（エレメント）に分け、同じグループどうしや、火と風、地と水の組み合わせは気が合いやすいとされます。各星座の説明に、相性のいい星座を載せています。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--gold:light-dark(#b88a1e,#e7c25a);--fire:light-dark(#d1452b,#ff7a5c);--earth:light-dark(#5b7a1f,#a6cf5a);--air:light-dark(#2f6fb5,#7ab4ff);--water:light-dark(#2c7f86,#5fd0d6)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+.crumb{font-size:13px;color:var(--sub);margin:0 0 8px}
+.crumb a{font-weight:700}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:42em}
+.inp{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
+.inp label{font-size:13px;font-weight:700;color:var(--sub);display:block}
+.inp select{font:inherit;font-size:16px;min-height:46px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:2px}
+select:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.signs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
+.signs button{font:inherit;font-size:13px;font-weight:700;min-height:64px;padding:6px 4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.3}
+.signs button b{display:block;font-size:22px;font-weight:400}
+.signs button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0}
+.tabs button{font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.period{font-size:13px;color:var(--sub);margin:8px 0 0}
+.main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:16px;align-items:start}
+.me{background:var(--card);border-radius:18px;padding:20px}
+.me .rk{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(44px,8vw,64px);line-height:1;color:var(--red)}
+.me .rk small{font-size:18px;color:var(--ink);margin-left:4px}
+.me h2{font-size:22px;margin:4px 0 8px}
+.me p{margin:8px 0 0}
+.stars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:14px 0 0;font-size:14px}
+.stars dt{font-weight:700}
+.stars dd{margin:0;color:var(--gold);letter-spacing:2px}
+.stars dd span{color:var(--line)}
+.lucky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.lucky div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px}
+.lucky b{display:block;font-size:12px;color:var(--sub)}
+.th{margin-top:14px;display:grid;gap:8px}
+.th div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.th b{display:block;font-size:13px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:0}
+.sbtn{font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.share{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;margin-top:14px}
+ol.rank{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rank li{display:grid;grid-template-columns:2.4em 2em minmax(0,1fr);gap:8px;align-items:center;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer;border:2px solid transparent}
+.rank li.on{border-color:var(--red)}
+.rank li b{font-family:Archivo,sans-serif;font-size:18px}
+.rank li i{font-style:normal;font-size:20px;text-align:center}
+.rank li span small{display:block;color:var(--sub);font-size:12px;line-height:1.4}
+h2.sec{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 10px}
+.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.prof details{background:var(--card);border-radius:12px;padding:12px 16px;border-left:6px solid var(--c)}
+.prof summary{cursor:pointer;font-weight:900}
+.prof summary small{font-weight:700;color:var(--sub);margin-left:6px;font-size:12px}
+.prof dl{margin:8px 0 0;font-size:14px}
+.prof dt{font-weight:900;margin-top:8px}
+.prof dd{margin:2px 0 0}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.note{font-size:13px;color:var(--sub)}
+.more{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.more ul{margin:6px 0 0;padding-left:1.2em}
+.more a{font-weight:700}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:860px){.main,.prof{grid-template-columns:minmax(0,1fr)}.signs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){.signs{grid-template-columns:repeat(3,minmax(0,1fr))}.lucky{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <p class="crumb"><a href="/uranai/">占い</a> ／ 12星座占い</p>
+  <h1>12星座占い</h1>
+  <p class="lead">誕生日を選ぶか、星座を押してください。今日・明日・今週・今月の運勢ランキングと、恋愛・仕事・金運・人間関係、ラッキーカラーがわかります。</p>
+  <div class="inp">
+    <div><label for="bm">誕生日（月）</label><select id="bm"></select></div>
+    <div><label for="bd">（日）</label><select id="bd"></select></div>
+  </div>
+  <div class="signs" id="signs"></div>
+  <div class="tabs" id="tabs"></div>
+  <p class="period" id="period"></p>
+  <div class="main">
+    <div class="me" id="me" aria-live="polite"></div>
+    <div><h2 style="font-size:18px;margin:0 0 8px">12星座ランキング</h2><ol class="rank" id="rank"></ol><p class="note">星座を押すと、その星座の運勢が見られます。</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2 class="sec">12星座の性格と相性</h2>
+  <p class="note" style="margin:0">星座を押すと、性格・強み・気をつけたいこと・相性のいい星座が見られます。色は4つのエレメント（<span style="color:var(--fire)">火</span>・<span style="color:var(--earth)">地</span>・<span style="color:var(--air)">風</span>・<span style="color:var(--water)">水</span>）です。</p>
+  <div class="prof" id="prof"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2 class="sec">よくある質問</h2>
+  <div class="faq">
+    <details><summary>自分の星座はどうやって決まりますか？</summary><p>生まれた日に太陽がどの星座の位置にあったかで決まります（太陽星座）。境目の日（例：3月20日・21日ごろ）に生まれた人は、生まれた年によって星座が1日ずれることがあります。</p></details>
+    <details><summary>ランキングはどうやって決めていますか？</summary><p>日付（今週・今月はその週・月）をもとに、このサイトのルールで自動的に順位と文章を組み合わせています。同じ日なら、だれが見ても同じ結果です。文章はこのサイトで書いたオリジナルです。</p></details>
+    <details><summary>相性のいい星座は？</summary><p>12星座は火・地・風・水の4つのエレメントに分けられ、同じエレメントどうしや、火と風、地と水の組み合わせは気が合いやすいとされます。上の「12星座の性格と相性」で星座ごとに見られます。</p></details>
+    <details><summary>運勢が悪かったら？</summary><p>順位が低い日は「気をつけるポイントがわかる日」と考えてください。占いは楽しみの一つです。お金・健康・法律など大事なことは、占いの結果で決めないでください。</p></details>
+  </div>
+  <div class="more"><strong>ほかの占い</strong><ul>
+    <li><a href="/uranai/tarot/">無料タロット占い（1枚引き・3枚引き・Yes/No・2択）</a></li>
+    <li><a href="/uranai/kazu/">数秘術：生年月日で運命数と今年のテーマ</a></li>
+    <li><a href="/uranai/">今日のひとこと占い</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const EL={fire:["火","--fire"],earth:["地","--earth"],air:["風","--air"],water:["水","--water"]};
+// [名前, 記号, 開始月, 開始日, 終了月, 終了日, エレメント, 性格, 強み, 気をつけたい, AIの使い方]
+const Z=[
+["おひつじ座","♈",3,21,4,19,"fire","思い立ったらすぐ動く、まっすぐな行動派。新しいことの一番乗りが似合います。","決断が早い・場を引っぱる・あきらめずに挑戦できる","飽きっぽさや、勢いで言いすぎてしまうところ","思いつきをすぐAIに話して、たたき台を作ってもらうと勢いが形になります"],
+["おうし座","♉",4,20,5,20,"earth","落ち着いていて、自分のペースを大切にする人。五感で楽しむのが上手です。","粘り強い・信頼される・本物を見きわめる","変化を避けすぎて、チャンスを見送ってしまうところ","比べたい候補を表にしてもらうと、納得して選べます"],
+["ふたご座","♊",5,21,6,21,"air","好奇心が強く、話題が豊富な人。いくつものことを同時に楽しめます。","情報を集めるのが速い・会話上手・切りかえが早い","気が散りやすく、途中で放り出してしまうところ","気になったことをどんどん質問して、最後に3行でまとめてもらいましょう"],
+["かに座","♋",6,22,7,22,"water","身内を大切にする、やさしい人。相手の気持ちの変化によく気づきます。","面倒見がいい・共感力が高い・家を心地よくできる","気持ちをため込みやすく、傷つきやすいところ","伝えにくい気持ちを、やわらかい言い方に整えてもらうと楽になります"],
+["しし座","♌",7,23,8,22,"fire","明るく堂々としていて、その場をぱっと明るくする人。","表現力がある・人を楽しませる・面倒見がいい","プライドが高く、弱みを見せにくいところ","発表や企画の見せ方をAIに相談すると、魅力がもっと伝わります"],
+["おとめ座","♍",8,23,9,22,"earth","細かいところによく気づく、ていねいな人。役に立つことに喜びを感じます。","分析が得意・段取り上手・仕事がていねい","完ぺきを求めすぎて疲れてしまうところ","チェックリストや手順書づくりをAIに手伝ってもらうと、気持ちに余裕ができます"],
+["てんびん座","♎",9,23,10,23,"air","バランス感覚にすぐれた、おだやかな人。人と人をつなぐのが上手です。","気配り上手・センスがいい・公平に考えられる","人に合わせすぎて、自分の意見が言えなくなるところ","迷ったら、よい点・気になる点を並べてもらってから決めましょう"],
+["さそり座","♏",10,24,11,22,"water","ひとつのことを深く追いかける、情の深い人。","集中力がある・秘密を守れる・やりとげる力","こだわりが強く、白黒をつけたくなるところ","気になるテーマを深掘りする質問を、AIに続けて投げると楽しめます"],
+["いて座","♐",11,23,12,21,"fire","自由で前向きな冒険家。知らない世界に飛びこむのが好きです。","前向き・行動範囲が広い・学ぶのが好き","細かい約束を忘れがちなところ","旅行や学びの計画を、AIと一緒にざっくり立ててから動くとスムーズです"],
+["やぎ座","♑",12,22,1,19,"earth","目標に向かってこつこつ積み上げる、まじめな努力家。","計画性がある・責任感が強い・長く続けられる","がんばりすぎて、休むのが下手なところ","大きな目標を、週ごとの小さなステップに分けてもらうと進めやすくなります"],
+["みずがめ座","♒",1,20,2,18,"air","自分らしさを大切にする、発想ゆたかな人。新しい考え方を楽しめます。","独創的・ものごとを客観的に見られる・仲間を大切にする","理屈っぽく見られて、気持ちが伝わりにくいところ","新しいAIの機能やツールを試して、使い方を広げるのが向いています"],
+["うお座","♓",2,19,3,20,"water","想像力ゆたかで、人の痛みがわかるやさしい人。","思いやりがある・感受性が強い・創作が得意","流されやすく、断れないところ","頭の中のイメージを言葉にするのをAIに手伝ってもらうと、創作がはかどります"]
+];
+const GOOD={fire:["fire","air"],air:["air","fire"],earth:["earth","water"],water:["water","earth"]};
+const PER=[["today","今日"],["tomorrow","明日"],["week","今週"],["month","今月"]];
+const POOL={
+ all:[["流れに乗れる日。やりたかったことに手をつけると、思った以上に進みそう。","周りの助けも得られやすい好調な時期。遠慮せずに頼ってみて。","ひらめきがさえる時期。思いついたことはすぐメモを。","いいニュースが届きやすい時期。自分からも明るく発信して。","がんばってきたことに手ごたえを感じられそう。"],
+      ["いつものペースが心地いい時期。無理に予定を詰めこまないで。","小さな片づけから運が整う時期。机の上から始めてみて。","人の話をよく聞くと、いいヒントがもらえそう。","焦らず、ひとつずつ片づけていけば大丈夫。","気分転換の時間をつくると、流れが良くなりそう。"],
+      ["少しエネルギー不足の時期。早めに休んで整えて。","うっかりミスに注意。確認をひとつ増やして。","予定どおりに進まなくても、気にしすぎないで。","人と比べて落ちこみやすい時期。自分のペースで大丈夫。","今は準備の時期。次の好調に向けて整えておこう。"]],
+ love:[["素直な気持ちが伝わりやすい。会いたい人には連絡を。","笑顔が魅力になる時期。楽しい会話が深まりそう。","新しい出会いのきっかけがありそう。誘いには乗ってみて。"],
+       ["おだやかな関係が心地いい時期。小さな気づかいを。","相手の話をじっくり聞くと、距離が縮まりそう。","無理に進展させず、自然な流れにまかせて。"],
+       ["すれちがいに注意。思いこまずに確かめて。","言葉が強くなりやすい時期。ひと呼吸おいてから返事を。","自分を大事にすることを優先して大丈夫。"]],
+ work:[["実力を出しやすい時期。発表や提案に向いている。","集中力が高まる時期。むずかしい作業を片づけて。","チームワークがうまくいく。相談しながら進めよう。"],
+       ["ルーティンをていねいにこなすと評価につながりそう。","やることを3つに絞ると、進みが良くなる。","人に聞くと早く解決しそう。"],
+       ["確認不足に注意。見直しの時間をとって。","予定を詰めこみすぎないで。余白を残して。","気が散りやすい時期。通知を切って集中する時間を。"]],
+ money:[["気持ちよく使える時期。人へのプレゼントは喜ばれそう。","お得な情報に出会えそう。ただし必要なものだけ。","長く使えるものを選ぶと満足できそう。"],
+        ["支出を見直すのに向いた時期。使っていないサブスクを確認して。","予算を決めておくと安心して楽しめる。","小さな節約が気持ちよく続けられそう。"],
+        ["衝動買いに注意。一晩おいてから決めて。","つきあいの出費が増えそう。無理なら断ってOK。","よくわからない契約や申し込みは見送りが吉。"]],
+ people:[["人が集まってくる時期。声をかけてみて。","感謝を伝えると、関係がもっと良くなりそう。","頼りにされる場面がありそう。できる範囲で応えて。"],
+         ["聞き役にまわると、いい雰囲気になりそう。","久しぶりの人に連絡すると、うれしい返事がありそう。","ほどよい距離感が心地いい時期。"],
+         ["言葉の行き違いに注意。大事なことは確認を。","人に合わせすぎて疲れそう。ひとりの時間も大事に。","うわさ話には加わらないのが吉。"]]
+};
+const COLOR=["赤","オレンジ","黄色","ミントグリーン","深緑","水色","ネイビー","ラベンダー","ピンク","白","ベージュ","ブラウン","グレー","ゴールド","シルバー","ワインレッド"];
+const ITEM=["ハンカチ","手帳","温かい飲みもの","お気に入りのペン","観葉植物","ハンドクリーム","イヤホン","マグカップ","本","腕時計","ノート","キャンドル","付箋","エコバッグ","スニーカー","チョコレート","アロマ","カレンダー","メモアプリ","帽子"];
+const ACTION=["机の上を5分だけ片づける","いつもとちがう道を通る","気になっていた本を1ページ読む","だれかに「ありがとう」を伝える","10分早く寝る","水をこまめに飲む","やることを3つに絞って書く","好きな音楽を1曲聴く","外に出て空を見上げる","写真フォルダを少し整理する","使っていないアプリを1つ消す","明日の予定を先に確認する","気になる人に短いメッセージを送る","今日の出費をメモする","ストレッチを3分する","新しいメニューを1つ試す"];
+const AIASK=["今週の予定を表にまとめてもらう","気になっている言葉の意味を、例つきで教えてもらう","迷っていることの、よい点・気になる点を並べてもらう","返信に迷っているメッセージの言い回しを整えてもらう","冷蔵庫の残りものから献立を考えてもらう","今日やることの順番を決めてもらう","新しく始めたいことの、最初の一歩を聞いてみる","読んだ記事を3行に要約してもらう"];
+// 決まった乱数（同じ日・同じ星座なら同じ結果）
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let x=seed||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+const jst=d=>new Date(d.getTime()+(9*60+d.getTimezoneOffset())*60000);
+function periodKey(p){
+  const now=jst(new Date());const d=new Date(now);
+  if(p==="tomorrow")d.setDate(d.getDate()+1);
+  const f=x=>x.getFullYear()+"年"+(x.getMonth()+1)+"月"+x.getDate()+"日";
+  if(p==="week"){const m=new Date(now);m.setDate(m.getDate()-((m.getDay()+6)%7));const e=new Date(m);e.setDate(e.getDate()+6);return ["w"+m.getFullYear()+"-"+m.getMonth()+"-"+m.getDate(),f(m)+"（月）〜"+(e.getMonth()+1)+"月"+e.getDate()+"日（日）"]}
+  if(p==="month")return ["m"+now.getFullYear()+"-"+now.getMonth(),now.getFullYear()+"年"+(now.getMonth()+1)+"月"];
+  return ["d"+d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(),f(d)];
+}
+function ranking(key){const r=rng(hash("rank"+key));const a=[...Array(12).keys()];for(let i=11;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function reading(key,si,rank){
+  const r=rng(hash(key+"/"+si));const pick=a=>a[Math.floor(r()*a.length)];
+  const tier=rank<=3?0:rank<=9?1:2;
+  const base=tier===0?4:tier===1?3:2;
+  const st=k=>Math.max(1,Math.min(5,base+Math.floor(r()*3)-1));
+  const T={};for(const k of ["love","work","money","people"]){const s=st(k);T[k]={s,t:pick(POOL[k][s>=4?0:s===3?1:2])}}
+  return {all:pick(POOL.all[tier]),T,color:pick(COLOR),item:pick(ITEM),act:pick(ACTION),ai:pick(AIASK),star:Math.max(1,Math.min(5,6-Math.ceil(rank/2.4)))};
+}
+function signOf(m,d){for(let i=0;i<12;i++){const z=Z[i];if((m===z[2]&&d>=z[3])||(m===z[4]&&d<=z[5]))return i}return 0}
+let per="today",sel=0;
+try{const s=JSON.parse(localStorage.getItem("seiza")||"null");if(s&&Number.isInteger(s.m)&&Number.isInteger(s.d)&&s.m>=1&&s.m<=12&&s.d>=1&&s.d<=31){$("bm").dataset.v=s.m;$("bd").dataset.v=s.d;sel=signOf(s.m,s.d)}else if(s&&Number.isInteger(s.z)&&s.z>=0&&s.z<12)sel=s.z}catch(e){}
+for(let m=1;m<=12;m++){const o=document.createElement("option");o.value=m;o.textContent=m+"月";$("bm").appendChild(o)}
+for(let d=1;d<=31;d++){const o=document.createElement("option");o.value=d;o.textContent=d+"日";$("bd").appendChild(o)}
+const ph=document.createElement("option");ph.value="";ph.textContent="選ぶ";$("bm").prepend(ph.cloneNode(true));$("bd").prepend(ph);
+$("bm").value=$("bm").dataset.v||"";$("bd").value=$("bd").dataset.v||"";
+const save=o=>{try{localStorage.setItem("seiza",JSON.stringify(o))}catch(e){}};
+function onDate(){const m=+$("bm").value,d=+$("bd").value;if(m&&d){sel=signOf(m,d);save({m,d});render()}}
+$("bm").addEventListener("change",onDate);$("bd").addEventListener("change",onDate);
+const SG=$("signs");Z.forEach((z,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML="<b></b>";b.querySelector("b").textContent=z[1];b.appendChild(document.createTextNode(z[0]));b.addEventListener("click",()=>{sel=i;$("bm").value="";$("bd").value="";save({z:i});render()});SG.appendChild(b)});
+const TB=$("tabs");PER.forEach(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t+"の運勢";b.addEventListener("click",()=>{per=k;render()});TB.appendChild(b)});
+const starStr=n=>"★".repeat(n)+"<span>"+"★".repeat(5-n)+"</span>";
+function render(){
+  [...SG.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===sel));
+  [...TB.children].forEach((b,i)=>b.setAttribute("aria-pressed",PER[i][0]===per));
+  const [key,label]=periodKey(per);const pl=PER.find(p=>p[0]===per)[1];
+  $("period").textContent=pl+"："+label+"（日本時間）";
+  const order=ranking(key);const rankOf=i=>order.indexOf(i)+1;
+  const z=Z[sel],rk=rankOf(sel),R=reading(key,sel,rk);
+  const me=$("me");me.innerHTML="";
+  const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+  const rkd=h("div","rk",rk);rkd.appendChild(h("small",null,"位"));me.appendChild(rkd);
+  me.appendChild(h("h2",null,z[1]+" "+z[0]+"の"+pl+"の運勢"));
+  me.appendChild(h("p",null,R.all));
+  const dl=h("dl","stars");const addS=(n,s)=>{dl.appendChild(h("dt",null,n));const dd=h("dd");dd.innerHTML=starStr(s);dl.appendChild(dd)};
+  addS("総合",R.star);addS("恋愛",R.T.love.s);addS("仕事・勉強",R.T.work.s);addS("金運",R.T.money.s);addS("人間関係",R.T.people.s);me.appendChild(dl);
+  const th=h("div","th");[["love","恋愛"],["work","仕事・勉強"],["money","金運"],["people","人間関係"]].forEach(([k,n])=>{const d=h("div");d.appendChild(h("b",null,n));d.appendChild(document.createTextNode(R.T[k].t));th.appendChild(d)});me.appendChild(th);
+  const lk=h("div","lucky");[["ラッキーカラー",R.color],["ラッキーアイテム",R.item],["小さな行動",R.act]].forEach(([a,b])=>{const d=h("div");d.appendChild(h("b",null,a));d.appendChild(document.createTextNode(b));lk.appendChild(d)});me.appendChild(lk);
+  me.appendChild(h("p",null,"AIに頼んでみるなら："+R.ai));
+  const tpl=z[0]+"の"+pl+"の運勢で、総合"+rk+"位でした。ラッキーアクションは「"+R.act+"」です。\n占いは楽しみとして、"+pl+"を気持ちよく過ごすための小さな工夫を3つ、一緒に考えてください。まず私の予定を1つ質問してください。";
+  const pre=h("pre",null,tpl);me.appendChild(h("p",null,"AIに相談するなら（コピーして使えます）"));me.appendChild(pre);
+  const cb=h("button","sbtn","コピーする");cb.type="button";cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(tpl);cb.textContent="コピーしました"}catch(e){cb.textContent="コピーできませんでした"}setTimeout(()=>cb.textContent="コピーする",2000)});me.appendChild(cb);
+  const sx=h("a","share","Xでシェア");sx.target="_blank";sx.rel="noopener";sx.href="https://x.com/intent/post?text="+encodeURIComponent(pl+"の"+z[0]+"は"+rk+"位でした。ラッキーカラーは"+R.color+"。 #12星座占い")+"&url="+encodeURIComponent("https://tools.ozaken.blog/uranai/seiza/");me.appendChild(document.createElement("br"));me.appendChild(sx);
+  me.appendChild(h("p","note","※日付から自動で組み合わせた読みものです。楽しみとしてどうぞ。お金・健康・契約など大事なことは占いで決めないでください。"));
+  const ol=$("rank");ol.innerHTML="";
+  order.forEach((i,k)=>{const li=h("li",i===sel?"on":null);li.appendChild(h("b",null,k+1));li.appendChild(h("i",null,Z[i][1]));const sp=h("span",null,Z[i][0]);sp.appendChild(h("small",null,reading(key,i,k+1).all));li.appendChild(sp);li.addEventListener("click",()=>{sel=i;render();$("me").scrollIntoView({behavior:"smooth",block:"start"})});ol.appendChild(li)});
+}
+// 性格と相性
+const P=$("prof");
+Z.forEach((z,i)=>{const de=document.createElement("details");de.style.setProperty("--c","var("+EL[z[6]][1]+")");
+  de.innerHTML="<summary></summary><dl></dl>";const su=de.querySelector("summary");su.textContent=z[1]+" "+z[0];const sm=document.createElement("small");sm.textContent=z[2]+"/"+z[3]+"〜"+z[4]+"/"+z[5]+"・"+EL[z[6]][0]+"のエレメント";su.appendChild(sm);
+  const dl=de.querySelector("dl");const add=(a,b)=>{const dt=document.createElement("dt");dt.textContent=a;const dd=document.createElement("dd");dd.textContent=b;dl.appendChild(dt);dl.appendChild(dd)};
+  add("性格",z[7]);add("強み",z[8]);add("気をつけたいこと",z[9]);
+  const good=Z.filter((y,j)=>j!==i&&GOOD[z[6]].includes(y[6])).map(y=>y[0]);
+  add("相性のいい星座",good.join("・")+"（"+(GOOD[z[6]].map(e=>EL[e][0]).join("と"))+"のエレメント）");
+  add("AIの使い方のヒント",z[10]);
+  P.appendChild(de)});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>誕生日で相性占い｜2人の生年月日で、星座と数秘術から相性を見る（恋人・友達・仕事仲間）</title>
+<meta name="description" content="2人の誕生日を入れるだけの無料相性占い。星座のエレメント（火・地・風・水）と数秘術の運命数から、相性の点数・2人の良いところ・すれちがいやすいポイント・うまくいくコツがわかります。恋人・友達・家族・仕事仲間に。">
+<link rel="canonical" href="https://tools.ozaken.blog/uranai/aisho/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="誕生日で相性占い｜星座と数秘術で2人の相性">
+<meta property="og:description" content="2人の誕生日だけで、相性の点数・良いところ・すれちがいポイント・うまくいくコツ。恋人・友達・仕事仲間に。">
+<meta property="og:url" content="https://tools.ozaken.blog/uranai/aisho/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/aisho.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/aisho.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"相性はどうやって出していますか？","acceptedAnswer":{"@type":"Answer","text":"2人の誕生日から、星座の4つのエレメント（火・地・風・水）の組み合わせと、数秘術の運命数の組み合わせを見て、このサイトのルールで点数と文章を組み合わせています。"}},
+{"@type":"Question","name":"生まれた年がわからなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えます。年がわからない場合は星座の相性だけで見ます。年もわかると、数秘術の相性も加わります。"}},
+{"@type":"Question","name":"相性が低かったらどうすればいい？","acceptedAnswer":{"@type":"Answer","text":"点数が低いのは「ちがいが大きい」ということで、悪い関係という意味ではありません。結果の「うまくいくコツ」を参考に、おたがいのちがいを楽しんでください。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+.crumb{font-size:13px;color:var(--sub);margin:0 0 8px}
+.crumb a{font-weight:700}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:42em}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.person{background:var(--card);border-radius:14px;padding:14px 16px}
+.person h2{font-size:16px;margin:0 0 6px}
+.person input{font:inherit;font-size:16px;min-height:44px;width:100%;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.row label{font-size:12px;font-weight:700;color:var(--sub);display:block}
+.row select{font:inherit;font-size:16px;min-height:44px;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:2px}
+input:focus,select:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.go{font:inherit;font-weight:900;font-size:16px;min-height:48px;padding:8px 26px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer;margin-top:14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.err{color:var(--red);font-weight:700;font-size:14px;margin:8px 0 0}
+#res{margin-top:24px}
+.hero{background:var(--card);border-radius:18px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.score{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(56px,10vw,88px);line-height:1;color:var(--red);text-align:center}
+.score small{font-size:20px;color:var(--ink)}
+.hero h2{font-size:clamp(20px,3vw,26px);margin:0 0 4px;line-height:1.35}
+.hero p{margin:4px 0 0}
+.calc{font-size:13px;color:var(--sub)}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--red);border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.box{background:var(--card);border-radius:14px;padding:14px 16px}
+.box h3{font-size:15px;margin:0 0 6px}
+.box ul{margin:0;padding-left:1.2em;font-size:14px}
+.box p{margin:0;font-size:14px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:8px 0 0}
+.sbtn{font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.share{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;margin-top:14px}
+h2.sec{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{border:1px solid var(--line);padding:8px;text-align:center}
+th{background:var(--card)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.note{font-size:13px;color:var(--sub)}
+.more{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.more ul{margin:6px 0 0;padding-left:1.2em}
+.more a{font-weight:700}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:760px){.people,.grid{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);text-align:center}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <p class="crumb"><a href="/uranai/">占い</a> ／ 相性占い</p>
+  <h1>誕生日で相性占い</h1>
+  <p class="lead">2人の誕生日を選んで「相性を見る」を押してください。星座のエレメントと数秘術から、相性の点数・2人の良いところ・すれちがいやすいポイント・うまくいくコツがわかります。生まれた年がわからなくても大丈夫です。</p>
+  <div class="people">
+    <div class="person"><h2>あなた</h2><input id="n1" maxlength="10" placeholder="呼び名（なくてもOK）" aria-label="あなたの呼び名">
+      <div class="row"><div><label for="y1">年（わからなければ空欄）</label><select id="y1"></select></div><div><label for="m1">月</label><select id="m1"></select></div><div><label for="d1">日</label><select id="d1"></select></div></div></div>
+    <div class="person"><h2>相手</h2><input id="n2" maxlength="10" placeholder="呼び名（なくてもOK）" aria-label="相手の呼び名">
+      <div class="row"><div><label for="y2">年（わからなければ空欄）</label><select id="y2"></select></div><div><label for="m2">月</label><select id="m2"></select></div><div><label for="d2">日</label><select id="d2"></select></div></div></div>
+  </div>
+  <p style="margin:14px 0 0;font-weight:700;font-size:14px">2人の関係</p>
+  <div class="chips" id="rel" style="margin-top:6px"></div>
+  <button class="go" id="go" type="button">相性を見る</button>
+  <p class="err" id="err" hidden></p>
+  <div id="res" hidden aria-live="polite"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2 class="sec">エレメントの相性表</h2>
+  <p class="note" style="margin:0">12星座は4つのエレメントに分かれます。火：おひつじ・しし・いて／地：おうし・おとめ・やぎ／風：ふたご・てんびん・みずがめ／水：かに・さそり・うお</p>
+  <table><thead><tr><th></th><th>火</th><th>地</th><th>風</th><th>水</th></tr></thead><tbody id="tbl"></tbody></table>
+  <p class="note">◎ とても合いやすい　○ 合いやすい　△ ちがいを楽しむ組み合わせ</p>
+  <h2 class="sec" style="margin-top:28px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>相性はどうやって出していますか？</summary><p>星座のエレメントの組み合わせと、数秘術の運命数の組み合わせを見て、このサイトのルールで点数と文章を組み合わせています。文章はこのサイトで書いたオリジナルです。</p></details>
+    <details><summary>生まれた年がわからなくても使えますか？</summary><p>使えます。年が空欄のときは星座の相性だけで見ます。2人とも年がわかると、数秘術の相性も加わります。</p></details>
+    <details><summary>相性が低かったら？</summary><p>点数が低いのは「ちがいが大きい」ということで、悪い関係という意味ではありません。ちがう2人だからこそ補いあえることもあります。結婚・契約など大事なことは、占いの結果で決めないでください。</p></details>
+  </div>
+  <div class="more"><strong>ほかの占い</strong><ul>
+    <li><a href="/uranai/seiza/">12星座占い：今日・今週・今月の運勢ランキング</a></li>
+    <li><a href="/uranai/kazu/">数秘術：運命数と今年のテーマ</a></li>
+    <li><a href="/uranai/tarot/">無料タロット占い</a></li>
+    <li><a href="/uranai/">今日のひとこと占い</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const Z=[["おひつじ座",3,21,4,19,"f"],["おうし座",4,20,5,20,"e"],["ふたご座",5,21,6,21,"a"],["かに座",6,22,7,22,"w"],["しし座",7,23,8,22,"f"],["おとめ座",8,23,9,22,"e"],["てんびん座",9,23,10,23,"a"],["さそり座",10,24,11,22,"w"],["いて座",11,23,12,21,"f"],["やぎ座",12,22,1,19,"e"],["みずがめ座",1,20,2,18,"a"],["うお座",2,19,3,20,"w"]];
+const EN={f:"火",e:"地",a:"風",w:"水"};
+const ED={f:"情熱的でまっすぐ",e:"堅実でマイペース",a:"軽やかで社交的",w:"気持ちを大切にする"};
+// エレメントの組み合わせ: [点, 見出し, 良いところ, すれちがい, コツ]
+const EP={
+"ff":[88,"勢いが合う、元気なふたり","やりたいことにすぐ一緒に動ける。盛り上がるのが早い。","どちらも引かないので、ぶつかると長引きやすい。","先にゆずった方の勝ち、くらいの気持ちで。"],
+"ee":[86,"安心感のある、落ち着いたふたり","ペースや価値観が似ていて、一緒にいて楽。約束を大切にできる。","変化が少なく、マンネリになりやすい。","たまに新しい場所やお店を一緒に試してみて。"],
+"aa":[87,"話が尽きない、軽やかなふたり","会話が楽しく、おたがいの自由を尊重できる。","気持ちの深い話を後回しにしやすい。","ときどき「最近どう？」と本音を聞く時間を。"],
+"ww":[89,"気持ちが通じあう、やさしいふたり","言わなくてもわかりあえる。思いやりにあふれる。","落ちこむときは一緒に沈みやすい。","気分が下がったら、外に出て体を動かすのがおすすめ。"],
+"af":[84,"風が火をあおる、刺激しあうふたり","アイデア（風）と行動力（火）で、楽しいことがどんどん形になる。","テンションの差が出ると、どちらかが置いていかれやすい。","予定は2人で決める。どちらかが走りすぎないように。"],
+"ew":[83,"土と水がうるおう、支えあうふたり","安定（地）とやさしさ（水）で、おだやかな関係を育てやすい。","気持ちを言葉にするのが少なくなりがち。","ありがとう・うれしいを、こまめに言葉で伝えて。"],
+"ef":[64,"ペースのちがいを楽しむふたり","行動派（火）と慎重派（地）で、勢いとブレーキのバランスがとれる。","スピード感がちがい、相手をせかしたり、もどかしく感じたりしやすい。","大事なことは、決める期限を2人で先に決めておくと楽。"],
+"fw":[60,"情熱とやさしさのふたり","まっすぐさ（火）と思いやり（水）で、心が動く関係に。","言い方の強さに、相手が傷つきやすい。","言いたいことは、ひと呼吸おいてからやわらかく。"],
+"ae":[62,"自由と堅実のふたり","発想（風）と実行力（地）で、計画を現実にできる。","「なんとかなる」と「ちゃんと決めたい」でずれやすい。","予定やお金のことは、メモで共有しておくと安心。"],
+"aw":[63,"頭と心のふたり","客観的（風）と共感的（水）で、おたがいに足りないものを持っている。","理屈と気持ちで話がかみ合わないことも。","相手が話してきたら、まず「そうなんだ」と受けとめてから。"]
+};
+// 数秘の組み合わせ（1〜9に直して）
+const NM={1:"リーダー",2:"調整役",3:"表現者",4:"職人",5:"自由人",6:"世話役",7:"探究者",8:"実行者",9:"理解者"};
+const NG={"1-5":1,"1-3":1,"2-6":1,"2-8":1,"2-4":1,"3-5":1,"3-6":1,"3-9":1,"4-8":1,"4-6":1,"4-7":1,"5-7":1,"6-9":1,"7-9":1,"1-9":1,"8-1":1,"6-8":1};
+function numScore(a,b){if(a===b)return [80,"同じ数どうしで、考え方がよく似ている"];const k=[Math.min(a,b),Math.max(a,b)].join("-");const k2=[Math.max(a,b),Math.min(a,b)].join("-");if(NG[k]||NG[k2])return [88,"おたがいの数が補いあう組み合わせ"];if(Math.abs(a-b)===1)return [72,"となりあう数で、ちがいが刺激になる"];return [66,"タイプがちがうぶん、学びあえる組み合わせ"]}
+const REL=[["love","恋人・気になる人"],["friend","友達"],["family","家族"],["work","仕事仲間"]];
+const RT={love:"デートの計画や、気持ちの伝え方",friend:"遊びの計画や、連絡のペース",family:"家のことの分担や、話し合い",work:"役割分担や、進め方の決め方"};
+const red=n=>{while(n>9){if(n===11||n===22||n===33)return n;n=String(n).split("").reduce((a,c)=>a+ +c,0)}return n};
+const base=n=>({11:2,22:4,33:6}[n]||n);
+const lp=(y,m,d)=>red(String(y+""+m+d).split("").reduce((a,c)=>a+ +c,0));
+const signOf=(m,d)=>{for(let i=0;i<12;i++){const z=Z[i];if((m===z[1]&&d>=z[2])||(m===z[3]&&d<=z[4]))return i}return 0};
+const opt=(s,v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;s.appendChild(o)};
+const CY=new Date().getFullYear();
+for(const i of [1,2]){opt($("y"+i),"","—");for(let y=CY;y>=1930;y--)opt($("y"+i),y,y);opt($("m"+i),"","選ぶ");for(let m=1;m<=12;m++)opt($("m"+i),m,m+"月");opt($("d"+i),"","選ぶ");for(let d=1;d<=31;d++)opt($("d"+i),d,d+"日")}
+let rel="love";const RC=$("rel");REL.forEach(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",()=>{rel=k;[...RC.children].forEach((x,i)=>x.setAttribute("aria-pressed",REL[i][0]===rel))});RC.appendChild(b)});
+try{const s=JSON.parse(localStorage.getItem("aisho")||"null");if(s){["y1","m1","d1","n1"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});if(REL.some(r=>r[0]===s.rel))rel=s.rel}}catch(e){}
+[...RC.children].forEach((x,i)=>x.setAttribute("aria-pressed",REL[i][0]===rel));
+const ek=(a,b)=>{const o="faew";return [a,b].sort((x,y)=>o.indexOf(x)-o.indexOf(y)).join("")};
+const EKEY=k=>EP[k]?k:EP[k.split("").reverse().join("")]?k.split("").reverse().join(""):null;
+// 表
+const mark=s=>s>=86?"◎":s>=80?"○":"△";
+"feaw".split("").forEach(r=>{const tr=document.createElement("tr");const th=document.createElement("th");th.textContent=EN[r];tr.appendChild(th);"feaw".split("").forEach(c=>{const td=document.createElement("td");td.textContent=mark(EP[EKEY(r+c)][0]);tr.appendChild(td)});$("tbl").appendChild(tr)});
+// ※表は火・地・風・水の順
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function valid(y,m,d){return new Date(y||2000,m-1,d).getMonth()===m-1}
+function run(){
+  const g=i=>[+$("y"+i).value,+$("m"+i).value,+$("d"+i).value,$("n"+i).value.trim()];
+  const [y1,m1,d1,n1]=g(1),[y2,m2,d2,n2]=g(2);const er=$("err");
+  if(!m1||!d1||!m2||!d2){er.textContent="2人とも、月と日を選んでください。";er.hidden=false;return}
+  if(!valid(y1,m1,d1)||!valid(y2,m2,d2)){er.textContent="ありえない日付があります。もう一度確かめてください。";er.hidden=false;return}
+  er.hidden=true;
+  try{localStorage.setItem("aisho",JSON.stringify({y1:$("y1").value,m1:$("m1").value,d1:$("d1").value,n1,rel}))}catch(e){}
+  const A=n1||"あなた",B=n2||"相手";
+  const s1=signOf(m1,d1),s2=signOf(m2,d2);const e1=Z[s1][5],e2=Z[s2][5];
+  const E=EP[EKEY(ek(e1,e2))];
+  let sc=E[0];if(s1===s2)sc=Math.min(95,sc+3);
+  let N=null;if(y1&&y2){const a=lp(y1,m1,d1),b=lp(y2,m2,d2);N={a,b,s:numScore(base(a),base(b))};sc=Math.round(E[0]*0.6+N.s[0]*0.4)}
+  const love=Math.min(98,sc+(e1===e2?4:"wf".includes(e1)&&"wf".includes(e2)?3:0)),talk=Math.min(98,sc+(e1==="a"||e2==="a"?5:-2)),pace=Math.min(98,sc+(e1===e2||ek(e1,e2)==="ew"?6:-6)),trust=Math.min(98,sc+(e1==="e"||e2==="e"?5:0));
+  const R=$("res");R.innerHTML="";R.hidden=false;
+  const hero=h("div","hero");const s=h("div","score",sc);s.appendChild(h("small",null,"点"));hero.appendChild(s);const hb=h("div");
+  hb.appendChild(h("p","calc",A+"（"+Z[s1][0]+"・"+EN[e1]+"）× "+B+"（"+Z[s2][0]+"・"+EN[e2]+"）"));
+  hb.appendChild(h("h2",null,E[1]));
+  hb.appendChild(h("p",null,A+"は"+ED[e1]+"タイプ、"+B+"は"+ED[e2]+"タイプ。"+(s1===s2?"同じ星座どうしなので、感覚がとても近いふたりです。":"")));
+  if(N)hb.appendChild(h("p","calc","数秘術：運命数 "+N.a+"（"+NM[base(N.a)]+"）× "+N.b+"（"+NM[base(N.b)]+"）… "+N.s[1]));
+  else hb.appendChild(h("p","calc","※2人とも生まれた年を入れると、数秘術の相性も加わります。"));
+  hero.appendChild(hb);R.appendChild(hero);
+  const bars=h("div","bars");[["気持ち",love],["会話",talk],["生活ペース",pace],["信頼",trust]].forEach(([t,v])=>{const b=h("div","bar");b.appendChild(h("span",null,t));const i=h("i");const bb=h("b");bb.style.width=v+"%";i.appendChild(bb);b.appendChild(i);b.appendChild(h("span",null,v));bars.appendChild(b)});R.appendChild(bars);
+  const gr=h("div","grid");const bx=(t,c)=>{const b=h("div","box");b.appendChild(h("h3",null,t));if(Array.isArray(c)){const u=h("ul");c.forEach(x=>u.appendChild(h("li",null,x)));b.appendChild(u)}else b.appendChild(h("p",null,c));gr.appendChild(b)};
+  bx("2人の良いところ",E[2]);bx("すれちがいやすいポイント",E[3]);
+  const tips=[E[4]];if(N){const a=base(N.a),b=base(N.b);tips.push(A+"は「"+NM[a]+"」、"+B+"は「"+NM[b]+"」タイプ。"+(a===b?"似たもの同士なので、役割をあえて分けるとうまくいきます。":"得意なことがちがうので、役割を分けると力を発揮できます。"))}
+  tips.push(RT[rel]+"は、話し合ってから決めると気持ちよく進められます。");
+  bx("うまくいくコツ",tips);
+  bx(REL.find(r=>r[0]===rel)[1]+"として",({love:"一緒に過ごす時間の「楽しかったこと」を言葉にして伝えあうと、関係がもっと深まります。",friend:"会う頻度や連絡のペースは、ちがっていて当たり前。無理に合わせなくて大丈夫。",family:"毎日のことほど、言わなくてもわかるはず、になりがち。ちょっとした感謝を声に出して。",work:"進め方のちがいは、得意を分けるチャンス。最初に役割と期限を決めておくとスムーズです。"})[rel]);
+  R.appendChild(gr);
+  const tpl=A+"（"+Z[s1][0]+"）と"+B+"（"+Z[s2][0]+"）は"+REL.find(r=>r[0]===rel)[1]+"の関係です。相性占いでは「"+E[1]+"」、すれちがいやすいのは「"+E[3].replace(/。$/,"")+"」と出ました。\n占いは楽しみとして、"+RT[rel]+"について、2人が気持ちよく過ごせる工夫を3つ一緒に考えてください。まず、いま気になっていることを1つ質問してください。";
+  const pb=h("div","box");pb.style.marginTop="14px";pb.appendChild(h("h3",null,"AIに相談するなら（コピーして使えます）"));const pre=h("pre",null,tpl);pb.appendChild(pre);
+  const cb=h("button","sbtn","コピーする");cb.type="button";cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(tpl);cb.textContent="コピーしました"}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent="選択しました。コピーしてください"}setTimeout(()=>cb.textContent="コピーする",2500)});pb.appendChild(cb);R.appendChild(pb);
+  const sx=h("a","share","Xでシェア");sx.target="_blank";sx.rel="noopener";sx.href="https://x.com/intent/post?text="+encodeURIComponent(Z[s1][0]+"と"+Z[s2][0]+"の相性は"+sc+"点「"+E[1]+"」でした。 #相性占い")+"&url="+encodeURIComponent("https://tools.ozaken.blog/uranai/aisho/");R.appendChild(sx);
+  R.appendChild(h("p","note","※星座と数秘術の考え方をもとに、このサイトのルールで組み合わせたオリジナルの読みものです。楽しみとしてどうぞ。結婚・契約・お金など大事なことは占いで決めないでください。入力した内容は送信されません（あなたの誕生日だけ、この端末に保存されます）。"));
+  R.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("go").addEventListener("click",run);
+}
+</script>
+</body>
+</html>

@@ -89,6 +89,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 .foot{display:flex;flex-wrap:wrap;gap:8px 20px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.c .in{transition:none}}
+.umenu{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.umenu a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px;text-decoration:none}.umenu a:hover{border-color:currentColor}
 </style>
 </head>
 <body>
@@ -98,6 +99,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
   <p class="date" id="today"></p>
   <h1>今日のひとこと占い</h1>
   <p class="lead">気になるカードを1枚選んでください。今日のひとことと、小さな行動、今日AIに頼んでみるとよさそうなことがわかります。</p>
+  <nav class="umenu" aria-label="占いメニュー"><a href="/uranai/tarot/">タロット占い</a><a href="/uranai/seiza/">12星座占い</a><a href="/uranai/kazu/">数秘術</a><a href="/uranai/aisho/">相性占い</a></nav>
   <div class="deck" id="deck"></div>
   <p class="hint" id="hint">直感で、1枚どうぞ。</p>
 </div></section>
@@ -134,6 +136,12 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
     <details><summary>結果はどうやって決まりますか？</summary><p>日付ごとに24枚のカードから3枚が並び、選んだ位置のカードが出ます。気分転換として楽しむための占いで、何かを当てたり決めたりするものではありません。</p></details>
     <details><summary>「AIに頼んでみること」はどのAIで使えますか？</summary><p>ChatGPT・Gemini・Claudeなど、どのチャット型AIでも使えます。無料プランで大丈夫です。名前や住所などの個人情報は入れないようにしてください。</p></details>
   </div>
+  <div class="more"><strong>ほかの占い</strong><ul>
+    <li><a href="/uranai/tarot/">無料タロット占い（1枚引き・3枚引き・Yes/No・2択）</a></li>
+    <li><a href="/uranai/seiza/">12星座占い：今日・今週・今月の運勢ランキング</a></li>
+    <li><a href="/uranai/kazu/">数秘術：運命数と今年のテーマ</a></li>
+    <li><a href="/uranai/aisho/">誕生日で相性占い</a></li>
+  </ul></div>
   <div class="more"><strong>ほかの診断もどうぞ</strong><ul>
     <li><a href="/ai-type/">AIの使い方16タイプ診断</a></li>
     <li><a href="/ai-erabi/">AI選び診断：自分に合うAIはどれ？</a></li>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>無料タロット占い｜恋愛・仕事・金運・人間関係を1枚引き・3枚引き・Yes/No・2択で</title>
+<meta name="description" content="登録なしで使える無料タロット占い。大アルカナ22枚の正位置・逆位置で、総合・恋愛・仕事・金運・人間関係を占えます。1枚引き、過去・現在・未来の3枚引き、Yes/No、AとBの2択に対応。22枚の意味一覧と、結果をもとにAIへ相談する頼み方つき。">
+<link rel="canonical" href="https://tools.ozaken.blog/uranai/tarot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="無料タロット占い｜1枚引き・3枚引き・Yes/No・2択">
+<meta property="og:description" content="大アルカナ22枚の正位置・逆位置で、恋愛・仕事・金運・人間関係を占う無料タロット。22枚の意味一覧つき。">
+<meta property="og:url" content="https://tools.ozaken.blog/uranai/tarot/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/tarot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/tarot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"このタロット占いでは何枚のカードを使いますか？","acceptedAnswer":{"@type":"Answer","text":"タロットの大アルカナ22枚を使います。カードを引くたびに正位置か逆位置かも決まり、テーマ（総合・恋愛・仕事・金運・人間関係）ごとの読み方が出ます。"}},
+{"@type":"Question","name":"正位置と逆位置のちがいは？","acceptedAnswer":{"@type":"Answer","text":"カードがまっすぐ出たのが正位置、上下さかさまに出たのが逆位置です。逆位置は「悪い意味」というより、そのカードの力が強すぎたり足りなかったりする状態として読むことが多く、ここでも気をつけたいことや整え方として書いています。"}},
+{"@type":"Question","name":"同じ質問を何度も占ってもいいですか？","acceptedAnswer":{"@type":"Answer","text":"何度でも引けますが、同じ質問は1日1回にしておくと、結果を落ち着いて受け取りやすくなります。占いは楽しみの一つとして使い、お金・健康・法律など大事なことは、結果だけで決めないでください。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--navy:light-dark(#1d2440,#2a3358);--gold:light-dark(#b88a1e,#e7c25a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+.crumb{font-size:13px;color:var(--sub);margin:0 0 8px}
+.crumb a{font-weight:700}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:42em}
+.set{margin-top:18px}
+.set h2{font-size:16px;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button small{display:block;font-size:11px;font-weight:400;color:var(--sub);line-height:1.3}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed="true"] small{color:var(--bg);opacity:.8}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.ab input,.q input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.q{margin-top:10px}
+input:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:52px;padding:10px 28px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:15px;min-height:46px}
+.btn.x{background:var(--ink);color:var(--bg);font-size:15px;min-height:46px}
+.go{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.table{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 6px;min-height:150px}
+.back{width:84px;height:136px;border-radius:10px;border:3px solid var(--gold);background:var(--navy);background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(231,194,90,.18) 8px 10px),repeating-linear-gradient(-45deg,transparent 0 8px,rgba(231,194,90,.18) 8px 10px);cursor:pointer;transition:transform .15s}
+.back:hover{transform:translateY(-6px)}
+.back:disabled{opacity:.25;cursor:default;transform:none}
+.pick{text-align:center;font-weight:700;color:var(--sub);font-size:14px;margin:0}
+#res{border-top:10px solid var(--ink)}
+.spread{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.slot{background:var(--card);border-radius:16px;padding:18px}
+.slot .pos{font-size:13px;font-weight:900;color:var(--red);margin:0 0 10px}
+.cardrow{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.face{width:92px;height:148px;border-radius:10px;border:3px solid var(--gold);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px}
+.face b{font-family:Archivo,serif;font-weight:800;font-size:22px;color:var(--gold)}
+.face span{font-weight:900;font-size:15px;line-height:1.3;margin-top:6px}
+.face i{font-style:normal;font-size:28px;margin-top:6px;color:var(--gold)}
+.face.rev i{transform:rotate(180deg)}
+.slot h3{font-size:20px;margin:0}
+.ud{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;margin:4px 0 6px;background:var(--ink);color:var(--bg)}
+.ud.r{background:var(--soft);color:var(--red)}
+.kw{font-size:13px;color:var(--sub);margin:0}
+.slot p.msg{margin:10px 0 0;font-size:16px}
+.yn{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(28px,5vw,40px);margin:6px 0 0}
+.sum{background:var(--soft);border-radius:16px;padding:18px 20px;margin-top:16px}
+.sum strong{display:block;font-size:17px;margin-bottom:4px}
+.sum p{margin:6px 0 0}
+.out2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:16px}
+.box{background:var(--card);border-radius:16px;padding:18px}
+.box h3{font-size:16px;margin:0 0 8px}
+.box ul{margin:0;padding-left:1.2em}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:0}
+.sbtn{font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.note{font-size:13px;color:var(--sub)}
+h2.sec{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 10px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.list details{background:var(--card);border-radius:12px;padding:12px 16px}
+.list summary{cursor:pointer;font-weight:900}
+.list summary small{font-weight:700;color:var(--sub);margin-left:6px;font-size:12px}
+.list dl{margin:8px 0 0;font-size:14px}
+.list dt{font-weight:900;margin-top:8px}
+.list dd{margin:2px 0 0}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.more{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.more ul{margin:6px 0 0;padding-left:1.2em}
+.more a{font-weight:700}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:760px){.out2,.list{grid-template-columns:minmax(0,1fr)}.back{width:64px;height:104px}}
+@media(max-width:380px){.ab{grid-template-columns:minmax(0,1fr)}.cardrow{grid-template-columns:76px minmax(0,1fr)}.face{width:76px;height:124px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <p class="crumb"><a href="/uranai/">占い</a> ／ タロット</p>
+  <h1>無料タロット占い</h1>
+  <p class="lead">大アルカナ22枚の正位置・逆位置で占います。テーマと引き方を選んで、伏せたカードから直感で選んでください。登録なし・何度でも使えます。</p>
+
+  <div class="set">
+    <h2>1. 何について占う？</h2>
+    <div class="chips" id="themes"></div>
+    <h2>2. 引き方</h2>
+    <div class="chips" id="spreads"></div>
+    <div class="ab" id="abIn" hidden><input id="aIn" maxlength="30" placeholder="Aの選択肢（例：今の会社に残る）" aria-label="Aの選択肢"><input id="bIn" maxlength="30" placeholder="Bの選択肢（例：転職する）" aria-label="Bの選択肢"></div>
+    <div class="q" id="qIn" hidden><input id="qText" maxlength="40" placeholder="質問（例：今週中に連絡してもいい？）" aria-label="Yes/Noで答えられる質問"></div>
+    <div class="go"><button class="btn" id="shuffle" type="button">カードを混ぜる</button><span class="note" id="hint">心の中で質問を思い浮かべてから押してください。</span></div>
+  </div>
+  <div id="tableWrap" hidden>
+    <div class="table" id="table"></div>
+    <p class="pick" id="pickMsg"></p>
+  </div>
+</div></section>
+
+<section class="band" id="res" hidden aria-live="polite"><div class="wrap">
+  <p class="note" id="rTitle" style="margin:0 0 10px;font-weight:700"></p>
+  <div class="spread" id="spread"></div>
+  <div class="sum" id="sum"></div>
+  <div class="out2">
+    <div class="box"><h3>今日の小さな行動</h3><ul id="acts"></ul></div>
+    <div class="box"><h3>AIに相談するなら</h3><pre id="tpl"></pre><button class="sbtn" id="cp" type="button">コピーする</button></div>
+  </div>
+  <div class="go"><a class="btn x" id="sx" target="_blank" rel="noopener">結果をXでシェア</a><button class="btn ghost" id="again" type="button">もう一度引く</button></div>
+  <p class="note">占いは楽しみの一つとして使ってください。お金・健康・法律・契約など大事なことは、この結果だけで決めないでください。</p>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2 class="sec">大アルカナ22枚の意味一覧</h2>
+  <p class="note" style="margin:0">カード名を押すと、正位置・逆位置のキーワードと、テーマ別の読み方が見られます。</p>
+  <div class="list" id="list"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2 class="sec">引き方のちがい</h2>
+  <div class="faq">
+    <details open><summary>1枚引き（ワンオラクル）</summary><p>1枚だけ引いて、今日のメッセージとして読みます。迷ったらこれ。毎朝の習慣にしやすい引き方です。</p></details>
+    <details><summary>3枚引き（過去・現在・未来）</summary><p>3枚を左から「過去」「現在」「近い未来」として読みます。今の状況がどこから来て、どこへ向かいそうかの流れを見るのに向いています。</p></details>
+    <details><summary>Yes/No</summary><p>「〜していい？」のように、はい・いいえで答えられる質問を1枚で占います。正位置ならYes寄り、逆位置ならNo寄りを基本に、カードの性質も合わせて読みます。</p></details>
+    <details><summary>2択（AとBどっち？）</summary><p>AとBに1枚ずつカードを引いて、それぞれを選んだ場合の流れを比べます。どちらが正しいかではなく、それぞれで気をつけることを知るための引き方です。</p></details>
+  </div>
+  <h2 class="sec" style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>このタロット占いでは何枚のカードを使いますか？</summary><p>大アルカナ22枚を使います。カードを引くたびに正位置か逆位置かも決まり、テーマ（総合・恋愛・仕事・金運・人間関係）ごとの読み方が出ます。</p></details>
+    <details><summary>正位置と逆位置のちがいは？</summary><p>まっすぐ出たのが正位置、さかさまに出たのが逆位置です。逆位置は「悪い意味」というより、カードの力が強すぎたり足りなかったりする状態として読むことが多く、ここでも気をつけたいことや整え方として書いています。</p></details>
+    <details><summary>同じ質問を何度も占ってもいいですか？</summary><p>何度でも引けますが、同じ質問は1日1回にしておくと、結果を落ち着いて受け取りやすくなります。</p></details>
+    <details><summary>カードはどうやって選ばれていますか？</summary><p>「カードを混ぜる」を押すたびに、ブラウザの乱数で22枚を並べかえ、正位置・逆位置も決めています。選んだ内容や質問はどこにも送っていません。</p></details>
+  </div>
+  <p class="note">読み方の文章は、このサイトで書いたオリジナルです。占いは楽しみの一つとして使ってください。</p>
+  <div class="more"><strong>ほかの占い・診断</strong><ul>
+    <li><a href="/uranai/seiza/">12星座占い：今日・今週・今月の運勢ランキング</a></li>
+    <li><a href="/uranai/kazu/">数秘術：運命数と今年のテーマ</a></li>
+    <li><a href="/uranai/aisho/">誕生日で相性占い</a></li>
+    <li><a href="/uranai/">今日のひとこと占い</a></li>
+    <li><a href="/doubutsu/">あなたを動物に例えると？</a></li>
+    <li><a href="/ai-type/">AIの使い方16タイプ診断</a></li>
+    <li><a href="https://ozaken.blog/?p=575">ブログ：日記・1日の振り返りをAIと一緒にする方法</a></li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+// [名前, 記号, 正キーワード, 逆キーワード, [総合正,総合逆,恋愛正,恋愛逆,仕事正,仕事逆,金運正,金運逆,対人正,対人逆], Yes寄りか]
+const C=[
+["愚者","☁","自由・はじまり・好奇心","無計画・迷い・落ち着かない",["新しいことを始めるのにいい流れ。完ぺきな準備より、まず一歩を。","勢いだけで動くと空回りしそう。行き先を一度だけ決めてから動こう。","肩の力を抜いた自然体が魅力になる日。気軽な誘いが吉。","その場の気分で約束しすぎないで。返事は少し落ち着いてから。","新しいやり方を試すチャンス。小さく試して様子を見て。","段取りが抜けやすい日。やることを3つ書き出してから動こう。","経験にお金を使うと満足度が高い日。小さな体験を楽しんで。","衝動買いに注意。カートに入れたら一晩おいてから決めよう。","初対面の人とも打ち解けやすい日。自分から一言かけてみて。","軽いノリの一言が誤解されるかも。冗談は相手を選んで。"],1],
+["魔術師","✦","創造・スタート・できる","準備不足・空回り・ためらい",["手持ちの道具で十分にやれる日。思いついたら形にしてみよう。","アイデアはあるのに動けない日。最初の5分だけ手をつけてみて。","自分から話しかけると、いい流れが生まれやすい日。","気持ちを言葉にしきれないかも。短いメッセージからでOK。","企画や提案が通りやすい流れ。まずたたき台を出してみて。","準備不足が見えやすい日。資料の確認をもう一度。","自分のスキルにつながる出費は満足しやすい日。","「便利そう」だけで道具を増やさないで。今あるもので試して。","話の切り出し役になると場がまとまる日。","口がうまく回らない日。聞き役にまわると楽になる。"],1],
+["女教皇","☾","直感・学び・落ち着き","考えすぎ・壁を作る・神経質",["静かに考える時間が答えをくれる日。メモを取りながら整理を。","考えすぎて動けなくなりがち。考える時間に区切りをつけて。","相手の言葉の奥にある気持ちに気づける日。ていねいなやりとりを。","理想を高くしすぎているかも。相手の良いところを1つ数えて。","調べものや勉強がはかどる日。知識を深めるのに向いている。","細かいことが気になって進まないかも。8割で一度出してみて。","家計や支出を見直すのに向いた日。数字を落ち着いて見られる。","不安から必要以上に節約しすぎないで。楽しみも1つ残して。","少人数での深い話が心地いい日。","人と距離をとりたくなる日。無理に合わせず、一人の時間も大事に。"],0],
+["女帝","❀","豊かさ・やさしさ・楽しむ","甘やかし・だらけ・満たされない",["心地よさを大事にすると流れが良くなる日。好きなものに触れて。","だらだら過ごして後悔しそう。楽しみの前に小さな用事を1つ。","愛情を受け取りやすく、伝えやすい日。素直な「ありがとう」を。","相手に求めすぎていないか、少しふり返ってみて。","人の気持ちに寄りそう仕事がうまくいく日。","手を広げすぎて質が下がりそう。優先順位を決めよう。","自分へのごほうびが活力になる日。予算を決めて楽しんで。","「せっかくだから」の出費が増えやすい日。財布のひもを少しだけ固く。","おもてなしや手みやげが喜ばれる日。","世話を焼きすぎて疲れそう。頼まれたことだけで十分。"],1],
+["皇帝","♜","責任・安定・リーダー","がんこ・押しつけ・融通が利かない",["計画どおりに進めると成果が出る日。決めたことを守ろう。","自分のやり方にこだわりすぎそう。別の意見も1つ聞いてみて。","頼もしさが伝わる日。約束を守ることが信頼につながる。","相手を思いどおりにしようとしないで。選んでもらう余地を残そう。","まとめ役を任されそう。全体を見て指示を出すと進む。","強い言い方になりやすい日。お願いの形で伝えよう。","長く使えるものを選ぶと満足しやすい日。","見栄の出費に注意。本当に必要かを一度考えて。","頼られる日。できる範囲で引き受けて。","正しさを押しつけると角が立ちそう。相手の事情も聞いて。"],1],
+["教皇","✚","信頼・教え・ルール","形だけ・ひとりよがり・古いやり方",["経験のある人の助言が役に立つ日。素直に聞いてみて。","ルールに縛られて窮屈かも。目的に立ち返って考えよう。","誠実なやりとりが関係を深める日。家族や友人の意見も参考に。","「こうあるべき」にとらわれないで。二人のやり方でいい。","手順どおりにやるとミスが減る日。基本を確認して。","前例どおりがうまくいかないかも。小さく改善を提案してみて。","決めた予算を守ると安心できる日。","人にすすめられたからだけで決めないで。自分で確かめて。","教えたり教わったりするのに向いた日。","お説教っぽくならないように。相手の話を先に聞いて。"],0],
+["恋人","♡","選択・好き・つながり","迷い・誘惑・すれちがい",["「好き」で選ぶといい結果になりやすい日。心がわくわくする方へ。","迷いが続く日。決める期限を自分で決めよう。","気持ちが通じ合いやすい日。会話を楽しんで。","気持ちのすれちがいに注意。思いこまずに確かめて。","チームワークがうまくいく日。相談しながら進めよう。","どちらの案にするか迷いそう。判断の基準を1つ決めて。","本当に好きなものへの出費は満足度が高い日。","誘われての出費が増えそう。断ってもいい。","気の合う人とのつながりが深まる日。","八方美人になって疲れそう。今日は大事な人を優先して。"],1],
+["戦車","➤","前進・勝ち取る・行動力","暴走・焦り・空回り",["勢いに乗れる日。目標に向かってまっすぐ進んで。","焦って急ぐとつまずきそう。スピードを少しゆるめて。","積極的になるといい日。気になる人には自分から動いて。","押しが強すぎると引かれるかも。相手のペースも大事に。","締め切りに強い日。一気に片づけよう。","一人で突っ走りがち。周りと進み具合を共有して。","目標のための貯金にやる気が出る日。","勢いで大きな買いものをしないで。比べてから。","引っぱり役になると場が動く日。","意見をぶつけ合いやすい日。勝ち負けにしないで。"],1],
+["力","∞","勇気・やさしい強さ・忍耐","自信がない・我慢しすぎ・弱気",["あせらず続ける力が実を結ぶ日。やさしく粘って。","自信がなくなりそうな日。できたことを3つ数えてみて。","包みこむようなやさしさが伝わる日。","我慢をため込まないで。小さな気持ちから伝えてみて。","むずかしい相手や作業にも落ち着いて向き合える日。","苦手な作業を後回しにしがち。最初の10分だけ手をつけよう。","コツコツ続けている節約に手ごたえを感じる日。","我慢しすぎの反動に注意。小さなごほうびを予定に入れて。","相手の気持ちを受け止めると、関係が深まる日。","言いたいことをのみこみがち。言い方を工夫して伝えて。"],1],
+["隠者","☼","ひとり時間・内省・探求","孤立・閉じこもる・頑固",["ひとりで考える時間が大事な日。静かな場所で過ごしてみて。","一人で抱えこみやすい日。だれか一人に話してみよう。","自分の気持ちを見つめ直すのに向いた日。","連絡を後回しにしすぎないで。短くても返事を。","深く調べる作業や、集中が必要な仕事がはかどる日。","情報を一人で持ちすぎないで。共有すると進む。","本当に必要なものを見きわめられる日。","必要なものまで我慢しすぎないで。","少数の信頼できる人と話すと落ち着く日。","誘いを断りすぎて孤立しないように。1つだけ顔を出して。"],0],
+["運命の輪","◎","チャンス・変化・流れに乗る","タイミングのずれ・停滞・戸惑い",["流れが変わる日。来たチャンスには乗ってみて。","タイミングが合わない日。今日は準備に回すと吉。","思いがけない出会いや再会がありそうな日。","予定が合わずすれちがいそう。次の約束を決めておこう。","状況が好転しやすい日。止まっていたことを動かして。","予定変更が起きやすい日。余裕のある計画に。","お得な情報に出会いやすい日。ただし必要なものだけ。","予定外の出費に備えて、少し余裕を残して。","新しいつながりが広がる日。","行き違いが起きやすい日。大事な連絡は確認を。"],1],
+["正義","⚖","バランス・公平・判断","かたより・不公平感・決めきれない",["冷静に判断できる日。よい点と気になる点を書き出して。","気持ちがかたよりがちな日。反対の立場から見てみよう。","対等な関係を大事にするとうまくいく日。","損得で考えすぎないで。気持ちの面も大切に。","書類や約束ごとの確認に向いた日。","不公平に感じることがあっても、事実を整理してから伝えて。","収入と支出のバランスを見直すのに向いた日。","貸し借りはあいまいにしないで。メモを残して。","公平なふるまいが信頼につながる日。","白黒をつけたくなる日。グレーのままでいいこともある。"],1],
+["吊るされた男","⟲","見方を変える・待つ・ひと休み","報われない感じ・身動きできない・こだわり",["立ち止まるのが近道になる日。見方を変えると答えが見える。","我慢がむくわれないと感じそう。やり方を変えてみて。","相手の立場に立つと、関係が良くなる日。","尽くしすぎに注意。自分の気持ちも大事に。","今は準備や見直しの時期。あせらず整えよう。","行き詰まりを感じそう。人に聞くと突破口が見つかる。","今は買い時を待つのが吉。急がなくて大丈夫。","使っていないサブスクや出費がないか見直して。","ゆずることで、いい関係が保てる日。","がまんして合わせすぎないで。小さく本音を。"],0],
+["死神","✧","終わりと始まり・区切り・切りかえ","手放せない・変化をこわがる・ずるずる",["ひとつ区切りをつけると、新しい流れが入ってくる日。","やめたいのにやめられないことがありそう。小さく手放してみて。","気持ちを切りかえるのに向いた日。新しいことにも目を向けて。","過去にとらわれすぎないで。今の自分を大事に。","終わった仕事を片づけると、次が進めやすくなる日。","やり方を変えるのをためらいそう。一部だけ変えてみよう。","使っていないものを手放すと、気分も家計もすっきりする日。","惰性の出費をそのままにしないで。1つ解約を検討して。","関係を見直すのに向いた日。","気が進まない付き合いは、距離を少しとってもいい。"],0],
+["節制","⚗","調和・ほどよさ・組み合わせ","不調和・やりすぎ・リズムの乱れ",["ほどほどがいちばんの日。いつものリズムを大切に。","生活のリズムが乱れがち。早めに休もう。","自然体のやりとりが心地いい日。","気持ちの温度差を感じそう。歩み寄れるところを探して。","人とのすり合わせがうまくいく日。調整役が向いている。","予定を詰めこみすぎないで。余白をつくろう。","使うと貯めるのバランスがとれる日。","ちょこちょこ出費が積み重なりそう。今日の出費をメモして。","間に入って場をなごませられる日。","人に合わせすぎて疲れそう。自分のペースも大事に。"],1],
+["悪魔","⛓","誘惑・のめりこむ・欲","解放・断ち切る・目が覚める",["楽しいことにのめりこみやすい日。時間を決めて楽しんで。","やめたかったことから抜け出せるチャンスの日。","強く惹かれる気持ちが高まる日。相手を大事にする気持ちも忘れずに。","苦しい関係から一歩引けるきっかけがありそう。","目先の楽さに流されやすい日。後回しにしないで。","ムダな習慣を断ち切るのに向いた日。","「今だけ」に弱くなる日。支払いの前に一呼吸。","ムダな出費の習慣に気づけそう。見直しのチャンス。","ずるずる続く付き合いに注意。無理なら断ってOK。","重たかった関係が軽くなりそう。"],0],
+["塔","⚡","急な変化・思いこみが崩れる・気づき","立て直し・小さなトラブル・変化を避ける",["予定外のできごとがありそう。あわてず、気づきとして受け取って。","小さなトラブルは早めに対処すれば大丈夫な日。","本音が出やすい日。思いこみを外して話してみて。","言い争いを長引かせないで。少し時間をおこう。","やり方を見直すきっかけが来る日。予定に余裕を。","小さなミスに早く気づける日。確認を一つ増やして。","予定外の出費に備えて、余裕を残しておこう。","支出を立て直すのに向いた日。","思っていたのとちがう一面が見えるかも。決めつけないで。","ぎくしゃくしても、ひと言のフォローで戻せそう。"],0],
+["星","★","希望・願い・ひらめき","がっかり・理想が高すぎ・自信がゆらぐ",["願いごとを言葉にすると近づく日。目標を書き出してみて。","期待しすぎてがっかりしそう。小さな目標に分けよう。","素直な気持ちが伝わる日。好意は言葉で。","理想と比べすぎないで。目の前の人を見て。","アイデアがひらめきやすい日。思いついたらすぐメモ。","やる気が出ないときは、できることを1つだけ。","将来の楽しみのために、少し貯める計画を立てるといい日。","「いつか」の買いものは今日でなくても大丈夫。","応援し合える関係が育つ日。","人と比べて落ちこみそう。自分のペースで。"],1],
+["月","☽","不安・あいまい・想像","不安が晴れる・はっきりする",["見えないことに不安になりやすい日。わからないことは確かめよう。","もやもやが晴れてくる日。気になっていたことを1つ解決して。","相手の気持ちを想像しすぎてしまいそう。聞けば早い。","誤解がとけていく日。","あいまいな指示に注意。確認してから進めて。","先が見えてくる日。計画を立て直そう。","よくわからない契約や支払いは、今日は見送りが吉。","お金の不安が整理できる日。数字を書き出して。","うわさ話に振り回されないで。","本音で話せる人が見つかる日。"],0],
+["太陽","☀","成功・明るさ・元気","元気不足・空回り・調子にのる",["明るい気持ちで動ける日。やりたかったことに挑戦して。","少しエネルギー不足の日。外の光を浴びて気分転換を。","楽しい会話になりやすい日。笑顔が魅力に。","はしゃぎすぎに注意。相手の話も聞いて。","成果が認められやすい日。堂々と発表して。","自信過剰でミスしそう。最後の確認を忘れずに。","気持ちよくお金を使える日。人と分け合うと喜びも増える。","ノリでおごりすぎないで。","人が集まってくる日。声をかけてみて。","自分の話ばかりにならないように。"],1],
+["審判","♪","再挑戦・復活・決断","迷い続ける・後悔・先のばし",["一度あきらめたことに再チャレンジするのにいい日。","過去をくよくよ考えがち。今日できることに目を向けて。","連絡が途切れていた人とつながれそうな日。","過去の恋と比べないで。","やり直しや再提出がうまくいく日。","決断を先のばしにしがち。期限を決めて。","使っていないポイントや会員サービスを見直すと発見がありそう。","過去の失敗を気にしすぎず、次の計画を。","旧友との再会や連絡がうれしい日。","昔のことを蒸し返さないで。"],1],
+["世界","◯","完成・達成・まとまる","あと一歩・未完成・物足りない",["ひとつのことがまとまる日。達成感を味わって。","あと一歩のところ。最後までていねいに仕上げよう。","安心できる関係を感じられる日。","もう一歩ふみこめずにいるかも。小さな約束から。","仕事が完成に近づく日。区切りをつけて報告を。","仕上げの確認が足りないかも。チェックリストを使って。","目標の貯金や計画が達成に近づく日。","予定の出費が少しはみ出しそう。調整しよう。","輪がまとまり、いい雰囲気になる日。","輪に入りきれない感じがしても、焦らずに。"],1]
+];
+const ACT=[["気になっていたことを1つ、試しにやってみる","やることを3つ書き出してから動く"],["思いついたことを5分だけ形にしてみる","今あるもので代わりにならないか考える"],["10分だけ静かに考える時間をとる","考える時間にタイマーをかける"],["好きな飲みものや音楽で、ひと息つく","楽しみの前に小さな用事を1つ片づける"],["今日の予定を1つ、決めたとおりにやりきる","だれかの意見を1つ聞いてみる"],["くわしい人に1つ質問してみる","いつものやり方を1か所だけ変えてみる"],["わくわくするほうを1つ選ぶ","決める期限を自分で決める"],["後回しにしていたことを1つ片づける","急ぐ前に、進み具合をだれかと共有する"],["苦手なことに10分だけ向き合う","今日できたことを3つ書き出す"],["ひとりで過ごす時間を少しつくる","気になっていることをだれか一人に話す"],["来た誘いや話に1つ乗ってみる","予定に余裕を1つ入れておく"],["迷っていることのよい点・気になる点を書き出す","反対の立場から考えてみる"],["いつもとちがう見方を1つ試す","行き詰まっていることを人に聞いてみる"],["使っていないものを1つ手放す","やめたい習慣を1日だけお休みしてみる"],["いつもより早めに休む","予定に30分の余白をつくる"],["楽しむ時間に終わりの時刻を決める","やめたかった習慣を1つ見直す"],["予定に余裕を持たせる","気になる小さなことを早めに確認する"],["願いごとや目標を1行で書いてみる","大きな目標を小さく分ける"],["わからないことを1つ確かめる","気になっていたことを1つ解決する"],["やりたかったことに1つ挑戦する","外に出て光を浴びる"],["前にあきらめたことを、もう一度だけ試す","決めることに期限をつける"],["1つのことを最後まで仕上げる","チェックリストで仕上げを確認する"]];
+const TH=[["all","総合","今日の流れ"],["love","恋愛","恋・パートナー"],["work","仕事","仕事・勉強"],["money","金運","お金の使い方"],["people","人間関係","友達・家族・職場"]];
+const SP=[["one","1枚引き","今日のメッセージ",1],["three","3枚引き","過去・現在・未来",3],["yn","Yes/No","はい・いいえ",1],["ab","2択","AとBどっち？",2]];
+const POS={one:["今日のメッセージ"],three:["過去","現在","近い未来"],yn:["答え"],ab:["A","B"]};
+let theme="all",spread="one",deck=[],picked=[];
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+function chips(el,arr,get,set){el.innerHTML="";arr.forEach(([k,t,s])=>{const b=document.createElement("button");b.type="button";b.innerHTML="<span></span><small></small>";b.querySelector("span").textContent=t;b.querySelector("small").textContent=s;b.setAttribute("aria-pressed",get()===k);b.addEventListener("click",()=>{set(k);el.querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",arr[i][0]===k))});el.appendChild(b)})}
+chips($("themes"),TH,()=>theme,k=>{theme=k});
+chips($("spreads"),SP,()=>spread,k=>{spread=k;$("abIn").hidden=k!=="ab";$("qIn").hidden=k!=="yn"});
+function shuffle(){
+  deck=[...Array(22).keys()].map(i=>({i,r:rnd(2)===1}));
+  for(let i=deck.length-1;i>0;i--){const j=rnd(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}
+  picked=[];
+  const T=$("table");T.innerHTML="";
+  const n=SP.find(s=>s[0]===spread)[3];
+  for(let k=0;k<8;k++){const b=document.createElement("button");b.type="button";b.className="back";b.setAttribute("aria-label",(k+1)+"枚目のカード");b.addEventListener("click",()=>{if(picked.length>=n)return;b.disabled=true;picked.push(deck[k]);msg(n);if(picked.length===n)setTimeout(show,250)});T.appendChild(b)}
+  $("tableWrap").hidden=false;$("res").hidden=true;msg(n);
+  $("tableWrap").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
+}
+function msg(n){$("pickMsg").textContent=picked.length<n?"8枚の中から、気になるカードを"+(n-picked.length)+"枚選んでください（"+POS[spread][picked.length]+"）":"カードを開いています…"}
+const ti=()=>TH.findIndex(t=>t[0]===theme);
+const txt=(c,ti_)=>C[c.i][4][ti_*2+(c.r?1:0)];
+function yn(c){const y=C[c.i][5];if(!c.r)return y?["Yes寄り","進めて大丈夫そうです。"]:["いまは様子見","答えを急がず、もう少し状況を見るのがよさそうです。"];return [13,15,16,18].includes(c.i)?["Yesに近づいている","引っかかっていたことがほどけてきています。整ってから動くと良さそうです。"]:["No寄り（今は見送り）","今回は見送るか、やり方を変えてからのほうがよさそうです。"]}
+function show(){
+  const t=ti(),tn=TH[t][1],P=POS[spread];
+  const A=$("aIn").value.trim()||"A",B=$("bIn").value.trim()||"B",Qt=$("qText").value.trim();
+  $("rTitle").textContent="テーマ："+tn+"　／　"+SP.find(s=>s[0]===spread)[1]+(spread==="yn"&&Qt?"　／　質問："+Qt:"");
+  const S=$("spread");S.innerHTML="";
+  picked.forEach((c,k)=>{
+    const d=C[c.i],sl=document.createElement("div");sl.className="slot";
+    const pos=spread==="ab"?(k?B:A):P[k];
+    sl.innerHTML='<p class="pos"></p><div class="cardrow"><div class="face"><b></b><span></span><i></i></div><div><h3></h3><span class="ud"></span><p class="kw"></p></div></div><p class="msg"></p>';
+    sl.querySelector(".pos").textContent=(spread==="ab"?"「"+pos+"」を選んだら":pos);
+    const f=sl.querySelector(".face");if(c.r)f.classList.add("rev");f.querySelector("b").textContent=RN[c.i];f.querySelector("span").textContent=d[0];f.querySelector("i").textContent=d[1];
+    sl.querySelector("h3").textContent=d[0];const u=sl.querySelector(".ud");u.textContent=c.r?"逆位置":"正位置";if(c.r)u.classList.add("r");
+    sl.querySelector(".kw").textContent="キーワード："+(c.r?d[3]:d[2]);
+    sl.querySelector(".msg").textContent=txt(c,t);
+    if(spread==="yn"){const [a,b]=yn(c);const y=document.createElement("p");y.className="yn";y.textContent=a;sl.insertBefore(y,sl.querySelector(".msg"));sl.querySelector(".msg").textContent=b+" "+txt(c,t)}
+    S.appendChild(sl)});
+  const sum=$("sum");sum.innerHTML="";
+  const st=document.createElement("strong");const p=document.createElement("p");
+  const up=picked.filter(c=>!c.r).length;
+  if(spread==="three"){st.textContent="流れのまとめ";p.textContent="「"+C[picked[0].i][0]+"」から「"+C[picked[1].i][0]+"」を経て、「"+C[picked[2].i][0]+"」へ。"+(picked[2].r?"近い未来には気をつけたいことが出ています。今のうちに整えておけば大丈夫そうです。":"近い未来は、いい方向に動きそうです。")+(up>=2?"全体として前向きな流れです。":"焦らず、一つずつ整えていく時期です。")}
+  else if(spread==="ab"){st.textContent="2択のまとめ";const a=picked[0],b=picked[1];const sa=(a.r?0:1)+C[a.i][5],sb=(b.r?0:1)+C[b.i][5];p.textContent=sa===sb?"どちらも同じくらいの流れです。カードの言葉を見て、気をつけることが自分にとって小さいほうを選ぶのがよさそうです。":"「"+(sa>sb?A:B)+"」のほうが、今は流れに乗りやすそうです。ただ、決めるのは自分です。もう一方のカードの注意点も参考にしてください。"}
+  else if(spread==="yn"){st.textContent="ひとこと";const c=picked[0],k=(c.r?C[c.i][3]:C[c.i][2]).split("・")[0];p.textContent="カードは「"+C[c.i][0]+"」の"+(c.r?"逆位置。「"+k+"」にならないよう気をつけて過ごしてみてください。":"正位置。「"+k+"」を意識して過ごしてみてください。")}
+  else {st.textContent="今日のひとこと";p.textContent="今日のカードは「"+C[picked[0].i][0]+"」の"+(picked[0].r?"逆位置":"正位置")+"。キーワードは「"+(picked[0].r?C[picked[0].i][3]:C[picked[0].i][2])+"」です。"}
+  sum.appendChild(st);sum.appendChild(p);
+  const acts=$("acts");acts.innerHTML="";
+  const seen=new Set();
+  picked.forEach(c=>{const a=ACT[c.i][c.r?1:0];if(!seen.has(a)){seen.add(a);const li=document.createElement("li");li.textContent=a;acts.appendChild(li)}});
+  const names=picked.map((c,k)=>(spread==="ab"?(k?B:A):P[k])+"："+C[c.i][0]+"（"+(c.r?"逆位置":"正位置")+"）").join("\n");
+  $("tpl").textContent="タロット占いで、"+tn+"について次のカードが出ました。\n"+names+(spread==="yn"&&Qt?"\n質問は「"+Qt+"」です。":"")+"\n\nこの結果を決めつけずにヒントとして使いたいです。まず私の今の状況について2つ質問してから、今日できる小さな行動を3つ一緒に考えてください。";
+  const sh=SP.find(s=>s[0]===spread)[1]+"で"+tn+"を占ったら「"+picked.map(c=>C[c.i][0]+(c.r?"（逆）":"")).join("・")+"」が出ました。";
+  $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(sh+" #タロット占い")+"&url="+encodeURIComponent("https://tools.ozaken.blog/uranai/tarot/");
+  $("res").hidden=false;$("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+$("shuffle").addEventListener("click",shuffle);
+$("again").addEventListener("click",shuffle);
+$("cp").addEventListener("click",async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("tpl").textContent);b.textContent="コピーしました"}catch(e){b.textContent="コピーできませんでした"}setTimeout(()=>b.textContent="コピーする",2000)});
+// 一覧
+const L=$("list");
+C.forEach((d,i)=>{const de=document.createElement("details");de.innerHTML="<summary></summary><dl></dl>";const su=de.querySelector("summary");su.textContent=RN[i]+"　"+d[0];const sm=document.createElement("small");sm.textContent=d[2];su.appendChild(sm);
+  const dl=de.querySelector("dl");const add=(a,b)=>{const dt=document.createElement("dt");dt.textContent=a;const dd=document.createElement("dd");dd.textContent=b;dl.appendChild(dt);dl.appendChild(dd)};
+  add("正位置のキーワード",d[2]);add("逆位置のキーワード",d[3]);
+  TH.forEach(([k,n],t)=>add(n+"（正位置／逆位置）",d[4][t*2]+" ／ "+d[4][t*2+1]));
+  L.appendChild(de)});
+}
+</script>
+</body>
+</html>
