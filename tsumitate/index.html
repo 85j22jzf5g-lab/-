@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>積立の計算ツール｜毎月の金額・年数・利回りから、将来の金額の目安を計算（積立シミュレーション）</title>
+<meta name="description" content="毎月の積立額・年数・年利を入れるだけで、元本と増えた分、合計の目安がその場でわかる無料の積立シミュレーション。年ごとの残高のグラフ、利回りを変えたときの比べ方、目標額から毎月いくら必要かの逆算もできます。投資の助言ではなく、仮定の計算です。">
+<link rel="canonical" href="https://tools.ozaken.blog/tsumitate/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="積立の計算ツール｜将来の金額の目安">
+<meta property="og:description" content="毎月の金額・年数・年利を入れるだけで、元本と増えた分の目安がわかる無料の積立シミュレーション。">
+<meta property="og:url" content="https://tools.ozaken.blog/tsumitate/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/tsumitate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/tsumitate.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"毎月1万円を20年、年3%で積み立てるといくらになりますか？","acceptedAnswer":{"@type":"Answer","text":"年3%で増え続けたと仮定し、月ごとに複利で計算すると約328万円です。そのうち積み立てた元本は240万円です。実際の運用では増えたり減ったりし、税金や手数料も入っていない仮定の計算です。"}},
+{"@type":"Question","name":"どんな計算方法ですか？","acceptedAnswer":{"@type":"Answer","text":"年利を12で割った月利で、毎月末に積み立てて月ごとに複利で増えるとして計算しています。ExcelのFV関数（=FV(年利/12, 年数*12, -毎月の額, -最初の額)）と同じ計算です。"}},
+{"@type":"Question","name":"この計算どおりに増えますか？","acceptedAnswer":{"@type":"Answer","text":"増えるとは限りません。投資の運用成果は毎年変わり、元本を下回ることもあります。将来の金額の予想ではなく、条件を変えたときの違いを比べるための目安として使ってください。"}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--gain:light-dark(#e4002b,#ff3b5c);--base:light-dark(#111,#d8d8d8)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:40em}
+.warn{border-left:4px solid var(--ink);padding:4px 12px;font-size:14px;margin:12px 0 0;max-width:46em}
+.app{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:22px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+label:first-child{margin-top:0}
+.f{display:flex;align-items:center;gap:8px}
+.f span{white-space:nowrap;font-weight:700}
+input{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.small{font-size:13px;color:var(--sub);margin:6px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.k{font-weight:700;color:var(--sub);margin:0;font-size:14px}
+.big{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(40px,7vw,64px);line-height:1;margin:6px 0 2px}
+.big small{font-size:18px;font-family:"Noto Sans JP",sans-serif}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{border-top:3px solid var(--base);padding-top:6px;font-size:12px;color:var(--sub)}
+.facts div.g{border-color:var(--gain)}
+.facts strong{display:block;font-family:Archivo,"Noto Sans JP",sans-serif;font-size:20px;color:var(--ink)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:6px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:0}
+.err{color:var(--red);font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--sub)}
+tr.me td{font-weight:900}
+.rev{background:var(--card);border-radius:18px;padding:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.rev label{margin:0 0 6px}
+.rev .ans{grid-column:1/-1;font-weight:700}
+.rev .ans b{font-family:Archivo,"Noto Sans JP",sans-serif;font-size:28px;color:var(--red)}
+.formula{background:var(--card);border-radius:12px;padding:14px 16px;font-weight:700;word-break:break-all}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.btn{font:inherit;font-weight:900;font-size:14px;min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+.mbar{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px;text-decoration:none}.mbar b{font-size:20px;font-family:Archivo,"Noto Sans JP",sans-serif}body{padding-bottom:64px}}
+@media(max-width:560px){.rev{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>積立の計算</h1>
+  <p class="lead">毎月の金額・年数・年利を入れると、積み立てた元本と増えた分、合計の目安がその場でわかります。最初に入っている数字は計算用の例です。</p>
+  <p class="warn">これは「毎年この利回りで増え続けたら」という仮定の計算です。実際の運用では増えたり減ったりし、元本を下回ることもあります。税金や手数料も入っていません。特定の商品や制度をすすめるものではありません。</p>
+
+  <div class="app">
+    <form id="f" novalidate>
+      <label for="m">毎月の積立額</label>
+      <div class="f"><input id="m" type="number" inputmode="numeric" min="0" step="1000" value="10000"><span>円</span></div>
+      <label for="y">積み立てる年数</label>
+      <div class="f"><input id="y" type="number" inputmode="numeric" min="1" max="50" step="1" value="20"><span>年</span></div>
+      <label for="r">年利（想定の利回り）</label>
+      <div class="f"><input id="r" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="3"><span>%</span></div>
+      <p class="small">3%は計算用の例です。0%にすると、積み立てた金額そのもの（元本）になります。</p>
+      <label for="i">最初にまとめて入れる額（なければ0）</label>
+      <div class="f"><input id="i" type="number" inputmode="numeric" min="0" step="10000" value="0"><span>円</span></div>
+      <p class="small">入力した数字はこの画面の中だけで計算し、どこにも送っていません。</p>
+    </form>
+
+    <a class="mbar" href="#out"><span id="mtx">20年後の合計の目安</span><b id="mtot">–</b></a>
+    <div class="out" id="out" aria-live="polite">
+      <p class="k" id="ttl">20年後の合計の目安</p>
+      <div class="big" id="tot">–</div>
+      <div class="facts">
+        <div><strong id="pr">–</strong>積み立てた元本</div>
+        <div class="g"><strong id="gn">–</strong>増えた分（仮定）</div>
+      </div>
+      <svg id="ch" viewBox="0 0 400 200" role="img" aria-label="年ごとの残高のグラフ"></svg>
+      <div class="leg"><span><i style="background:var(--base)"></i>元本</span><span><i style="background:var(--gain)"></i>増えた分（仮定）</span></div>
+      <p class="note" id="msg" style="margin:10px 0 0"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>利回りを変えると、どのくらい違う？</h2>
+  <p class="note" style="margin-top:0">同じ毎月の額と年数で、年利だけを変えたときの比べです。太字が入力した年利です。</p>
+  <div class="tbl"><table><thead><tr><th>年利</th><th>合計の目安</th><th>元本</th><th>増えた分</th></tr></thead><tbody id="cmp"></tbody></table></div>
+
+  <h2 style="margin-top:36px">年ごとの残高</h2>
+  <div class="tbl"><table><thead><tr><th>年</th><th>元本</th><th>増えた分</th><th>合計の目安</th></tr></thead><tbody id="yr"></tbody></table></div>
+
+  <h2 style="margin-top:36px">目標の金額から、毎月の額を逆算する</h2>
+  <div class="rev">
+    <div><label for="tg">目標の金額</label><div class="f"><input id="tg" type="number" inputmode="numeric" min="0" step="100000" value="3000000"><span>円</span></div></div>
+    <div><label for="ty">年数</label><div class="f"><input id="ty" type="number" inputmode="numeric" min="1" max="50" step="1" value="20"><span>年</span></div></div>
+    <div><label for="tr">年利</label><div class="f"><input id="tr" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="3"><span>%</span></div></div>
+    <p class="ans" id="ta" aria-live="polite"></p>
+  </div>
+
+  <h2 style="margin-top:36px">計算のしかた</h2>
+  <p>年利を12で割った月利で、毎月末に積み立て、月ごとに複利で増えるとして計算しています。ExcelやGoogleスプレッドシートの関数で同じ計算ができます。</p>
+  <p class="formula"><code id="fx">=FV(3%/12, 20*12, -10000, -0)</code></p>
+  <div style="margin-top:10px"><button type="button" class="btn" id="cp">この式をコピー</button></div>
+  <p class="note">セルに入れて条件を変えれば、自分でも何度でも試せます。AIに「毎月の金額・年数・年利をセルで変えられる表にして、年ごとの残高も出して」と頼むと、表の作り方も教えてくれます。</p>
+
+  <h2 style="margin-top:36px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>この計算どおりに増えますか？</summary><p>増えるとは限りません。投資の運用成果は毎年変わり、元本を下回ることもあります。将来の金額の予想ではなく、条件を変えたときの違いを比べるための目安として使ってください。</p></details>
+    <details><summary>税金や手数料は入っていますか？</summary><p>入っていません。実際には、商品の手数料や、制度によっては税金がかかります。NISAなどの制度の条件は、金融庁の公式サイトで確かめてください。</p></details>
+    <details><summary>何%で計算すればいいですか？</summary><p>このツールでは決められません。0%（増えない場合）や低めの年利でも計算して、幅をもって見ておくのがおすすめです。どの商品を選ぶか、いくら積み立てるかは、公式の情報や専門家の話をもとに自分で決めてください。</p></details>
+  </div>
+
+  <div class="blog"><strong>ブログでくわしく</strong><ul>
+    <li><a href="https://ozaken.blog/?p=745">お金の勉強や資産形成の下調べにAIを使う｜投資の判断は任せないという前提で</a></li>
+    <li><a href="https://ozaken.blog/?p=747">家計簿が続かない人のためのAI活用</a></li>
+    <li><a href="/subsc/">毎月いくら回せるか考える前に：サブスク年間いくら？</a></li>
+  </ul></div>
+  <p class="note">このページは計算の道具で、投資の助言ではありません。投資には元本割れのリスクがあり、最終的な判断はご自身で行ってください。</p>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
+const man=n=>{const a=Math.abs(n);return a>=1e4?(n<0?"-":"")+(a/1e4).toLocaleString("ja-JP",{maximumFractionDigits:a>=1e6?0:1})+"万円":yen(n)};
+const num=(id,lo,hi)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo&&v<=hi?v:NaN};
+const KEY="tsumitate";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const k of ["m","y","r","i","tg","ty","tr"])if(s[k]!=null&&$(k))$(k).value=s[k]}catch(e){}
+const save=()=>{try{const o={};for(const k of ["m","y","r","i","tg","ty","tr"])o[k]=$(k).value;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+function sim(m,y,r,i){const mr=r/100/12;let v=i;const out=[];for(let k=1;k<=y*12;k++){v=v*(1+mr)+m;if(k%12===0)out.push({yr:k/12,p:i+m*k,v})}return out}
+function chart(rows){
+  const W=400,H=200,pl=44,pb=22,pt=8,n=rows.length,mx=Math.max(...rows.map(x=>Math.max(x.v,x.p)),1);
+  const bw=(W-pl-4)/n,ys=v=>H-pb-(v/mx)*(H-pb-pt);
+  let s="";const ticks=4;
+  for(let t=0;t<=ticks;t++){const v=mx*t/ticks,y=ys(v);s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".12"/><text x="${pl-4}" y="${y+3}" font-size="9" text-anchor="end" fill="currentColor" fill-opacity=".6">${man(v).replace("円","")}</text>`}
+  rows.forEach((x,k)=>{const bx=pl+k*bw+bw*.15,w=Math.max(bw*.7,1),base=Math.min(x.p,x.v),gain=Math.max(x.v-x.p,0);
+    s+=`<rect x="${bx}" y="${ys(base)}" width="${w}" height="${H-pb-ys(base)}" fill="var(--base)"/>`;
+    if(gain>0)s+=`<rect x="${bx}" y="${ys(x.v)}" width="${w}" height="${ys(base)-ys(x.v)}" fill="var(--gain)"/>`;
+    const step=n>25?10:n>10?5:1;if(x.yr%step===0||k===n-1&&n<=10)s+=`<text x="${bx+w/2}" y="${H-6}" font-size="9" text-anchor="middle" fill="currentColor" fill-opacity=".6">${x.yr}年</text>`});
+  $("ch").innerHTML=s;
+}
+function calc(){
+  save();
+  const m=num("m",0,1e8),y=Math.round(num("y",1,50)),r=num("r",-10,20),i=num("i",0,1e10);
+  if(![m,y,r,i].every(isFinite)){$("tot").innerHTML="–";$("mtot").textContent="–";$("pr").textContent="–";$("gn").textContent="–";$("ch").innerHTML="";$("msg").innerHTML='<span class="err">毎月の額・年数（1〜50年）・年利（-10〜20%）を確かめてください。</span>';$("cmp").innerHTML="";$("yr").innerHTML="";return}
+  const rows=sim(m,y,r,i),last=rows[rows.length-1],gain=last.v-last.p;
+  $("ttl").textContent=y+"年後の合計の目安";$("mtx").textContent=y+"年後の合計の目安";
+  $("tot").innerHTML=Math.round(last.v).toLocaleString("ja-JP")+"<small> 円</small>";$("mtot").textContent=man(last.v);
+  $("pr").textContent=yen(last.p);$("gn").textContent=(gain>=0?"":"")+yen(gain);
+  $("msg").textContent=r===0?"年利0%なので、積み立てた金額そのものです。":r<0?"年利がマイナスなので、元本より少なくなる計算です。":"年"+r+"%で増え続けたと仮定した場合の目安です。実際には増えたり減ったりします。";
+  chart(rows);
+  const rs=[...new Set([0,Math.max(r-2,-10),r,Math.min(r+2,20)].map(v=>Math.round(v*10)/10))].sort((a,b)=>a-b);
+  $("cmp").innerHTML="";rs.forEach(v=>{const L=sim(m,y,v,i).pop();const tr=document.createElement("tr");if(v===Math.round(r*10)/10)tr.className="me";[v+"%",yen(L.v),yen(L.p),yen(L.v-L.p)].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});$("cmp").appendChild(tr)});
+  $("yr").innerHTML="";rows.forEach(x=>{const tr=document.createElement("tr");[x.yr+"年",yen(x.p),yen(x.v-x.p),yen(x.v)].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});$("yr").appendChild(tr)});
+  $("fx").textContent=`=FV(${r}%/12, ${y}*12, -${m}, -${i})`;
+}
+function rev(){
+  save();
+  const t=num("tg",0,1e11),y=Math.round(num("ty",1,50)),r=num("tr",-10,20);
+  if(![t,y,r].every(isFinite)){$("ta").innerHTML='<span class="err">目標の金額・年数（1〜50年）・年利（-10〜20%）を確かめてください。</span>';return}
+  const n=y*12,mr=r/100/12,pm=mr===0?t/n:t*mr/(Math.pow(1+mr,n)-1);
+  $("ta").innerHTML="年"+r+"%と仮定すると、毎月 <b></b> くらい。<br><span class='note'>元本は合計 "+yen(Math.ceil(pm)*n)+"。年利0%なら毎月 "+yen(Math.ceil(t/n))+" です。</span>";
+  $("ta").querySelector("b").textContent=yen(Math.ceil(pm));
+}
+["m","y","r","i"].forEach(id=>$(id).addEventListener("input",calc));
+["tg","ty","tr"].forEach(id=>$(id).addEventListener("input",rev));
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("cp").addEventListener("click",async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("fx").textContent);b.textContent="コピーしました"}catch(e){b.textContent="コピーできませんでした"}setTimeout(()=>b.textContent="この式をコピー",2000)});
+calc();rev();
+}
+</script>
+</body>
+</html>
