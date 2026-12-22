@@ -147,6 +147,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);pad
 .dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
 @media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script src="/measure.js" defer></script>
 </head>
 <body>
 <header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
@@ -346,14 +347,14 @@ function show(i,counts,mine){
   $("sx").href="https://x.com/intent/post?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url);
   $("retry").hidden=!!mine||ans.every(v=>v!=null);
   [...tg.children].forEach(a=>a.classList.toggle("me",+a.dataset.i===i));
-  try{history.replaceState(null,"","?a="+id)}catch(e){}
+  try{(window.quietReplace||history.replaceState.bind(history))(null,"","?a="+id)}catch(e){}
   const y=$("res").getBoundingClientRect().top+scrollY-($("prog").offsetHeight||0);scrollTo({top:y,behavior:"auto"});
 }
 $("show").addEventListener("click",()=>{
   if(ans.some(v=>v==null))return;
   const counts=AX.map(()=>[0,0]);Q.forEach(([ax],i)=>counts[ax][ans[i]]++);
   show(ix(counts.map(c=>c[1]>c[0]?1:0)),counts,true)});
-$("reset").addEventListener("click",()=>{ans=ans.map(()=>null);save();paint();$("res").hidden=true;try{history.replaceState(null,"",location.pathname)}catch(e){}scrollTo({top:$("quiz").offsetTop-60})});
+$("reset").addEventListener("click",()=>{ans=ans.map(()=>null);save();paint();$("res").hidden=true;try{(window.quietReplace||history.replaceState.bind(history))(null,"",location.pathname)}catch(e){}scrollTo({top:$("quiz").offsetTop-60})});
 const copy=async(text,btn,label)=>{try{await navigator.clipboard.writeText(text);btn.textContent="コピーしました"}catch(e){btn.textContent="コピーできませんでした"}setTimeout(()=>btn.textContent=label,2000)};
 $("cp").addEventListener("click",()=>copy($("rprompt").textContent,$("cp"),"頼み方をコピーする"));
 $("slink").addEventListener("click",()=>cur!=null&&copy("https://tools.ozaken.blog/doubutsu/?a="+A[cur][0],$("slink"),"結果のリンクをコピー"));
