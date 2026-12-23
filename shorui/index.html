@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>職務経歴書・自己PR・志望動機の無料チェック｜直す所に色がつく書類診断</title>
+<meta name="description" content="職務経歴書・自己PR・志望動機を貼ると、数字のない実績、ぼんやりした言葉、御社と貴社のまちがいなどに色がつき、先に直す3つがわかる無料ツール。求人票とのくらべ方と、AIへの頼み方つき。貼った文はどこにも送りません。">
+<link rel="canonical" href="https://tools.ozaken.blog/shorui/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="書類診断｜職務経歴書・自己PR・志望動機の直す所に色がつく">
+<meta property="og:description" content="貼るだけで、直す所と、先に直す3つがわかります。求人票とのくらべ方つき。入力はどこにも送りません。">
+<meta property="og:url" content="https://tools.ozaken.blog/shorui/">
+<meta property="og:site_name" content="AIでちょっとラクする生活｜診断・計算ツール">
+<meta property="og:image" content="https://tools.ozaken.blog/og/shorui.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools.ozaken.blog/og/shorui.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "貼った書類は、どこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。調べる作業はこの画面の中だけで行い、保存もしていません。ページを閉じると消えます。それでも心配なときは、名前や会社名を消してから貼ってください。消しても診断の結果はほとんど変わりません。"}}, {"@type": "Question", "name": "書類選考に通るかどうかがわかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。通るかどうかは、応募先が求めることや、ほかの応募者によって変わります。このツールは、読みにくい所や、書き足せる所を見つけるためのものです。"}}, {"@type": "Question", "name": "AIが添削しているのですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。決まったルールで、言葉の形を見ています。文の意味まで読んで直したいときは、結果に出てくる「AIに渡す頼み方」をコピーして使えます。"}}, {"@type": "Question", "name": "就活のエントリーシートにも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。「自己PR」か「志望動機」を選んで貼ってください。文字数の決まりがあるときは、その数も入れると、あと何文字書けるかが出ます。"}}, {"@type": "Question", "name": "色がつかなければ完成ですか？", "acceptedAnswer": {"@type": "Answer", "text": "完成とは限りません。伝えたいことが伝わっているかは、このツールではわかりません。だれかに読んでもらって、「何が得意な人だと思った？」と聞いてみてください。"}}]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--sub:light-dark(#666,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff3b5c);--soft:light-dark(#fff1f3,#2a0f15);--card:light-dark(#f6f6f6,#181818);--warn:light-dark(#fff6d6,#2e2608);
+--c-num:light-dark(#0a7a45,#3ecf8e);--c-nonum:light-dark(#c24400,#ff9a5c);--c-word:light-dark(#6b3fd4,#b39bff);--c-neg:light-dark(#d0002a,#ff5c7a);--c-vague:light-dark(#0b6bcb,#6cb4ff);--c-weak:light-dark(#00757f,#4dd0e1);--c-long:light-dark(#8a5a00,#f0b14a);--c-mix:light-dark(#ad1f8f,#f07ad8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:760px}
+header.band{border-top:10px solid var(--ink);padding-block:14px}
+.logo{font-weight:900;font-size:15px;text-decoration:none}
+.logo b{color:var(--red)}
+h1{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 8px;max-width:42em}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+label{display:block;font-weight:900;font-size:17px;margin:0 0 8px}
+textarea{font:inherit;font-size:16px;width:100%;min-height:240px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.cnt{margin-left:auto;font-size:13px;color:var(--sub)}
+button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex{font-size:13px;color:var(--sub);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;min-height:36px;padding:4px 12px;border-width:1px;border-color:var(--line)}
+.small{font-size:13px;color:var(--sub);margin:10px 0 0}
+.out{position:sticky;top:16px;background:var(--card);border-radius:18px;padding:22px}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(48px,9vw,72px);line-height:1}
+.score span{font-weight:700;color:var(--sub)}
+.verdict{font-weight:900;font-size:clamp(18px,2.4vw,22px);line-height:1.4;margin:8px 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.legend li{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--bg);border:2px solid var(--c)}
+.warn{background:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.warn[hidden],[hidden]{display:none!important}
+h3{font-size:16px;margin:20px 0 8px}
+.view{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.9;white-space:pre-wrap;word-break:break-word;max-height:380px;overflow:auto}
+mark{color:inherit;background:color-mix(in srgb,var(--c) 20%,transparent);border-bottom:2px solid var(--c);border-radius:3px;padding:0 1px}
+ul.how{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.how li{background:var(--bg);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;font-size:14px}
+.how strong{display:block}
+.how small{display:block;color:var(--sub);font-size:13px;line-height:1.6}
+.how .eg{margin-top:4px;font-size:12px;color:var(--sub)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin:0}
+.copy{margin-top:8px}
+.share{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;margin-top:16px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 14px}
+.pts{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:p}
+.pts li{background:var(--card);border-radius:12px;padding:12px 16px;counter-increment:p}
+.pts li::before{content:counter(p);font-family:Archivo,sans-serif;font-weight:900;color:var(--red);margin-right:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+.blog{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}
+.blog ul{margin:6px 0 0;padding-left:1.2em}
+.blog a{font-weight:700}
+.note{font-size:13px;color:var(--sub)}
+footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--sub);padding-block:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:800px){.app{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+.dx{margin-top:32px;border-top:3px solid var(--ink);padding-top:20px}
+.dx>h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.3}
+.dx .dsum{margin:0;color:var(--sub);font-size:14px}
+.dx .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dx .toc a{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.dx .dh{font-size:clamp(18px,2.4vw,22px);margin:28px 0 4px;scroll-margin-top:16px;line-height:1.35}
+.dx .dl{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dx .g{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.dx .cd{background:var(--card);border-radius:14px;padding:14px 16px}
+.dx .cd h4{margin:0 0 6px;font-size:15px;line-height:1.4}
+.dx .cd p{margin:0 0 6px;font-size:14px;line-height:1.75}
+.dx .cd ul,.dx .cd ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.dx .cd li{margin:2px 0}
+.dx .cd .k{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.dx .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dx table{border-collapse:collapse;width:100%;font-size:14px}
+.dx th,.dx td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.dx th{background:var(--card);font-weight:700}
+.dx td.n,.dx th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx tr.on td{background:var(--soft);font-weight:700}
+.dx .tps{display:grid;gap:8px}
+.dx .tps details{background:var(--card);border-radius:12px;padding:10px 14px}
+.dx .tps summary{cursor:pointer;font-weight:700;font-size:14px}
+.dx .tps pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.dx .cpb{font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:8px}
+.dx ol.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx ol.wk li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px}
+.dx ol.wk b{color:var(--red)}
+.dx .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dx .chk li{background:var(--card);border-radius:10px;padding:8px 12px 8px 36px;font-size:14px;position:relative}
+.dx .chk li::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dx .dnote{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dx .g{grid-template-columns:minmax(0,1fr)}}
+
+.safe{display:inline-block;margin:6px 0 0;font-size:14px;font-weight:700;background:var(--card);border-radius:10px;padding:8px 14px}
+fieldset{border:0;margin:0;padding:0}
+.st{display:block;font-weight:900;font-size:17px;margin:0 0 8px;padding:0}
+.st i{font:900 13px/1 Archivo,sans-serif;font-style:normal;color:var(--bg);background:var(--red);border-radius:999px;display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;vertical-align:2px}
+.step+.step{margin-top:22px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kinds label,.seg label{margin:0;font-size:14px;font-weight:700;cursor:pointer;position:relative}
+.kinds input,.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.kinds span,.seg span{display:grid;place-items:center;min-height:44px;padding:6px 16px;border:2px solid var(--line);border-radius:999px}
+.kinds input:checked+span,.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kinds input:focus-visible+span,.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.lim{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--sub)}
+.lim input{font:inherit;font-size:16px;width:6em;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+details.opt{border:2px solid var(--line);border-radius:14px;padding:0 16px;margin-top:12px}
+details.opt>summary{cursor:pointer;font-weight:900;font-size:16px;padding:13px 0;min-height:44px}
+details.opt>summary small{font-weight:700;font-size:13px;color:var(--sub);margin-left:6px}
+details.opt[open]{padding-bottom:16px}
+details.opt textarea{min-height:150px}
+details.opt label.ml{font-size:14px;font-weight:700}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q legend{float:left;width:100%;font-size:15px;font-weight:700;line-height:1.55;margin-bottom:8px;padding:0}
+.q .seg{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg span{padding:4px 6px;font-size:14px}
+.goarea{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.goarea .main{flex:1;font-size:17px;min-height:54px}
+.top3{list-style:none;counter-reset:t;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.top3 li{counter-increment:t;background:var(--bg);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.top3 li::before{content:counter(t);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:999px;background:var(--red);color:var(--bg);font:900 16px/30px Archivo,sans-serif;text-align:center}
+.top3 strong{display:block;font-size:16px;line-height:1.5}
+.top3 p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.65}
+.top3 .do{color:var(--ink)}
+.top3 .do b{font-size:12px;color:var(--red);margin-right:8px}
+.good{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.good li{padding-left:24px;position:relative}
+.good li::before{content:"";position:absolute;left:4px;top:.42em;width:12px;height:6px;border-left:3px solid var(--c-num);border-bottom:3px solid var(--c-num);rotate:-45deg}
+.limt{font-weight:700;font-size:14px;margin:12px 0 0}
+.view mark{cursor:pointer}
+.view mark.on,.view mark:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+.view .lg{text-decoration:underline dotted 2px var(--c-long);text-underline-offset:7px}
+.legend li.dot{border-style:dotted}
+.tip{margin:8px 0 0;font-size:14px;min-height:3.2em;line-height:1.6}
+.askq{width:100%;margin-top:14px;text-align:left;border-radius:14px;border-color:var(--line);font-weight:700}
+.hits{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dx .hit{border-top:4px solid var(--c)}
+.dx .hit h4{display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.dx .hit h4 span{flex:none;font-size:13px;color:var(--sub)}
+.dx .hit ul{list-style:none;padding:0;display:grid;gap:6px}
+.dx .hit li{background:var(--bg);border-radius:10px;padding:8px 12px;margin:0}
+.dx .hit li b{display:block;font-size:14px}
+.dx .hit li span{color:var(--sub);font-size:13.5px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rows li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border-radius:12px;padding:10px 12px}
+.rows i{font-style:normal;font-size:12px;font-weight:700;text-align:center;border:2px solid var(--line);border-radius:999px;padding:2px 4px;background:var(--bg)}
+.rows .ok i{border-color:var(--c-num);color:var(--c-num)}
+.rows .no i{border-color:var(--c-nonum);color:var(--c-nonum)}
+.rows b{display:block;font-size:15px;line-height:1.6}
+.rows span{display:block;font-size:13.5px;color:var(--sub);line-height:1.6}
+.dx .cd ul.ws{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ws li{border:2px solid var(--c-nonum);border-radius:10px;padding:4px 12px;font-weight:700;background:var(--bg);margin:0}
+.ws.near li{border-color:var(--c-vague)}
+.ws.ok li{border-color:var(--c-num)}
+.ws small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+#d-ex+p+.tw th:first-child{width:38%}
+.dx .warn{margin:0 0 10px;line-height:1.7}
+.dx .tps pre{max-height:320px;overflow:auto}
+@media(max-width:760px){.hits,.rows{grid-template-columns:minmax(0,1fr)}.out{padding:18px 16px}.top3 li{padding:12px 14px 12px 50px}.top3 li::before{left:11px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script src="/measure.js" defer></script>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="/">AIでちょっとラクする生活<b>｜診断・計算ツール</b></a></div></header>
+
+<section class="band"><div class="wrap">
+  <h1>書類診断</h1>
+  <p class="lead">職務経歴書・自己PR・志望動機の文を貼ると、直す所に色がついて、先に直す3つがわかります。求人票も貼ると、書類にまだない言葉が出ます。</p>
+  <p class="safe">貼った文は、どこにも送りません。保存もしません。登録もいりません。</p>
+
+  <div class="app">
+    <div>
+      <fieldset class="step"><legend class="st"><i>1</i>どの書類？</legend><div class="kinds">
+        <label><input type="radio" name="kind" value="rireki" checked><span>職務経歴書</span></label>
+        <label><input type="radio" name="kind" value="pr"><span>自己PR</span></label>
+        <label><input type="radio" name="kind" value="douki"><span>志望動機</span></label>
+      </div></fieldset>
+      <div class="step">
+        <label for="p" class="st"><i>2</i>書類の文を貼る</label>
+        <textarea id="p" placeholder="ここに文を貼ってください。名前や会社名は「A社」のように変えても大丈夫です。" autocomplete="off" spellcheck="false"></textarea>
+        <div class="row"><div class="chips"><button type="button" data-ex="rireki">例：職務経歴書</button><button type="button" data-ex="pr">例：自己PR</button><button type="button" data-ex="douki">例：志望動機</button></div><span class="cnt" id="cnt">0文字</span></div>
+        <p class="small">例は、どれも架空の人の文です。</p>
+        <label class="lim" for="lim">文字数の決まり（あれば）<input id="lim" inputmode="numeric" maxlength="5" placeholder="400" autocomplete="off">文字まで</label>
+      </div>
+      <details class="opt" id="jobbox"><summary>求人票とくらべる<small>なくてもOK</small></summary>
+        <label class="ml" for="j">求人票の「仕事内容」「必須条件」「歓迎条件」を貼る</label>
+        <textarea id="j" placeholder="募集ページの文を貼ってください" autocomplete="off" spellcheck="false"></textarea>
+      </details>
+      <details class="opt" id="qbox"><summary>8つの質問に答える<small>なくてもOK</small></summary>
+        <p class="small" style="margin:0 0 8px">文だけではわからない所です。</p>
+        <div id="qs"></div>
+      </details>
+      <div class="goarea"><button type="button" class="main" id="go">診断する</button><button type="button" id="clr">全部消す</button></div>
+    </div>
+
+    <div class="out" id="out">
+      <div class="score"><b id="sc">–</b><span id="of"></span></div>
+      <p class="verdict" id="vd" aria-live="polite">書類の文を貼って「診断する」を押してください</p>
+      <div id="more" hidden>
+        <ol class="top3" id="top3"></ol>
+        <p class="limt" id="limt" hidden></p>
+        <button type="button" class="askq" id="askq">8つの質問にも答えると、送り方や退職理由まで見られます</button>
+        <div id="goodw"><h3>もうできている所</h3><ul class="good" id="good"></ul></div>
+        <h3>直す所（色つき）</h3>
+        <div class="view" id="view"></div>
+        <p class="tip" id="tip" aria-live="polite"></p>
+        <ul class="legend" id="lg"></ul>
+        <a class="share" id="sx" target="_blank" rel="noopener">このツールをXで教える</a>
+      </div>
+    </div>
+  </div>
+  <div id="rdet"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap narrow">
+  <h2>書類を直すときのポイント</h2>
+  <ol class="pts">
+    <li><strong>実績は、「前」と「あと」の数で書く。</strong>「改善しました」だけでは、どれくらい良くなったかが伝わりません。件数・時間・人数のうち、数えられるものを使います。</li>
+    <li><strong>求人票と同じ言葉で書く。</strong>同じ経験でも、応募先が使っている言葉で書くと見つけてもらいやすくなります。経験がないことは書きません。</li>
+    <li><strong>退職理由を、先に用意しておく。</strong>採用担当者150名への調査では、応募書類で足りないと感じる項目に「退職理由」がいちばん多く挙がりました。</li>
+    <li><strong>「得意なこと・活かせる経験」の欄を作る。</strong>同じ調査で、職務経歴書に足りない項目としていちばん多かった所です。</li>
+    <li><strong>最後は、人に読んでもらう。</strong>色がつかない所にも、伝わりにくい所はあります。</li>
+  </ol>
+  <p class="note">調査の出典：<a href="https://www.geekly.co.jp/column/cat-jobsearch/resume_point_byrecruiter/" target="_blank" rel="noopener">ギークリー「採用担当150名に聞いた 応募書類で重視するポイント」</a>（転職エージェントが行った調査です）</p>
+
+  <h2 style="margin-top:32px">よくある質問</h2>
+  <div class="faq">
+    <details><summary>貼った書類は、どこかに送られますか？</summary><p>送られません。調べる作業はこの画面の中だけで行い、保存もしていません。ページを閉じると消えます。それでも心配なときは、名前や会社名を消してから貼ってください。消しても診断の結果はほとんど変わりません。</p></details>
+    <details><summary>書類選考に通るかどうかがわかりますか？</summary><p>いいえ。通るかどうかは、応募先が求めることや、ほかの応募者によって変わります。このツールは、読みにくい所や、書き足せる所を見つけるためのものです。</p></details>
+    <details><summary>AIが添削しているのですか？</summary><p>いいえ。決まったルールで、言葉の形を見ています。文の意味まで読んで直したいときは、結果に出てくる「AIに渡す頼み方」をコピーして使えます。</p></details>
+    <details><summary>就活のエントリーシートにも使えますか？</summary><p>使えます。「自己PR」か「志望動機」を選んで貼ってください。文字数の決まりがあるときは、その数も入れると、あと何文字書けるかが出ます。</p></details>
+    <details><summary>色がつかなければ完成ですか？</summary><p>完成とは限りません。伝えたいことが伝わっているかは、このツールではわかりません。だれかに読んでもらって、「何が得意な人だと思った？」と聞いてみてください。</p></details>
+  </div>
+
+  <div class="blog"><strong>次にすること</strong><ul>
+    <li><a href="https://ozaken.blog/?p=577">書くことが浮かばないとき：自己分析と職務経歴書をAIと作る方法</a></li>
+    <li><a href="https://ozaken.blog/?p=581">書類を出したあと：面接練習の相手をAIにしてもらう方法</a></li>
+    <li><a href="https://ozaken.blog/?p=129">文を整えたいとき：AIで文章を添削・リライトする方法</a></li>
+    <li><a href="/tenshoku/">まだ迷っているとき：転職タイプ診断</a></li>
+    <li><a href="/industry/">業界から考えたいとき：業界向き不向き診断</a></li>
+  </ul></div>
+  <p class="note" style="margin-top:18px">このツールは、決まったルールで言葉の形を見て、直す候補を出すものです。書類選考の結果を約束するものではありません。</p>
+</div></section>
+
+<footer class="band"><div class="wrap foot"><a href="/">ツール一覧</a><a href="https://ozaken.blog/">ブログ「AIでちょっとラクする生活」</a><a href="https://ozaken.blog/about/">運営者情報・お問い合わせ</a><a href="https://ozaken.blog/privacy-policy/">プライバシーポリシー・免責事項</a></div></footer>
+
+<script>
+window.DX=(()=>{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(id,t,lead,body)=>`<h3 class="dh" id="${id}">${e(t)}</h3>${lead?`<p class="dl">${e(lead)}</p>`:""}${body}`;
+const cards=(a,n)=>`<div class="g" style="--n:${n||2}">${a.map(c=>`<div class="cd">${c.k?`<span class="k">${e(c.k)}</span>`:""}${c.t?`<h4>${e(c.t)}</h4>`:""}${(c.p?[].concat(c.p):[]).map(x=>`<p>${e(x)}</p>`).join("")}${c.li?`<ul>${c.li.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${e(x)}</li>`).join("")}</ol>`:""}</div>`).join("")}</div>`;
+const tpls=a=>`<div class="tps">${a.map(([t,x],i)=>`<details${i===0?" open":""}><summary>${e(t)}</summary><pre>${e(x)}</pre><button type="button" class="cpb" data-dxcp>コピーする</button></details>`).join("")}</div>`;
+const week=a=>`<ol class="wk">${a.map((x,i)=>`<li><b>${i+1}日目</b><span>${e(x)}</span></li>`).join("")}</ol>`;
+const table=(h,rows,opt)=>{opt=opt||{};const num=opt.num||[];return `<div class="tw"><table${h.length>=3?' style="min-width:480px"':""}><thead><tr>${h.map((x,i)=>`<th${num.includes(i)?' class="n"':""}>${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,ri)=>`<tr${opt.on===ri?' class="on"':""}>${r.map((x,i)=>`<td${num.includes(i)?' class="n"':""}>${e(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const chk=a=>`<ul class="chk">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
+const wrap=(title,sum,secs,note)=>`<section class="dx" aria-label="${e(title)}"><h2>${e(title)}</h2><p class="dsum">${e(sum)}</p><ul class="toc">${secs.map(s=>`<li><a href="#${s[0]}">${e(s[1])}</a></li>`).join("")}</ul>${secs.map(s=>s[2]).join("")}${note?`<p class="dnote">${e(note)}</p>`:""}</section>`;
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dxcp]");if(!b)return;const pre=b.previousElementSibling;const t=pre.textContent;try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(err){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="選択しました。コピーしてください"}setTimeout(()=>b.textContent="コピーする",2200)});
+return {e,sec,cards,tpls,week,table,chk,wrap};
+})();
+</script>
+<script>
+{
+/* ---- 書類診断：文を調べる部分（すべてこの画面の中だけで動く） ---- */
+const LONG=80;
+const half=s=>s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\u3000/g," ");
+const CAT=[
+ {k:"nonum",t:"数字を足せそうな実績",how:"「いくつから、いくつに」を足します。正確な数がわからなければ「約」をつけ、数え方を説明できる数だけ書きます。"},
+ {k:"word",t:"書き言葉に直す所",how:"話し言葉や、書類では使わない言い方です。下の「→」の形に直します。"},
+ {k:"neg",t:"後ろ向きに読まれやすい言葉",how:"事実は短く1文にして、続けて「次に何をしたいか」を書きます。うそに変える必要はありません。"},
+ {k:"vague",t:"ぼんやりした言葉",how:"だれでも使える言葉なので、読む人に場面が浮かびません。下の質問の答えに置きかえます。"},
+ {k:"weak",t:"遠回しな言い方",how:"短く言い切ると、自分がしたことがはっきりします。"},
+ {k:"long",t:"長い文（"+LONG+"文字をこえる）",how:"「〜し、」「〜ですが、」の所で切って、2つの文に分けます。1文に書くことは1つにします。"},
+ {k:"mix",t:"「です・ます」と「だ・である」の混在",how:"どちらかにそろえます。箇条書きの中の「〜を担当」のような止め方は、そのままで大丈夫です。"}
+];
+const CK=Object.fromEntries(CAT.map((c,i)=>[c.k,i]));
+/* [種類, 正規表現, 直し方・問いかけ, 前の1グループを飛ばすか, 除く条件] */
+const R=[
+ ["word",/御(社|行|校|院|庁|団体|園|店)/g,m=>"→ 貴"+m[1]+"（「御"+m[1]+"」は話すときの言葉）"],
+ ["word",/弊社/g,"→ 現職・前職・同社（応募先から見ると「弊社」は変になります）"],
+ ["word",/(^|[。\n]\s*)(なので)/g,"→ そのため",1],
+ ["word",/(^|[。\n]\s*)(だから|でも|あと|それで)(?=、)/g,"→ そのため／しかし／また",1],
+ ["word",/すごく|めちゃくちゃ|めっちゃ|ものすごく/g,"→ 数字か、具体的な様子に"],
+ ["word",/ちゃんと/g,"→ 正しく・決めた手順どおりに など"],
+ ["word",/やっぱり?/g,"→ やはり（なくても通じることが多い）"],
+ ["word",/いろんな/g,"→ 何と何かを具体的に"],
+ ["word",/みたい[なに]/g,"→ のような／のように"],
+ ["word",/(?:し|やっ|なっ|行っ|持っ|使っ)て(?:て|る|ます|ました)(?=[、。])|じゃ(?:なく|ない|あり)|って(?:いう|言う)/g,"→ 「しています」「ではなく」「という」のように略さず書く"],
+ ["word",/(?:見|食べ|来|出|着|起き|受け|続け|覚え|決め|考え|伝え)れ(?=る|ま|た|な)/g,"→ 「見られる」のように「ら」を入れる"],
+ ["word",/(アル|メガ|ギガ|キロ|テラ)?バイト(?!数)/g,"→ アルバイト",0,m=>m[1]],
+ ["word",/お客さん/g,"→ お客様（または 顧客）"],
+ ["neg",/不満[^。、\n]{0,5}|嫌気|嫌(?:だ|で|に)[^。、\n]{0,5}|(?:つら|辛)(?:い|く|かった)|仕方なく|やむを得ず|人間関係(?:が|に|の|も)[^。、\n]{0,8}|残業が(?:多|続)[ぁ-ん]{0,5}|給[料与]が[^。、\n]{0,6}|評価(?:され|してもらえ)(?:な|ず)[^。、\n]{0,5}|ブラック(?:企業|な)|できませんでした|できなかった|飽き(?:て|た)/g,"事実は短く。続けて「次にしたいこと」を1文で"],
+ ["neg",/合わ(?:ない|なかった|なく|ず)/g,"事実は短く。続けて「次にしたいこと」を1文で",0,(m,a,b)=>/[間に問い見]$/.test(b)],
+ ["neg",/苦手[^。、\n]{0,4}/g,"苦手なことだけで終わらせず、どう補っているかを足す",0,(m,a)=>/克服|直|補/.test(a)],
+ ["neg",/ストレス/g,"どんな状況だったかを、事実だけで短く",0,(m,a)=>/^(なく|フリー|チェック|なし)/.test(a)],
+ ["vague",/(?:円滑|スムーズ)な?コミュニケーション|コミュニケーション(?:能力|スキル|力)?/g,"だれと話して、何が決まった（解決した）？"],
+ ["vague",/責任感/g,"最後までやりとげた仕事は、どれ？"],
+ ["vague",/協調性/g,"だれの、どんな意見をまとめた？"],
+ ["vague",/向上心|行動力|忍耐力|継続力|柔軟性|チャレンジ精神|リーダーシップ|(?:マネジメント|問題解決|課題解決)(?:能力|力)/g,"それが伝わる出来事を1つ書くと？"],
+ ["vague",/(?:様々|さまざま|色々|いろいろ)(?:な|と)/g,"何と何？ 2つまで具体的に"],
+ ["vague",/数多くの|多くの|多数の|たくさんの/g,"何人？ 何件？"],
+ ["vague",/幅広[いく]/g,"どこから、どこまで？"],
+ ["vague",/(?:頑張|がんば)(?:りました|ってきました|ってきた|りたい|って|った|り|る)/g,"実際に何をした？"],
+ ["vague",/(?:努力|尽力)(?:しました|してきました|しています|いたしました|し)?/g,"どんなやり方で？ 1つだけ選ぶと？"],
+ ["vague",/一生懸命|精一杯|全力で|懸命に/g,"何を、どれくらい続けた？"],
+ ["vague",/積極的(?:に|な)|主体的(?:に|な)|自主的(?:に|な)|率先して/g,"言われる前に、自分から始めたことは何？"],
+ ["vague",/しっかりと?|きちんと|徹底的に|丁寧(?:に|な)/g,"どんな手順でやった？"],
+ ["vague",/円滑(?:に|な)|スムーズ(?:に|な)/g,"前はどこで止まっていて、何が変わった？"],
+ ["vague",/大幅(?:に|な)|飛躍的に|大きく(?=改善|向上|貢献|伸|増|減)/g,"いくつから、いくつに？"],
+ ["vague",/柔軟(?:に|な)|臨機応変(?:に|な)?/g,"予定とちがう何が起きて、どう動いた？"],
+ ["vague",/(?:に)?貢献(?:しました|してきました|できました|いたしました|し(?=、))/g,"何が、どう良くなった？"],
+ ["vague",/成長(?:しました|できました|することができました)/g,"前とくらべて、何ができるようになった？"],
+ ["vague",/(?:多くのことを|大切さを)学び(?:ました|、)|学ばせていただ[^。、\n]{0,6}/g,"学んだあと、仕事のやり方の何を変えた？"],
+ ["vague",/やりがいを感じ[^。、\n]{0,6}/g,"どんな場面で感じた？"],
+ ["vague",/(?:企業|経営)?理念に(?:深く|強く)?共感[^。、\n]{0,6}|社風に[^。、\n]{0,8}/g,"どの言葉に？ 自分のどんな経験と重なる？"],
+ ["vague",/魅力(?:に|を)感じ[^。、\n]{0,6}|惹かれ[^。、\n]{0,6}/g,"どこに？ ほかの会社ではなく、この応募先だけの点は？"],
+ ["weak",/させていただ(?:きました|いております|いています|いた|き(?=、))/g,"→ しました／しています"],
+ ["weak",/(?:する|出す|得る|つなげる|上げる|減らす)?ことができ(?:ました|ます|た(?=[。、]))/g,"→ 「〜しました」「〜できます」と短く"],
+ ["weak",/と(?:思います|思っております|思っています|思いました)|ように思います|かもしれません/g,"→ 〜です／〜します、と言い切る"],
+ ["weak",/(?:携わ|関わ)(?:りました|ってきました|っており?ました|っており?ます|っていました|っています|った|り(?=、))/g,"自分の担当はどこ？（中心・補助・1人で など）"],
+ ["weak",/お?手伝い(?:を)?(?:しました|していました|する)|補助的な/g,"任されていた作業の名前を書く"],
+ ["weak",/(?:など|等)の(?:業務|仕事)/g,"いちばん多かった作業を2つ書く"]
+];
+const DATE=/(?:令和|平成|昭和)?[0-9]{1,4}年(?!間)(?:度)?(?:\s*[0-9]{1,2}月(?!間)(?:\s*[0-9]{1,2}日(?!間))?)?|[0-9]{1,2}月[0-9]{1,2}日|[0-9]{4}[\/.\-][0-9]{1,2}(?:[\/.\-][0-9]{1,2})?/g;
+const NUM=/[0-9][0-9,.]*\s*(?:万|億|千)?\s*(?:円|%|パーセント|割|倍|人(?!ひとり)|名|件|個|回|社|店舗|店|台|本|冊|品|種類|時間|分|秒|日間?|週間|[かヶカケ]月|年間|年|位|点|席|坪|拠点|部署|ページ|PV|ポイント|語|校|床|室|枚|食|票|歳|t|kg)|[0-9][0-9,.]*\s*(?:万|億)|[一二三四五六七八九十百千]+(?:割|倍|社|店舗|件|名)/g;
+const ACH=/(?:売上|売り上げ|受注|契約|利益|粗利|成約|集客|来店|客単価|満足度|残業|ミス|クレーム|コスト|費用|経費|作業時間|時間|離職|応募|アクセス|回転|在庫|ロス|生産性|効率)[^。\n]{0,14}?(?:改善|向上|削減|増加|増や|減ら|減少|減り|増え|達成|伸ば|伸び|拡大|短縮|高め|上げ|下げ|獲得)(?:[ぁ-ん]{0,2}(?:貢献|寄与))?[ぁ-ん]{0,6}|(?:業績|成績|成果|実績|結果)を(?:上げ|あげ|残|出|収め|挙げ)[ぁ-ん]{0,6}|(?:改善|向上|削減|短縮|効率化|達成|増加|拡大)(?:し|させ|され|でき|に(?:貢献|つな))[ぁ-ん]{0,6}/g;
+const POL=/(?:です|ます|ました|ません|でした|でしょう|ください|ましょう|ませんでした)(?:。|！|？|!|\?)$/;
+const PLA=/(?:である|だった|であった|だ|た|る|う|く|ない|い)。$/;
+
+function sentences(t){ /* 文と改行に分ける。位置は元の文のまま */
+  const out=[],re=/[^。！？!?\n]*(?:[。！？!?]+[」』）)]*|(?=\n)|$)|\n/g;let m;
+  while((m=re.exec(t))){if(!m[0]){if(re.lastIndex>=t.length)break;if(t[re.lastIndex]==="\n"){out.push({a:re.lastIndex,b:re.lastIndex+1,s:"\n",nl:1});re.lastIndex++;continue}re.lastIndex++;continue}
+    out.push({a:m.index,b:m.index+m[0].length,s:m[0],nl:m[0]==="\n"?1:0})}
+  return out;
+}
+const bare=s=>s.replace(/^[\s・●■◆○◇※\-*【】0-9.()]+/,"").trim();
+function scan(raw,kind){
+  const t=half(raw),S=sentences(t),hits=[];
+  for(const [k,re,q,pre,ng] of R){
+    re.lastIndex=0;let m;
+    while((m=re.exec(t))){
+      if(!m[0]){re.lastIndex++;continue}
+      const p=pre?m[1].length:0,a=m.index+p,b=m.index+m[0].length;
+      if(ng&&ng(m,t.slice(b,b+12),t.slice(Math.max(0,a-3),a)))continue;
+      hits.push({a,b,k,s:raw.slice(a,b),q:typeof q==="function"?q(m):q});
+      if(pre&&m[0].length===p)re.lastIndex++;
+    }
+  }
+  const md=t.replace(DATE,x=>"□".repeat(x.length));
+  const real=S.filter(x=>!x.nl&&bare(x.s).length>1);
+  const hasNum=x=>{NUM.lastIndex=0;return NUM.test(md.slice(x.a,x.b))};
+  real.forEach((x,i)=>{
+    const seg=md.slice(x.a,x.b);ACH.lastIndex=0;const m=ACH.exec(seg);
+    if(m&&!hasNum(x)){
+      const nx=real[i+1],pv=real[i-1];
+      const near=(nx&&!/\n\s*\n/.test(t.slice(x.b,nx.a))&&hasNum(nx)&&/結果|その|これ|前年|約|→|から|まで|になっ|に(?:減|増)/.test(nx.s))||(pv&&/結果|これにより|その結果/.test(x.s)&&hasNum(pv)&&pv.b===x.a);
+      const after=seg.slice(m.index,m.index+m[0].length+10);
+      if(!near&&!/たい|ために|ため、|べく|目指|はず|ません/.test(after)&&!/(?:減ら|増や|伸ば)す(?!。)|(?:高め|上げ|下げ|増え|伸び)る(?!。)|(?:改善|向上|削減|短縮|達成|拡大|増加|効率化)する(?!。)/.test(after))hits.push({a:x.a+m.index,b:x.a+m.index+m[0].length,k:"nonum",s:raw.slice(x.a+m.index,x.a+m.index+m[0].length),q:"いくつから、いくつに？ いつからいつまでに？"});
+    }
+  });
+  const L=real.filter(x=>bare(x.s).length>LONG&&/[。、]/.test(x.s));
+  L.forEach(x=>hits.push({a:x.a,b:x.b,k:"long",s:raw.slice(x.a,x.b).trim(),q:bare(x.s).length+"文字あります。どこで切れる？",n:bare(x.s).length}));
+  const pol=real.filter(x=>POL.test(x.s)),pla=real.filter(x=>!POL.test(x.s)&&PLA.test(x.s));
+  const M=[];if(pol.length&&pla.length){(pol.length<pla.length?pol:pla).forEach(x=>{const e=x.s.match(/(?:ませんでした|である|であった|だった|ました|でした|ません|です|ます|.{2})。$/);const w=e?e[0].length:2;M.push({a:x.b-w,b:x.b,k:"mix",s:raw.slice(Math.max(x.a,x.b-12),x.b),q:pol.length<pla.length?"ほかの文は「だ・である」です":"ほかの文は「です・ます」です"})})}
+  /* 言葉のしるしは、重なったら先の種類を残す。長い文は文ごとの下線なので別に持つ */
+  NUM.lastIndex=0;let q;const G=[];while((q=NUM.exec(md)))G.push({a:q.index,b:q.index+q[0].length,k:"num",s:raw.slice(q.index,q.index+q[0].length),q:"数字が入っています（よいところ）"});
+  const W=hits.filter(h=>h.k!=="long").sort((x,y)=>x.a-y.a||CK[x.k]-CK[y.k]||(y.b-y.a)-(x.b-x.a)),O=[];let end=-1;
+  for(const h of W){if(h.a>=end){O.push(h);end=h.b}else{const p=O[O.length-1];if(CK[h.k]<CK[p.k]){O[O.length-1]=h;end=h.b}}}
+  let run=1,same=0;for(let i=1;i<real.length;i++){const e=s=>s.slice(-4);if(/。$/.test(real[i].s)&&e(real[i].s)===e(real[i-1].s)){run++;same=Math.max(same,run)}else run=1}
+  const free=h=>!O.some(o=>h.a<o.b&&o.a<h.b);
+  const V=O.concat(M.filter(free));const V2=V.concat(G.filter(h=>!V.some(o=>h.a<o.b&&o.a<h.b))).sort((x,y)=>x.a-y.a);
+  return {t,S,view:V2,H:O.concat(M,hits.filter(h=>h.k==="long")),nums:[...new Set(G.map(g=>g.s))],same,len:raw.replace(/\s/g,"").length};
+}
+
+/* 書く項目がそろっているか */
+const KIND={
+ rireki:{n:"職務経歴書",items:[
+  ["職務要約",/職務要約|職務概要|経歴要約|キャリアサマリー|要約/,"これまでの仕事を3〜5行でまとめて、いちばん上に置く"],
+  ["働いた時期",/[0-9]{4}(?:年|[\/.])\s*[0-9]{1,2}月?\s*(?:〜|～|~|-|ー|–|―|から|より)/,"「2021年4月〜2024年3月」のように、始まりと終わりを書く"],
+  ["担当した仕事",/業務内容|担当業務|職務内容|仕事内容|主な業務|担当/,"何を担当していたかを、作業の名前で3つほど書く"],
+  ["仕事の規模",/従業員|社員数|チーム|メンバー|[0-9]+\s*(?:名|人|店舗|拠点|社)/,"会社やチームの人数、受け持った件数など、大きさがわかる数を足す"],
+  ["実績",/実績|成果|達成|受賞|表彰|[0-9]+\s*(?:%|件|倍|割|万円)/,"良くなったことを、数字といっしょに1つ以上書く"],
+  ["活かせる経験・スキル",/活かせる|生かせる|スキル|資格|使用ツール|得意分野|Excel|Word|PowerPoint/i,"応募先で使える経験・道具・資格を、見出しをつけてまとめる"],
+  ["自己PR",/自己PR|自己ピーアール|強み/i,"強みを1つにしぼり、出来事と結果をセットで書く"]]},
+ pr:{n:"自己PR",items:[
+  ["強みのひとこと",/強み|得意|長所|持ち味/,"はじめの1文で「私の強みは〇〇です」と言い切る"],
+  ["どこで、何をしていたか",/前職|現職|店舗|部署|チーム|担当|アルバイト|として|年間/,"職場・役割・期間を1文で書く"],
+  ["自分で工夫したこと",/工夫|そこで|見直|提案|作成|作り|導入|取り入れ|声をか|心がけ|変え|始め/,"困っていたことと、自分から変えたことを書く"],
+  ["その結果",/結果|達成|減(?:り|ら|少)|増(?:え|や|加)|短縮|[0-9]+\s*(?:%|件|倍|割|人|名|時間|分|万円)/,"工夫のあとで変わったことを、数字といっしょに書く"],
+  ["応募先でどう使うか",/貴(?:社|店|院|校|行|園|団体|庁)|御社|入社後|活か(?:し|せ)|生か(?:し|せ)/,"最後の1文で、応募先のどの仕事に使うかを書く"]]},
+ douki:{n:"志望動機",items:[
+  ["この応募先だけの点",/(?:貴|御)(?:社|店|院|校|行|園|団体|庁)の(?!(?:経営|企業)?理念|社風|一員|発展|役に|力に|雰囲気)|「[^」\n]{2,}」/,"公式サイトなどで調べた、商品・事業・取り組みの名前を1つ入れる"],
+  ["自分の経験とのつながり",/前職|現職|これまで|経験|アルバイト|担当して/,"そこに引かれた理由を、自分の経験から1つ書く"],
+  ["入社してからしたいこと",/入社後|たいと(?:考|思)|たいです|していき|取り組み(?:たい|ます)|貢献し/,"どの仕事で、何をしたいかを1文で書く"],
+  ["使える経験やスキル",/活か(?:し|せ)|生か(?:し|せ)|スキル|資格|得意|[0-9]+\s*(?:年間|件|名|人)/,"応募先の仕事に使える経験を、具体的に1つ書く"]]}
+};
+const items=(t,k)=>KIND[k].items.map(([n,re,tip])=>({n,ok:re.test(t),tip}));
+const ONLY=/(?:貴|御)(?:社|店|院|校|行|園|団体|庁)/;
+
+/* 求人票の言葉をひろって、書類にあるかを見る */
+const STOP=new Set("仕事 会社 募集 応募 内容 勤務 時間 具体 具体的 様々 多数 大手 人材 人物 環境 成長 活躍 中心 一緒 自分 積極 積極的 不問 学歴 職種 業種 業界 未経験 正社員 契約社員 新卒 第二新卒 目標 必要 企業 当社 弊社 自社 入社 研修 制度 充実 予定 今回 事業拡大 社員 部署 配属 ポジション メンバー チーム スタッフ サービス 提供 実施 作成 対応 管理 運営 歓迎 必須 条件 以下 上記 場合 目的 実現 意欲 興味 関心 得意 大切 重要 高校 大学 卒業 経験 経験者 業務 担当 資格 能力 スキル 知識 実務 基本 基本的 操作 使用 可能 優遇 以上 以内 程度 関連 全般 一般 各種 仕事内容 業務内容 応募資格 応募条件 求める人物像 必須条件 歓迎条件 歓迎要件 必須要件 お客様 客様 株式会社 東京都 大阪府 年間休日 完全週休 土日祝 残業 月給 年収 賞与 昇給 交通費 社会保険 完備 理解 安心 丁寧 先輩 フォロー 最初 将来 幹部候補 増員 欠員 急募 幅広 日常 円滑 主体的 主体 柔軟 前向 明日 今後 事業 方針 協力 連携 推進 向上 改善 達成 発揮 活用 参加 相談 質問 確認 支援 依頼 準備 出勤 転勤 担当者 責任者 アシスタント".split(" "));
+const CUT=/経験者?|以上|以内|程度|および|及び|または|又は|関連|業務|実務|歓迎|必須|可能|優遇|知識|スキル|能力|基本的?|操作|使用|向け|各種|全般|当社|弊社|自社|社内外|社内|社外|未満|不問|年数|尚可|出来|有無|保有|取得|作成|担当|補助/;
+const SYN={"接客":["お客様対応","来店","販売"],"販売":["接客"],"営業":["セールス","商談","新規開拓"],"新規開拓":["飛び込み","テレアポ","新規顧客"],"マネジメント":["管理職","リーダー","育成","店長","主任"],"育成":["教育","指導","新人"],"指導":["教育","育成"],"在庫管理":["棚卸","発注"],"電話対応":["受電","架電","電話"],"顧客対応":["お客様対応","接客","問い合わせ"],"顧客":["お客様","取引先"],"事務":["書類作成","データ入力","伝票"],"データ入力":["入力"],"資料作成":["PowerPoint","提案書","報告書"],"経理":["仕訳","決算","請求"],"企画":["提案","立案"],"分析":["集計","データ"],"広報":["SNS","プレスリリース"],"運用":["更新","投稿"],"開発":["実装","プログラミング"],"プレゼン":["発表","提案"]};
+function words(job){
+  const t=half(job),sc=new Map();let sec="none";
+  const HEAD=[["skip",/^(?:給与|月給|年収|待遇|福利厚生|休日|休暇|勤務時間|勤務地|就業時間|選考|応募方法|会社概要|アクセス|社会保険|各種手当|雇用形態|契約期間|試用期間|所在地|設立|従業員数)/],["must",/^(?:必須|応募資格|応募条件|必要な|対象となる方|求めるスキル)/],["want",/^(?:歓迎|優遇|あれば|尚可)/],["job",/^(?:仕事内容|業務内容|職務内容|お任せ|具体的|主な業務)/],["who",/^(?:求める人物|こんな方|向いている)/]];
+  const WT={must:3,want:2,job:2,who:1.2,none:1.6};
+  for(let ln of t.split(/\n|。/)){
+    ln=ln.trim();if(!ln)continue;const h=ln.replace(/^[^一-龠ぁ-んァ-ヴA-Za-z0-9]+/,"");
+    for(const [n,re] of HEAD)if(re.test(h)){sec=n;break}
+    if(sec==="skip")continue;
+    const raw=ln.replace(DATE," ").match(/[A-Za-z][A-Za-z0-9+#.]*[一-龠々ァ-ヴー]*|[一-龠々ァ-ヴー]+(?:[A-Za-z0-9+#]+)?/g)||[];
+    for(const r of raw)for(let w of r.split(CUT)){
+      w=w.replace(/^[要各同全新約他等主]+(?=[一-龠ァ-ヴ]{2})/,m=>/^新規/.test(w)?m:"").replace(/[等他内外上中方者的]$/,"").replace(/^ー+/,"");
+      const kan=/^[一-龠々]+$/.test(w),kat=/^[ァ-ヴー]+$/.test(w),lat=/^[A-Za-z0-9+#.]+$/.test(w);
+      if(STOP.has(w)||w.length<2||(kat&&w.length<3)||w.length>12||(kan&&/^(?:[年月日時分円万名人社件]+)$/.test(w))||(lat&&w.length<2))continue;
+      const e=sc.get(w)||{w,n:0,p:0};e.n++;e.p=Math.max(e.p,WT[sec]+(w.length>=4?1:w.length>=3?.5:0));sc.set(w,e);
+    }
+  }
+  let A=[...sc.values()].map(e=>({w:e.w,v:e.p+Math.min(e.n-1,2)*.8,n:e.n}));
+  A=A.filter(x=>!A.some(y=>y!==x&&y.w.length>x.w.length&&y.w.includes(x.w)&&x.n<=y.n));
+  return A.sort((x,y)=>y.v-x.v).slice(0,12).map(x=>x.w);
+}
+function match(doc,job){
+  const d=half(doc).toLowerCase();
+  return words(job).map(w=>{
+    const l=w.toLowerCase();if(d.includes(l))return {w,st:"ok"};
+    const parts=l.match(/[一-龠々]{2}|[ァ-ヴー]{3,}|[a-z0-9+#.]{2,}/g)||[];
+    if(parts.length>1&&parts.every(p=>d.includes(p)))return {w,st:"near",v:parts.join("・")};
+    for(const [k,a] of Object.entries(SYN))if(w.includes(k)){const f=a.concat(k===w?[]:[k]).find(x=>d.includes(x.toLowerCase()));if(f)return {w,st:"near",v:f}}
+    return {w,st:"no"};
+  });
+}
+
+/* AIに渡す前に、会社名や連絡先を置きかえる */
+function maskText(raw){
+  const used=[],map=new Map(),A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";let n=0;
+  let t=raw.replace(/[\w.+\-]+@[\w\-]+\.[\w.\-]+/g,()=>{n++;return "[メール]"})
+   .replace(/[0０][0-9０-９]{1,4}[-ー－‐(（)）][0-9０-９]{1,4}[-ー－‐)）][0-9０-９]{3,4}/g,()=>{n++;return "[電話番号]"})
+   .replace(/〒?\s?[0-9０-９]{3}[-－‐][0-9０-９]{4}(?![0-9０-９])/g,()=>{n++;return "[郵便番号]"})
+   .replace(/(?:東京都|北海道|(?:京都|大阪)府|[一-龠]{2,3}県)[一-龠々ァ-ヴーヶケ]{2,20}[0-9０-９]+(?:[-－‐][0-9０-９]+|丁目|番地?|号|[0-9０-９])+/g,()=>{n++;return "[住所]"})
+   .replace(/((?:氏名|名前|フリガナ|ふりがな)[ 　]*[:：][ 　]*)[^\n]{2,20}/g,(m,a)=>{n++;return a+"[名前]"});
+  const nm=(m,core)=>{const key=core.replace(/株式会社|有限会社|合同会社/g,"");if(!map.has(key)){map.set(key,(A[map.size]||"X")+"社")}n++;return map.get(key)};
+  const N="一-龠々ァ-ヴーA-Za-zＡ-Ｚａ-ｚ0-9・&",K="(?:株式会社|有限会社|合同会社)",E="(?=(?:入社|退社|在籍|勤務|様)|[^"+N+"]|$)";
+  t=t.replace(new RegExp("((?:[0-9０-９]+[年月日])*)(["+N+"]{1,20}"+K+")"+E,"g"),(m,p,c)=>p+nm(c,c))
+   .replace(new RegExp(K+"["+N+"]{1,20}?"+E,"g"),m=>nm(m,m));
+  for(const [k,v] of map)if(k.length>=3)t=t.split(k).join(v);
+  return {t,n};
+}
+
+/* ---- 画面 ---- */
+const $=id=>document.getElementById(id),D=DX;
+const QS=[
+ ["fit","応募先に合わせて、書き出しや自己PRを変えましたか？","応募先ごとに変えるのは、書き出しの1〜2文と、自己PRの最後の1文だけでもかまいません。求人票の「必須」にある言葉のうち、経験があるものを先に書きます。"],
+ ["why","退職理由（転職の理由）を、前向きな言葉で1〜2文にできますか？","「いまの職場でできたこと」＋「次にしたいこと」の順で2文にします。採用担当者への調査では、応募書類で足りないと感じる項目に「退職理由」がいちばん多く挙がっています。"],
+ ["num","書いた数字や実績は「どう数えたの？」と聞かれて説明できますか？","説明できない数字は、面接で困ります。「約」をつけるか、数えられる別の数字に変えます。"],
+ ["gap","働いていない期間があるなら、ひとこと説明がありますか？","「資格の勉強のため」「家族の都合のため（いまは働けます）」のように、1行で事実を書きます。くわしい事情まで書く必要はありません。"],
+ ["same","履歴書と職務経歴書で、会社名や時期が同じになっていますか？","2つを横に並べて、会社名・入社した月・辞めた月を1つずつ見くらべます。"],
+ ["base","日付・連絡先・写真は、いまのものですか？","前の応募で使ったファイルの日付が残りやすい所です。電話番号とメールも、1文字ずつ見ます。"],
+ ["form","ファイルの形や名前は、募集ページの指示どおりですか？","PDFかWordか、名前のつけ方、送る方法を、募集ページでもう一度見ます。"],
+ ["eye","自分以外の人に、1回読んでもらいましたか？","「この人は何が得意だと思った？」と聞いてみます。自分の伝えたいことと違ったら、書き出しを直します。"]
+];
+const SAMPLE={
+ rireki:"■職務要約\n食品メーカーで、法人営業を5年間担当しました。既存のお客様約40社を受け持ち、見積もりから納品後のフォローまで幅広く対応してきました。\n\n■職務経歴\n2020年4月〜現在　株式会社サンプル食品（従業員約200名）\n営業部　法人営業担当\n・スーパー向けの商品提案、見積書の作成、納期の調整などの業務\n・売上の向上に貢献しました。\n・新人教育にも携わりました。\n\n■自己PR\n私は責任感があり、お客様とのコミュニケーションを大切にしてきました。なので、様々な要望にも柔軟に対応することができます。御社でも頑張りたいと思います。",
+ pr:"私の強みは、ミスを減らす仕組みを考えることです。前職の通販会社では、受注の事務を3年間担当していました。月に約20件の入力ミスがあったため、確認する順番を1枚の表にまとめ、2人で見直すやり方を提案しました。その結果、半年後のミスは月3件まで減りました。貴社の受発注の仕事でも、まちがいの原因を見つけて、やり方を変えることに力を出します。",
+ douki:"御社の経営理念に共感し、応募しました。前の会社は残業が多くて人間関係も良くなかったので、次は長く働ける会社がいいと思いました。接客の経験を活かして、すごく成長できると思うので、様々なことに積極的にチャレンジし、一日でも早く戦力になれるように、先輩方からしっかりと学ばせていただきながら、精一杯頑張りたいと考えております。"
+};
+const JOB="【仕事内容】\n既存のお客様への法人営業をお任せします。見積書の作成、納期の調整、展示会での商品提案など。新規開拓は月に数件ほどです。\n【必須条件】\n・法人営業の経験3年以上\n・Excelの基本操作（関数、ピボットテーブル）\n・普通自動車免許\n【歓迎条件】\n・食品業界の経験、後輩の指導経験\n・SFA（Salesforceなど）の使用経験\n【給与】月給28万円以上";
+const kind=()=>document.querySelector("input[name=kind]:checked").value;
+const ans=()=>Object.fromEntries(QS.map(([k])=>{const c=document.querySelector("input[name=q_"+k+"]:checked");return [k,c?c.value:""]}));
+$("qs").innerHTML=QS.map(([k,q],i)=>`<fieldset class="q"><legend>${i+1}. ${D.e(q)}</legend><div class="seg">${[["yes","できた"],["no","まだ"],["na","関係ない"]].map(([v,t])=>`<label><input type="radio" name="q_${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`).join("");
+
+let on=false,LAST=null;
+function analyse(){
+  const raw=$("p").value,k=kind(),job=$("j").value.trim(),lim=parseInt(half($("lim").value).replace(/\D/g,""),10)||0;
+  const r=scan(raw,k),it=items(r.t,k),mt=job?match(raw,job):[],A=ans();
+  const by={};r.H.forEach(h=>(by[h.k]=by[h.k]||[]).push(h));
+  const c=x=>(by[x]||[]).length,no=mt.filter(x=>x.st==="no"),ok=mt.filter(x=>x.st==="ok");
+  const F=[];const add=(p,t,w,d)=>F.push({p,t,w,d});
+  if(lim&&r.len>lim)add(99,"決まりの文字数を"+(r.len-lim)+"文字こえています","決まりを守っているかは、最初に見られる所です。","長い文と、ぼんやりした言葉から消していきます。");
+  if(k==="douki"&&!it[0].ok)add(96,"この応募先だけの点を、1つ入れる","いまの文は、会社の名前を変えればほかの会社にも出せてしまいます。",it[0].tip+"。");
+  if(mt.length>=4&&ok.length+mt.filter(x=>x.st==="near").length*.5<mt.length*.4)add(94,"求人票の言葉を、書類に入れる","求人票の"+mt.length+"語のうち、書類にそのまま入っているのは"+ok.length+"語です。","まだない言葉（"+no.slice(0,4).map(x=>x.w).join("・")+"）のうち、本当に経験があるものだけを足します。");
+  if(k!=="douki"&&c("nonum"))add(92,"実績に数字を足す","「"+by.nonum[0].s+"」は、どれくらい良くなったのかがまだわかりません。",CAT[0].how);
+  else if(k!=="douki"&&!r.nums.length&&r.len>=60)add(93,"数字を1つ入れる","文の中に、量や大きさがわかる数字がまだありません。","担当した人数・件数・期間・かかった時間のうち、すぐ言えるものを1つ足します。");
+  if(A.why==="no")add(86,"退職理由を、1〜2文で用意する",QS[1][2].split("。")[1]+"。",QS[1][2].split("。")[0]+"。");
+  if(A.fit==="no")add(job?70:88,"応募先に合わせて、書き出しを変える","同じ文をどこにでも出すと、「なぜここなのか」が伝わりません。",QS[0][2]);
+  const miss=it.filter((x,i)=>!x.ok&&!(k==="douki"&&i===0)&&!(x.n==="実績"&&c("nonum")));
+  if(miss.length)add(84+Math.min(miss.length,4),"「"+miss[0].n+"」"+(miss.length>1?"など"+miss.length+"つ":"")+"を書き足す","読む人が知りたいことが、まだ見つかりませんでした。",miss.slice(0,2).map(x=>x.n+"："+x.tip+"。").join(" "));
+  if(c("neg"))add(82,"後ろ向きに読まれやすい所を言いかえる","「"+by.neg[0].s+"」は、理由だけで終わると不満に見えやすい言葉です。",CAT[CK.neg].how);
+  if(c("word"))add(80,"書き言葉に直す","「"+by.word[0].s+"」など"+c("word")+"か所あります。すぐ直せて、印象が変わりやすい所です。",by.word.slice(0,2).map(h=>"「"+h.s+"」"+h.q).join("　"));
+  if(A.same==="no")add(76,"履歴書と職務経歴書の時期をそろえる","2つの書類でちがうと、どちらが正しいのかを聞かれます。",QS[4][2]);
+  if(c("vague"))add(c("vague")>=3?74:56,"ぼんやりした言葉を、出来事に置きかえる","「"+by.vague[0].s+"」など"+c("vague")+"か所あります。だれでも使える言葉なので、あなたらしさが出にくい所です。","「"+by.vague[0].s+"」→ "+by.vague[0].q);
+  if(A.form==="no")add(68,"送り方を、募集ページの指示に合わせる","中身がよくても、指示とちがうと手間をかけてしまいます。",QS[6][2]);
+  if(A.base==="no")add(67,"日付・連絡先・写真を、いまのものにする","連絡がつかないと、その先に進めません。",QS[5][2]);
+  if(c("mix"))add(66,"文の終わりをそろえる","「です・ます」と「だ・である」がまざっています。",CAT[CK.mix].how);
+  if(A.gap==="no")add(64,"働いていない期間に、1行の説明を足す","何も書いていないと、面接でそこから聞かれます。",QS[3][2]);
+  if(c("long"))add(60,"長い文を2つに切る","いちばん長い文は"+Math.max(...by.long.map(h=>h.n))+"文字あります。",CAT[CK.long].how);
+  if(A.num==="no")add(58,"数字の数え方を、説明できるようにする","面接で聞かれやすい所です。",QS[2][2]);
+  if(c("weak"))add(50,"遠回しな言い方を短くする","「"+by.weak[0].s+"」など"+c("weak")+"か所あります。",by.weak[0].q);
+  if(r.same>=4)add(48,"同じ終わり方の文が"+r.same+"回続いています","読むリズムが単調になります。","2つの文をつなぐか、終わり方を1つだけ変えます。");
+  if(A.eye==="no")add(46,"自分以外の人に、1回読んでもらう","自分では気づけない所があります。",QS[7][2]);
+  F.sort((x,y)=>y.p-x.p);
+  const G=[];
+  if(r.nums.length>=2)G.push("数字が入っている（"+r.nums.slice(0,3).join("・")+"）");
+  if(it.every(x=>x.ok))G.push("書く項目がそろっている");
+  if(ok.length>=2&&ok.length>=mt.length*.4)G.push("求人票の言葉が"+ok.length+"語入っている");
+  if(k!=="rireki"&&/貴(?:社|店|院|校|行|園|団体|庁)/.test(r.t))G.push("応募先に向けて書いている");
+  if(r.len>=100&&!c("long"))G.push("長すぎる文がない");
+  if(r.len>=100&&!c("word"))G.push("話し言葉がない");
+  if(r.len>=100&&!c("vague"))G.push("ぼんやりした言葉がない");
+  return {raw,k,job,lim,r,it,mt,A,by,F,G,n:r.H.length};
+}
+function drawView(R){
+  const v=$("view");v.textContent="";const raw=R.raw,H=R.r.view;let hi=0;
+  const longAt=new Set((R.by.long||[]).map(h=>h.a));
+  for(const s of R.r.S){
+    let box=v;if(longAt.has(s.a)){box=document.createElement("span");box.className="lg";v.appendChild(box)}
+    let i=s.a;
+    while(hi<H.length&&H[hi].a<s.b){const h=H[hi++];if(h.a>i)box.append(raw.slice(i,h.a));const m=document.createElement("mark");m.style.setProperty("--c","var(--c-"+h.k+")");m.className=h.k;m.tabIndex=0;m.setAttribute("role","button");m.dataset.q=h.q;m.textContent=raw.slice(h.a,h.b);box.append(m);i=h.b}
+    if(i<s.b)box.append(raw.slice(i,s.b));
+  }
+}
+const list=a=>`<ul class="rows">${a.map(([c,t,n,p])=>`<li class="${c}"><i>${D.e(t)}</i><div><b>${D.e(n)}</b>${p?`<span>${D.e(p)}</span>`:""}</div></li>`).join("")}</ul>`;
+function detail(R){
+  const e=D.e,K=KIND[R.k].n;
+  const s1=D.sec("d-hit","見つかった所と直し方","決まったルールで見つけた候補です。伝えたいことに必要なら、そのまま残してもかまいません。",
+    R.n?`<div class="hits">${CAT.filter(c=>R.by[c.k]).map(c=>{const a=R.by[c.k],u=[...new Map(a.map(h=>[h.s+h.q,h])).values()];return `<div class="cd hit" style="--c:var(--c-${c.k})"><h4>${e(c.t)}<span>${a.length}か所</span></h4><p>${e(c.how)}</p><ul>${u.slice(0,8).map(h=>`<li><b>${e(h.s.length>34?h.s.slice(0,34)+"…":h.s)}</b><span>${e(h.q)}</span></li>`).join("")}</ul>${u.length>8?`<p class="dnote">ほかに${u.length-8}か所あります。上の色つきの文で確かめられます。</p>`:""}</div>`}).join("")}</div>`
+    :D.cards([{t:"決まったルールで見つかる所はありませんでした",p:"通る書類かどうかを決めるものではありません。伝えたいことが伝わるかは、だれかに読んでもらって確かめましょう。"}],1));
+  const s2=D.sec("d-item","書く項目がそろっているか",K+"に入っていると読みやすい項目です。言葉の形で探しているので、別の書き方をしていて見つからないこともあります。",list(R.it.map(x=>[x.ok?"ok":"no",x.ok?"あり":"まだ",x.n,x.ok?"":x.tip])));
+  
+  const s3=D.sec("d-job","求人票とくらべる",R.mt.length?"求人票から"+R.mt.length+"語をひろいました。経験がないことは書かないでください。近い経験があれば、求人票の言葉で書き直します。":null,
+    R.mt.length?`<div class="g" style="--n:1">${[["no","まだない言葉","経験があるものだけ、書類に足します。ないものは書きません。"],["near","近い言葉がある","同じ意味の経験があるなら、求人票の言葉でも書きます。"],["ok","もう入っている言葉",""]].map(([c,t,p])=>{const a=R.mt.filter(x=>x.st===c);return a.length?`<div class="cd"><h4>${t}（${a.length}）</h4>${p?`<p>${p}</p>`:""}<ul class="ws ${c}">${a.map(x=>`<li>${e(x.w)}${x.v?`<small>書類では「${e(x.v)}」</small>`:""}</li>`).join("")}</ul></div>`:""}).join("")}</div>`
+    :D.cards([{t:R.job?"求人票から、くらべる言葉を見つけられませんでした":"求人票を貼ると、ここに表が出ます",p:"「仕事内容」「必須条件」「歓迎条件」の所を貼ってください。応募先が使っている言葉のうち、書類にまだない言葉がわかります。"}],1));
+  const s4=D.sec("d-ex","直し方の例","どれも架空の例です。数字は、自分の本当の数に置きかえてください。",D.table(["直す前","直したあと"],[
+    ["売上の向上に貢献しました。","担当した30店舗で、置き場所を変える提案を続け、半年で注文を月120件から150件に増やしました。"],
+    ["様々な業務に携わりました。","請求書の作成（月およそ80件）と、電話の受付を担当しました。"],
+    ["コミュニケーション能力があります。","週1回、工場と営業の間に入って納期を決め、納期の遅れを月10件から3件に減らしました。"],
+    ["残業が多く、辞めたいと思いました。","受付と経理を1人で担当し、仕事の幅を広げました。次は経理にしぼって、専門の力をつけたいと考えています。"]]));
+  const M=maskText(R.raw),hit=R.r.H.filter(h=>h.k!=="long").slice(0,10).map(h=>"・「"+h.s+"」"+(h.q.startsWith("→")?" ":"：")+h.q),mis=R.it.filter(x=>!x.ok).map(x=>"・"+x.n+"がまだない"),lng=(R.by.long||[]).slice(0,2).map(h=>"・「"+h.s.slice(0,20)+"…」の文が長い（"+h.n+"文字）");
+  const need=R.mt.filter(x=>x.st!=="ok").map(x=>x.w);
+  const T=[
+   ["いっしょに直してもらう","あなたは、応募書類を見てくれる編集者です。下の"+K+"を、いっしょに直してください。\n\n【守ること】\n・書いていない経験・数字・資格を足さない\n・数字が足りない所は、作らずに私へ質問する\n・私の言葉づかいを、なるべく残す\n"+(R.lim?"・"+R.lim+"文字以内にする\n":"")+"\n【直したい所】\n"+([...hit,...lng,...mis].join("\n")||"・読みにくい所があれば教えてください")+"\n\n【進め方】\n1. まず、足りない情報を5つまで質問してください。\n2. 私が答えたら、「直す前・直したあと・理由」の表にしてください。\n\n【"+K+"】\n"+M.t.trim()],
+   ["実績の数字を思い出す（質問役）","私の仕事の実績を、数字で書けるようにしたいです。質問役をしてください。\n・質問は1回に1つだけ\n・「前はどうだったか」「何を変えたか」「どれくらい変わったか」の順に聞く\n・数字を覚えていないと答えたら、件数・時間・人数など、別の数え方を提案する\n・私が答えていない数字は書かない\n5問ほど聞いたら、実績を1〜2文にまとめてください。\n\nまとめたい仕事：［例：受注の事務で、入力のミスを減らした］"],
+   ["求人票に合わせて直す","下の求人票と、私の経験をくらべてください。\n・「求人票の言葉」「私の経験で当てはまること」「書類のどこに書くか」の表にする\n・当てはまる経験がない言葉は「なし」と書く。作り話を足さない\n・いちばん先に書くべき経験を1つ選び、理由も書く\n"+(need.length?"・とくに見てほしい言葉："+need.slice(0,8).join("、")+"\n":"")+"\n【求人票】\n［仕事内容と必須条件を貼る］\n\n【私の経験】\n［職務経歴書を貼る。会社名は「A社」などにする］"],
+   ["退職理由を1〜2文にする","退職理由を、応募書類に書ける1〜2文にしたいです。\n・本当の理由：［例：残業が多く、体力的に続けにくかった］\n・いまの職場でできるようになったこと：［例：受付と経理の両方］\n・次にしたいこと：［例：経理にしぼって専門の力をつける］\nうそは書かず、会社の悪口に聞こえない言い方で、3つの案を出してください。面接で聞き返されそうな質問も、案ごとに1つずつ書いてください。"],
+   ["面接で聞かれそうな所を探す","下の"+K+"を読んで、面接官が聞き返しそうな所を5つ挙げてください。\n・それぞれ「聞かれそうな質問」「なぜ聞かれるか」「答えるために思い出しておくこと」を書く\n・答えの文は作らない\n\n【"+K+"】\n［ここに貼る。会社名は「A社」などにする］"]];
+  const s5=D.sec("d-ai","AIに渡す頼み方（5つ）",null,`<div class="warn">コピーした文をAIに貼ると、その文はAIの会社に送られます。1つ目の頼み方では、株式会社などがつく会社名・電話番号・メール・住所を自動で置きかえました${M.n?"（"+M.n+"か所）":""}。<b>人の名前、株式会社などがつかない会社名、社外に出せない数字は残っていることがあります。</b>貼る前に、自分の目で見てください。</div>`+D.tpls(T));
+  const s6=D.sec("d-chk","出す前のチェック",R.A&&Object.values(R.A).includes("no")?"「まだ」と答えた所を先に並べました。":null,D.chk([...QS.filter(q=>R.A[q[0]]==="no"),...QS.filter(q=>!R.A[q[0]])].map(q=>q[1].replace(/(?:ましたか|ますか|ですか)？$/,m=>m.replace("か？",""))).concat(["応募先の名前を、まちがえていない（前の応募先の名前が残っていない）","声に出して1回読んだ"])));
+  return D.wrap("くわしい結果",K+"の"+R.r.len.toLocaleString("ja-JP")+"文字を調べました。",[["d-hit","見つかった所",s1],["d-item","書く項目",s2],["d-job","求人票",s3],["d-ex","直し方の例",s4],["d-ai","AIへの頼み方",s5],["d-chk","出す前に",s6]],"決まったルールで言葉の形を見ているだけで、AIや人が読んで判断したものではありません。書類選考の結果を約束するものでもありません。");
+}
+function count(){const n=$("p").value.replace(/\s/g,"").length;$("cnt").textContent=n.toLocaleString("ja-JP")+"文字";return n}
+function render(){
+  const n=count();$("tip").textContent="色のついた言葉を押すと、直し方が出ます。";
+  if(n<30){on=false;$("more").hidden=true;$("rdet").innerHTML="";$("sc").textContent="–";$("of").textContent="";$("vd").textContent=n?"短すぎて調べられません。1段落（30文字以上）を貼ってください":"書類の文を貼って「診断する」を押してください";return}
+  on=true;const R=LAST=analyse();
+  $("sc").textContent=R.n;$("of").textContent="か所 直す候補";
+  $("vd").textContent=R.F.length?"先に直すのは、この"+(R.F.length>=3?"3つ":R.F.length+"つ")+"です":"決まったルールで見つかる所はありませんでした。最後に、だれかに読んでもらいましょう";
+  $("top3").innerHTML=R.F.slice(0,3).map(f=>`<li><strong>${D.e(f.t)}</strong><p>${D.e(f.w)}</p><p class="do"><b>直し方</b>${D.e(f.d)}</p></li>`).join("");
+  $("goodw").hidden=!R.G.length;$("good").innerHTML=R.G.slice(0,4).map(g=>`<li>${D.e(g)}</li>`).join("");
+  $("askq").hidden=Object.values(R.A).some(x=>x);$("limt").hidden=!R.lim;if(R.lim)$("limt").textContent="文字数："+R.r.len+"／"+R.lim+"文字（"+(R.r.len>R.lim?(R.r.len-R.lim)+"文字こえています":"あと"+(R.lim-R.r.len)+"文字書けます")+"）";
+  const g=R.r.view.filter(h=>h.k==="num").length;
+  $("lg").innerHTML=CAT.filter(c=>R.by[c.k]).map(c=>`<li class="${c.k==="long"?"dot":""}" style="--c:var(--c-${c.k})">${D.e(c.t.replace(/（.*/,""))} ${R.by[c.k].length}</li>`).join("")+(g?`<li style="--c:var(--c-num)">数字（よい所） ${g}</li>`:"");
+  drawView(R);$("rdet").innerHTML=detail(R);$("more").hidden=false;
+}
+let tm;const later=()=>{if(on){clearTimeout(tm);tm=setTimeout(render,350)}};
+$("p").addEventListener("input",()=>{count();later()});
+["j","lim"].forEach(i=>$(i).addEventListener("input",later));
+document.addEventListener("change",ev=>{if(ev.target.matches("input[type=radio]"))later()});
+$("go").addEventListener("click",()=>{render();if(matchMedia("(max-width:800px)").matches)$("out").scrollIntoView({behavior:"smooth",block:"start"})});
+$("clr").addEventListener("click",()=>{$("p").value="";$("j").value="";$("lim").value="";document.querySelectorAll("#qs input").forEach(x=>x.checked=false);render();$("p").focus()});
+document.querySelectorAll("[data-ex]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.ex;document.querySelector("input[name=kind][value="+k+"]").checked=true;$("p").value=SAMPLE[k];if(k==="rireki"){$("j").value=JOB;$("jobbox").open=true}else $("j").value="";render();if(matchMedia("(max-width:800px)").matches)$("out").scrollIntoView({behavior:"smooth",block:"start"})}));
+const tell=ev=>{const m=ev.target.closest("mark");if(!m)return;if(ev.type==="keydown"){if(ev.key!=="Enter"&&ev.key!==" ")return;ev.preventDefault()}document.querySelectorAll("#view mark.on").forEach(x=>x.classList.remove("on"));m.classList.add("on");$("tip").innerHTML="<b>「"+D.e(m.textContent)+"」</b> "+D.e(m.dataset.q)};
+$("view").addEventListener("click",tell);$("view").addEventListener("keydown",tell);
+$("sx").href="https://x.com/intent/post?text="+encodeURIComponent("職務経歴書や自己PRを貼ると、直す所に色がつく「書類診断」。貼った文はどこにも送られません。 #転職 #職務経歴書")+"&url="+encodeURIComponent("https://tools.ozaken.blog/shorui/");
+
+$("askq").addEventListener("click",()=>{$("qbox").open=true;$("qbox").scrollIntoView({behavior:"smooth",block:"start"})});
+}
+</script>
+</body>
+</html>

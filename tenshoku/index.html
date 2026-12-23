@@ -283,7 +283,7 @@ function result(){
     </div>
   </div>
   ${k==="change"||k==="inside"?`<div class="link"><span>向いていそうな業界・職種も見てみる</span><a class="btn ghost" href="/industry/">業界向き不向き診断へ</a></div>`:""}
-  ${t.ad?`<div class="ad">広告枠（試作のため空き）<br>${t.ad}</div>`:""}
+  ${k==="change"||k==="same"?`<div class="link"><span>応募の前に、職務経歴書や自己PRの直す所を見つける</span><a class="btn ghost" href="/shorui/">書類診断へ</a></div>`:""}
   <div class="go"><button class="btn ghost" id="copy">結果をコピー</button><span class="hint" id="cmsg"></span></div>
   <p class="note">この診断は、このサイトが独自に作った簡易的なものです。転職するべきかどうかを決めるものではありません。点数は答えから計算した目安です。強い疲れや、眠れない・食欲がないといった状態が続くときは、診断より先に、医療機関や公的な相談窓口に相談してください。</p>`;
   $("resin").querySelector(".go").insertAdjacentHTML("beforebegin",tenDetail(k,s));
